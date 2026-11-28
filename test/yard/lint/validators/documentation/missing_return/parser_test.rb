@@ -312,5 +312,16 @@ describe 'Yard::Lint::Validators::Documentation::MissingReturn::Parser' do
 
     assert_empty(result)
   end
-end
 
+  it 'match_regex_pattern reuses the cached regex across calls on one parser' do
+    # First call compiles, later calls read from the cache; both must agree
+    assert(parser.send(:match_regex_pattern, '_private', '^_'))
+    assert(parser.send(:match_regex_pattern, '_other', '^_'))
+    refute(parser.send(:match_regex_pattern, 'public_one', '^_'))
+    # An invalid regex is cached as a non-match, not re-raised on every call
+    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
+    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
+    # The empty pattern never matches (it would match everything)
+    assert_equal(false, parser.send(:match_regex_pattern, 'x', ''))
+  end
+end

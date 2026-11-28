@@ -92,5 +92,15 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedObjects::Parser' do
       assert_equal(4, elements.size)
     end
   end
+  it 'match_regex_pattern reuses the cached regex across calls on one parser' do
+    # First call compiles, later calls read from the cache; both must agree
+    assert(parser.send(:match_regex_pattern, 'Foo#_private', '^Foo#_'))
+    assert(parser.send(:match_regex_pattern, 'Foo#_other', '^Foo#_'))
+    refute(parser.send(:match_regex_pattern, 'Foo#public_one', '^Foo#_'))
+    # An invalid regex is cached as a non-match, not re-raised on every call
+    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
+    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
+    # The empty pattern never matches (it would match everything)
+    assert_equal(false, parser.send(:match_regex_pattern, 'x', ''))
+  end
 end
-
