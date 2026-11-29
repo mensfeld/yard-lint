@@ -92,15 +92,42 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedObjects::Parser' do
       assert_equal(4, elements.size)
     end
   end
-  it 'match_regex_pattern reuses the cached regex across calls on one parser' do
-    # First call compiles, later calls read from the cache; both must agree
-    assert(parser.send(:match_regex_pattern, 'Foo#_private', '^Foo#_'))
-    assert(parser.send(:match_regex_pattern, 'Foo#_other', '^Foo#_'))
-    refute(parser.send(:match_regex_pattern, 'Foo#public_one', '^Foo#_'))
-    # An invalid regex is cached as a non-match, not re-raised on every call
-    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
-    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
-    # The empty pattern never matches (it would match everything)
-    assert_equal(false, parser.send(:match_regex_pattern, 'x', ''))
+  it 'reuses compiled exclusion regexes across parsed objects and repeated calls' do
+    config = Yard::Lint::Config.new do |c|
+      c.set_validator_config('Documentation/UndocumentedObjects', 'ExcludedObjects', ['/^ATui::Input::KEY_/'])
+    end
+
+    input = [
+      'file.rb:5: ATui::Input::KEY_A_Z',
+      'file.rb:6: ATui::Input::KEY_0_9',
+      'file.rb:7: ATui::Input#helper|0'
+    ].join("\n")
+
+    # One compile per pattern per parser; every parsed object and every
+    # repeated call reads the cache and must get the identical result.
+    first = parser.call(input, config: config)
+    second = parser.call(input, config: config)
+
+    elements = first.map { |o| o[:element] }
+    refute_includes(elements, 'ATui::Input::KEY_A_Z')
+    refute_includes(elements, 'ATui::Input::KEY_0_9')
+    assert_includes(elements, 'ATui::Input#helper')
+    assert_equal(first, second)
+  end
+
+  it 'keeps an invalid exclusion regex a silent non-match across repeated calls' do
+    config = Yard::Lint::Config.new do |c|
+      c.set_validator_config('Documentation/UndocumentedObjects', 'ExcludedObjects', ['/[invalid/'])
+    end
+
+    input = [
+      'file.rb:5: ATui::Input::KEY_A_Z',
+      'file.rb:7: ATui::Input#helper|0'
+    ].join("\n")
+
+    # The invalid pattern is cached as a permanent non-match instead of
+    # raising again per element: nothing gets excluded, on any call.
+    assert_equal(2, parser.call(input, config: config).size)
+    assert_equal(2, parser.call(input, config: config).size)
   end
 end

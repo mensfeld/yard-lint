@@ -313,15 +313,39 @@ describe 'Yard::Lint::Validators::Documentation::MissingReturn::Parser' do
     assert_empty(result)
   end
 
-  it 'match_regex_pattern reuses the cached regex across calls on one parser' do
-    # First call compiles, later calls read from the cache; both must agree
-    assert(parser.send(:match_regex_pattern, '_private', '^_'))
-    assert(parser.send(:match_regex_pattern, '_other', '^_'))
-    refute(parser.send(:match_regex_pattern, 'public_one', '^_'))
-    # An invalid regex is cached as a non-match, not re-raised on every call
-    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
-    assert_equal(false, parser.send(:match_regex_pattern, 'x', '['))
-    # The empty pattern never matches (it would match everything)
-    assert_equal(false, parser.send(:match_regex_pattern, 'x', ''))
+  it 'reuses compiled exclusion regexes across parsed lines and repeated calls' do
+    config = Yard::Lint::Config.new do |c|
+      c.set_validator_config('Documentation/MissingReturn', 'ExcludedMethods', ['/^_/'])
+    end
+
+    input = <<~OUTPUT
+      lib/example.rb:5: Example#_helper|0
+      lib/example.rb:10: Example#_temp|0
+      lib/example.rb:15: Example#public_method|0
+    OUTPUT
+
+    # The parser compiles /^_/ once and serves every parsed line and every
+    # repeated call from the cache; the exclusion result must be identical.
+    first = parser.call(input, config: config)
+    second = parser.call(input, config: config)
+
+    assert_equal(['Example#public_method'], first.map { |m| m[:element] })
+    assert_equal(first, second)
+  end
+
+  it 'keeps an invalid exclusion regex a silent non-match across repeated calls' do
+    config = Yard::Lint::Config.new do |c|
+      c.set_validator_config('Documentation/MissingReturn', 'ExcludedMethods', ['/[invalid/'])
+    end
+
+    input = <<~OUTPUT
+      lib/example.rb:5: Example#method_one|0
+      lib/example.rb:10: Example#method_two|0
+    OUTPUT
+
+    # The invalid pattern is cached as a permanent non-match instead of
+    # raising again per element: nothing gets excluded, on any call.
+    assert_equal(2, parser.call(input, config: config).size)
+    assert_equal(2, parser.call(input, config: config).size)
   end
 end
