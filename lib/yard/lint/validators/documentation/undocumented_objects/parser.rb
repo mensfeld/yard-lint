@@ -146,16 +146,27 @@ module Yard
             end
 
             # Match a regex pattern against method name with error handling
+            # Compiled patterns are memoized per pattern string: method_excluded?
+            # and object_excluded? run the same exclusion list against every
+            # parsed offense, so without the cache every element would
+            # recompile every pattern.
             # @param method_name [String] the method name to match
             # @param regex_pattern [String] the regex pattern (without delimiters)
             # @return [Boolean] true if matches, false if invalid regex or no match
             def match_regex_pattern(method_name, regex_pattern)
               return false if regex_pattern.empty? # Empty regex would match everything
 
-              Regexp.new(regex_pattern).match?(method_name)
-            rescue RegexpError
-              # Invalid regex - skip this pattern
-              false
+              @compiled_regexes ||= {}
+              unless @compiled_regexes.key?(regex_pattern)
+                @compiled_regexes[regex_pattern] = begin
+                  Regexp.new(regex_pattern)
+                rescue RegexpError
+                  nil # Invalid regex - compiled once, then a permanent non-match
+                end
+              end
+
+              regex = @compiled_regexes[regex_pattern]
+              !!(regex && regex.match?(method_name))
             end
 
             # Match an arity pattern like "initialize/0"
