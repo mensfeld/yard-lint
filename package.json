@@ -2,6 +2,6 @@
   "name": "yard-lint",
   "private": true,
   "devDependencies": {
-    "lostconf": "0.4.0"
+    "lostconf": "0.5.0"
   }
 }
