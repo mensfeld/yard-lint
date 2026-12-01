@@ -49,6 +49,6 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Abin/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'yard', '~> 0.9'
+  spec.add_dependency 'yard', '~> 0.9', '>= 0.9.46'
   spec.add_dependency 'zeitwerk', '~> 2.6'
 end

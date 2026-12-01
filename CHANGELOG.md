@@ -1,3 +1,7 @@
+## Unreleased
+- **[Change]** Require `yard >= 0.9.46`. YARD 0.9.46 added `|` for unions (`String | nil`), `&` for intersections (`Comparable & Enumerable`) and `[...]` for grouping (`[String | Symbol] & Comparable`). It also fixes a gem archive path traversal in `yard diff` ([GHSA-r86q-p7r5-qcmh](https://github.com/lsegal/yard/security/advisories/GHSA-r86q-p7r5-qcmh)).
+- **[Bugfix]** `Tags/InvalidTypes` no longer reports `|`, `&`, `[` and `]` as unknown types (e.g. ``@return: `|` in `String | nil` ``). It now checks each member of a union, intersection or group, so ``@return: `strng` in `strng | nil` `` is still reported. `Tags/TypeSyntax` accepts the new syntax through YARD's parser.
+
 ## 1.15.0 (2026-11-24)
 - **[Maintenance]** Release with a Sigstore attestation. 1.14.0 was pushed to RubyGems.org without one: the release job's `sigstore-cli 0.2.3` failed with json 3.1.0, and the push went ahead unsigned. The release job now installs its gems into `vendor/bundle`, so they do not reach the signer, and uses `rubygems/release-gem` v1.4.2, which fixes the release wait that failed the job under Ruby 4.0. No code changes since 1.14.0.
 

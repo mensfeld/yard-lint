@@ -76,10 +76,12 @@ module Yard
             # Instead of stripping all syntax characters and concatenating (which
             # turns "Array<self>" into "Arrayself"), this splits on syntax boundaries
             # and returns each type name individually.
+            # Unions (`A | B`), intersections (`A & B`) and groups (`[A | B] & C`)
+            # are split into their members too.
             # @param type_str [String] the raw type string (e.g., "Array<self>", "Hash{Symbol => String}")
             # @return [Array<String>] individual type names (e.g., ["Array", "self"], ["Hash", "Symbol", "String"])
             def extract_type_names(type_str)
-              type_str.split(/[=><,{}\s();]+/).reject(&:empty?)
+              type_str.split(/[=><,{}\s();|&\[\]]+/).reject(&:empty?)
             end
 
             # Check if a type is defined in Ruby runtime or YARD registry
