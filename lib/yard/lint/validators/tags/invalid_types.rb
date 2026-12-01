@@ -10,15 +10,15 @@ module Yard
         # checks that type specifications follow YARD's type syntax rules and that
         # type names are valid. This validator is enabled by default.
         #
-        # @example Bad - Invalid type syntax
-        #   # @param name [String | Integer] the name (wrong pipe syntax)
-        #   # @return [Array[String]] invalid nested syntax
+        # @example Bad - Unknown type names
+        #   # @param name [Strng | Integr] the name (misspelled types)
+        #   # @return [Array<Strng>] misspelled nested type
         #   def process(name)
         #   end
         #
-        # @example Good - Valid type syntax
-        #   # @param name [String, Integer] the name (comma-separated union)
-        #   # @return [Array<String>] valid nested syntax
+        # @example Good - Valid type names
+        #   # @param name [String | Integer] the name (union, also written as String, Integer)
+        #   # @return [Array<String>] valid nested type
         #   def process(name)
         #   end
         #

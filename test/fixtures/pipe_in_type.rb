@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Types with '|', which is not YARD type syntax
+# Types with '|' (union), '&' (intersection) and '[...]' (group), valid since YARD 0.9.46
 class PipeInType
   # Finds a node
   # @return [String | nil] the node
@@ -36,4 +36,18 @@ class PipeInType
   # @param a|b [strng] the part
   # @return [void]
   def pick(part) = part
+
+  # Finds a misspelled node
+  # @return [strng | nil] the node
+  def misspelled = nil
+
+  # Compares a value
+  # @param value [Comparable & Enumerable] the value
+  # @return [void]
+  def compare(value) = value
+
+  # Groups a union
+  # @param value [[String | Symbol] & Comparable] the value
+  # @return [void]
+  def group(value) = value
 end

@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-# Proves that Tags/InvalidTypes and Tags/TypeSyntax keep '|' (and '%') from the
-# type text in their messages, although '|' also separates the fields in the
-# validator output.
+# Proves that Tags/InvalidTypes and Tags/TypeSyntax accept the '|', '&' and
+# '[...]' type syntax of YARD 0.9.46, and keep '|' (and '%') from the type text
+# in their messages, although '|' also separates the fields in the validator
+# output.
 describe 'Pipe in type messages' do
   attr_reader :fixture_path, :config
 
@@ -23,29 +24,38 @@ describe 'Pipe in type messages' do
     result.offenses.find { |o| o[:name] == name && o[:line] == line }&.fetch(:message)
   end
 
-  it 'InvalidTypes reports the pipe token and the full type for a spaced union' do
-    assert_equal(
-      'The `find` has invalid type(s): @return: `|` in `String | nil`',
-      message_for('InvalidTagType', 'find')
-    )
+  it 'InvalidTypes accepts a spaced union' do
+    assert_nil(message_for('InvalidTagType', 'find'))
   end
 
-  it 'InvalidTypes reports the full type of a multi-line union' do
-    assert_equal(
-      "The `join` has invalid type(s): @param part: `|` in `String |\nnil`",
-      message_for('InvalidTagType', 'join')
-    )
+  it 'InvalidTypes accepts a multi-line union' do
+    assert_nil(message_for('InvalidTagType', 'join'))
   end
 
-  it 'InvalidTypes reports the whole type for an unspaced union' do
+  it 'InvalidTypes accepts an unspaced union' do
+    assert_nil(message_for('InvalidTagType', 'fetch'))
+  end
+
+  it 'InvalidTypes accepts an intersection' do
+    assert_nil(message_for('InvalidTagType', 'compare'))
+  end
+
+  it 'InvalidTypes accepts a grouped union in an intersection' do
+    assert_nil(message_for('InvalidTagType', 'group'))
+  end
+
+  it 'InvalidTypes reports the unknown member of a union' do
     assert_equal(
-      'The `fetch` has invalid type(s): @param key: `Symbol|String`',
-      message_for('InvalidTagType', 'fetch')
+      'The `misspelled` has invalid type(s): @return: `strng` in `strng | nil`',
+      message_for('InvalidTagType', 'misspelled')
     )
   end
 
   it 'InvalidTypes keeps a percent sign next to a pipe' do
-    assert_equal('The `rate` has invalid type(s): @return: `Rate%|nil`', message_for('InvalidTagType', 'rate'))
+    assert_equal(
+      'The `rate` has invalid type(s): @return: `Rate%` in `Rate%|nil`',
+      message_for('InvalidTagType', 'rate')
+    )
   end
 
   it 'InvalidTypes keeps a colon in the param name' do
@@ -56,18 +66,10 @@ describe 'Pipe in type messages' do
     assert_equal('The `pick` has invalid type(s): @param a|b: `strng`', message_for('InvalidTagType', 'pick'))
   end
 
-  it 'TypeSyntax reports the full type and the error' do
-    assert_equal(
-      "Invalid type syntax in @return tag: 'String | nil' (invalid character at |)",
-      message_for('InvalidTypeSyntax', 'find')
-    )
-  end
-
-  it 'TypeSyntax reports a multi-line union' do
-    assert_equal(
-      "Invalid type syntax in @param tag: 'String |\nnil' (invalid character at |)",
-      message_for('InvalidTypeSyntax', 'join')
-    )
+  it 'TypeSyntax accepts unions, intersections and groups' do
+    %w[find join fetch compare group].each do |method_name|
+      assert_nil(message_for('InvalidTypeSyntax', method_name), method_name)
+    end
   end
 
   it 'TypeSyntax reports a multi-line type without a pipe' do
