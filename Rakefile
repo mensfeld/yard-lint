@@ -21,7 +21,7 @@ namespace :test do
 
   desc 'Run all tests in parallel'
   task :parallel do
-    executable = 'ruby -Itest -r test_helper'
+    executable = 'ruby -rbundler/setup -Itest -r test_helper'
     sh "PARALLEL_TESTS_EXECUTABLE='#{executable}' bundle exec parallel_test -n #{parallel_process_count} test/"
   end
 end
