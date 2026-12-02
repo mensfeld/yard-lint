@@ -616,7 +616,7 @@ yard-lint:
 ## CLI Options
 
 ```bash
-yard-lint [options] PATH
+yard-lint [options] [PATH]
 
 Configuration:
   -c, --config FILE       Path to config file (default: .yard-lint.yml)
