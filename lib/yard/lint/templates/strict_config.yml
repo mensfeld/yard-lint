@@ -2,7 +2,9 @@
 # See https://github.com/mensfeld/yard-lint for documentation
 #
 # This is a strict configuration suitable for new projects with high documentation standards.
-# All validators are set to 'error' severity (no warnings or conventions).
+# Validators are set to 'error' severity, except:
+#   - Documentation/TextSubstitution: 'warning'
+#   - Documentation/UnderfilledLines and Tags/ExampleStyle (opt-in): 'convention'
 # Minimum coverage is set to 100%.
 
 # Global settings for all validators

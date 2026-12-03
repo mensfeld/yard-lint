@@ -82,7 +82,7 @@ begin
     options[:update] = true
   end
 
-  opts.on('--strict', 'Generate strict config (all Error severity, 100% coverage). Use with --init or --update') do
+  opts.on('--strict', 'Generate strict config (Error severity for most validators, 100% coverage). Use with --init or --update') do
     options[:strict] = true
   end
 
@@ -209,7 +209,7 @@ end
 if options[:init]
   if Yard::Lint::ConfigGenerator.generate(force: options[:force], strict: options[:strict])
     if options[:strict]
-      puts 'Created .yard-lint.yml with strict configuration (all Error severity, 100% coverage)'
+      puts 'Created .yard-lint.yml with strict configuration (Error severity for most validators, 100% coverage)'
     else
       puts 'Created .yard-lint.yml with default configuration'
     end
