@@ -107,6 +107,31 @@ describe 'Yard::Lint::StatsCalculator' do
     assert_in_delta(66.67, result[:coverage], 0.01)
   end
 
+  it 'calculate does not count objects matching ExcludedObjects' do
+    excluding = Yard::Lint::Config.new(
+      'Documentation/UndocumentedObjects' => {
+        'ExcludedObjects' => ['A#y', '/^A::KEY_/', 'A#z/1', 'B']
+      }
+    )
+    calculator = Yard::Lint::StatsCalculator.new(excluding, files)
+    yard_output = <<~OUTPUT
+      class:doc:A
+      method:undoc:A#y|0
+      constant:undoc:A::KEY_ONE
+      method:undoc:A#z|1
+      method:undoc:A#z|2
+      class:undoc:B
+      class:undoc:B::C
+    OUTPUT
+    calculator.stubs(:run_yard_stats_query).returns(yard_output)
+
+    result = calculator.calculate
+    # A, A#z/2 and B::C remain; 1 of 3 documented
+    assert_equal(3, result[:total])
+    assert_equal(1, result[:documented])
+    assert_in_delta(33.33, result[:coverage], 0.01)
+  end
+
   it 'calculate returns 0 coverage when all objects are excluded' do
     calculator = calculator_excluding('/./')
     calculator.stubs(:run_yard_stats_query).returns("method:doc:Foo#bar|0\nmethod:undoc:#baz|1\n")

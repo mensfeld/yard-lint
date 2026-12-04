@@ -352,6 +352,18 @@ severity_char = lambda do |s|
   { 'error' => 'E', 'warning' => 'W', 'convention' => 'C', 'never' => 'C' }.fetch(s.to_s, '?')
 end
 
+# Error line when a configured minimum coverage is not met, nil otherwise.
+# Coverage that could not be calculated (the YARD stats subprocess failed) does not meet it.
+coverage_error = lambda do |coverage|
+  next unless config.min_coverage
+
+  if coverage.nil?
+    "Error: Documentation coverage could not be calculated, minimum is #{config.min_coverage}%"
+  elsif coverage[:coverage] < config.min_coverage
+    "Error: Documentation coverage #{coverage[:coverage].round(2)}% is below minimum #{config.min_coverage}%"
+  end
+end
+
 # Format and display results
 case options[:format]
 when 'json'
@@ -363,10 +375,8 @@ when 'json'
   exit result.exit_code
 when 'quickfix'
   if config.min_coverage
-    coverage = result.documentation_coverage
-    if coverage && coverage[:coverage] < config.min_coverage
-      warn "Error: Documentation coverage #{coverage[:coverage].round(2)}% is below minimum #{config.min_coverage}%"
-    end
+    error = coverage_error.call(result.documentation_coverage)
+    warn error if error
   end
   result.offenses.each do |offense|
     char = severity_char.call(offense[:severity])
@@ -404,8 +414,9 @@ when 'text', nil
 
   if result.clean?
     # Still check coverage requirement even if no offenses
-    if coverage && config.min_coverage && coverage[:coverage] < config.min_coverage
-      puts "Error: Documentation coverage #{coverage[:coverage].round(2)}% is below minimum #{config.min_coverage}%"
+    error = coverage_error.call(coverage)
+    if error
+      puts error
       exit result.exit_code
     end
 
@@ -433,6 +444,9 @@ when 'text', nil
         puts
       end
     end
+
+    error = coverage_error.call(coverage)
+    puts error if error
 
     exit result.exit_code
   end

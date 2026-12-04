@@ -1,5 +1,8 @@
 ## Unreleased
 - **[Change]** Require `yard >= 0.9.46`. YARD 0.9.46 added `|` for unions (`String | nil`), `&` for intersections (`Comparable & Enumerable`) and `[...]` for grouping (`[String | Symbol] & Comparable`). It also fixes a gem archive path traversal in `yard diff` ([GHSA-r86q-p7r5-qcmh](https://github.com/lsegal/yard/security/advisories/GHSA-r86q-p7r5-qcmh)).
+- **[Bugfix]** Documentation coverage no longer counts objects that match `Documentation/UndocumentedObjects` `ExcludedObjects`. Before, `ExcludedObjects: ['A#y']` silenced the offense, but coverage still counted `A#y` as undocumented.
+- **[Bugfix]** When the YARD stats subprocess fails, `--min-coverage` / `MinCoverage` now fails a text format run that has no offenses: it prints `Error: Documentation coverage could not be calculated, minimum is N%` and exits 1. Before, it printed `No offenses found` and exited 0. The quickfix format now prints the same error on stderr (it already exited 1). The `json` and `sarif` formats still exit 1 without a reason.
+- **[Bugfix]** The text format now prints the coverage error (below the minimum, or could not be calculated) after the offense list when `--min-coverage` / `MinCoverage` fails a run that has offenses. Before, it printed it only when there were no offenses, so a run whose offenses alone would pass exited 1 with no reason.
 - **[Bugfix]** `Tags/InvalidTypes` no longer reports `|`, `&`, `[` and `]` as unknown types (e.g. ``@return: `|` in `String | nil` ``). It now checks each member of a union, intersection or group, so ``@return: `strng` in `strng | nil` `` is still reported. `Tags/TypeSyntax` accepts the new syntax through YARD's parser.
 
 ## 1.15.0 (2026-11-24)
