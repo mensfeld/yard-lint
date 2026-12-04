@@ -82,11 +82,12 @@ module Yard
       end
 
       # Build the YARD query for stats collection
-      # Methods also print their title and arity, so ExcludedMethods can be applied
+      # Objects also print their title and methods their arity, so ExcludedObjects
+      # and ExcludedMethods can be applied
       # @return [String] YARD query string
       def build_stats_query
         <<~QUERY.chomp
-          type = object.type.to_s; state = object.docstring.all.empty? ? "undoc" : "doc"; if object.type == :method; arity = object.parameters.reject { |p| p[0].to_s.start_with?("*", "&") }.size; puts "\#{type}:\#{state}:\#{object.title}|\#{arity}"; else; puts "\#{type}:\#{state}"; end
+          type = object.type.to_s; state = object.docstring.all.empty? ? "undoc" : "doc"; if object.type == :method; arity = object.parameters.reject { |p| p[0].to_s.start_with?("*", "&") }.size; puts "\#{type}:\#{state}:\#{object.title}|\#{arity}"; else; puts "\#{type}:\#{state}:\#{object.title}"; end
         QUERY
       end
 
@@ -107,28 +108,37 @@ module Yard
         CMD
       end
 
-      # Parse YARD stats output, skipping methods that match ExcludedMethods
-      # Format: "type:state" (e.g., "class:undoc") or "method:state:Title|arity"
-      #   (e.g., "method:doc:Foo#bar|1")
+      # Parse YARD stats output, skipping objects that match ExcludedObjects and
+      # methods that match ExcludedMethods
+      # Format: "type:state:Title" (e.g., "class:undoc:Foo") or
+      #   "method:state:Title|arity" (e.g., "method:doc:Foo#bar|1")
       # @param output [String] YARD command output
       # @return [Hash] counts by type and state
       def parse_stats_output(output)
         stats = Hash.new { |h, k| h[k] = { documented: 0, undocumented: 0 } }
-        excluded_methods = excluded_method_patterns
+        excluded_methods = excluded_patterns('ExcludedMethods')
+        excluded_objects = excluded_patterns('ExcludedObjects')
 
         output.each_line do |line|
           line.strip!
           next if line.empty?
 
-          type, state, method = line.split(':', 3)
+          type, state, title = line.split(':', 3)
           next unless type && state
 
-          if method
-            match = method.match(METHOD_REGEX)
+          arity = nil
+          if title && type == 'method'
+            match = title.match(METHOD_REGEX)
             next unless match
+
+            title = match[1]
+            arity = match[2].to_i
             next if excluded_methods.any? &&
-                    exclusion_parser.method_excluded?(match[1], match[2].to_i, excluded_methods)
+                    exclusion_parser.method_excluded?(title, arity, excluded_methods)
           end
+
+          next if title && excluded_objects.any? &&
+                  exclusion_parser.object_excluded?(title, arity, excluded_objects)
 
           if state == 'doc'
             stats[type][:documented] += 1
@@ -140,15 +150,16 @@ module Yard
         stats
       end
 
-      # ExcludedMethods patterns of the UndocumentedObjects validator
+      # Exclusion patterns of the UndocumentedObjects validator
+      # @param key [String] 'ExcludedMethods' or 'ExcludedObjects'
       # @return [Array<String>] sanitized patterns
-      def excluded_method_patterns
-        patterns = config.validator_config('Documentation/UndocumentedObjects', 'ExcludedMethods') || []
+      def excluded_patterns(key)
+        patterns = config.validator_config('Documentation/UndocumentedObjects', key) || []
 
         exclusion_parser.sanitize_patterns(Array(patterns))
       end
 
-      # Parser whose ExcludedMethods matching the validator itself uses
+      # Parser whose ExcludedMethods and ExcludedObjects matching the validator itself uses
       # @return [Validators::Documentation::UndocumentedObjects::Parser]
       def exclusion_parser
         @exclusion_parser ||= Validators::Documentation::UndocumentedObjects::Parser.new

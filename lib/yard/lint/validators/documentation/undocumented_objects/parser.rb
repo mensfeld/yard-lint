@@ -111,8 +111,6 @@ module Yard
                 .reject { |p| p == '//' } # Reject empty regex (matches everything)
             end
 
-            private
-
             # Checks if an object should be excluded based on ExcludedObjects config.
             # Matches against the fully-qualified object name (the whole element),
             # so it applies to every object type - classes, modules, methods, and
@@ -125,6 +123,7 @@ module Yard
             #   classes, modules, and constants
             # @param excluded_objects [Array<String>] list of exclusion patterns
             # @return [Boolean] true if the object should be excluded
+            # @api private
             def object_excluded?(element, arity, excluded_objects)
               excluded_objects.any? do |pattern|
                 case pattern
@@ -144,6 +143,8 @@ module Yard
                 end
               end
             end
+
+            private
 
             # Match a regex pattern against method name with error handling
             # Compiled patterns are memoized per pattern string: method_excluded?

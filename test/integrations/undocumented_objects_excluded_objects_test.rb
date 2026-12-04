@@ -117,4 +117,22 @@ describe 'UndocumentedObjects ExcludedObjects' do
 
     assert_includes(messages, 'Documentation required for `Memcached`')
   end
+
+  it 'leaves excluded objects out of documentation coverage' do
+    file = create_test_file('a.rb', <<~RUBY)
+      # Documented class
+      class A
+        KEY = 1
+
+        def y; end
+      end
+    RUBY
+
+    assert_in_delta(33.33, Yard::Lint.run(path: file, config: build_config([])).documentation_coverage[:coverage], 0.01)
+
+    result = Yard::Lint.run(path: file, config: build_config(['A#y', '/^A::KEY$/']))
+
+    assert_empty(result.offenses.select { |o| o[:name].to_s == 'UndocumentedObject' })
+    assert_equal({ total: 1, documented: 1, coverage: 100.0 }, result.documentation_coverage)
+  end
 end
