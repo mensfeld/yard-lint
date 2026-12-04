@@ -30,10 +30,12 @@ describe 'Stats subprocess failure' do
       @dir = Dir.mktmpdir
       @fake_bin = File.join(@dir, 'fake_bin')
       Dir.mkdir(@fake_bin)
-      # Validators run in process; only the stats query shells out to yard
-      fake_yard = File.join(@fake_bin, 'yard')
-      File.write(fake_yard, "#!/bin/sh\nexit 1\n")
-      File.chmod(0o755, fake_yard)
+      # Validators run in process; only the stats query shells out (`xargs yard`).
+      # Fake xargs, not yard: bundler/setup puts the bundle's bin dir, which holds
+      # the real yard, in front of PATH in the child process
+      fake_xargs = File.join(@fake_bin, 'xargs')
+      File.write(fake_xargs, "#!/bin/sh\nexit 1\n")
+      File.chmod(0o755, fake_xargs)
       File.write(File.join(@dir, 'foo.rb'), <<~RUBY)
         # frozen_string_literal: true
 
@@ -67,6 +69,27 @@ describe 'Stats subprocess failure' do
         "Error: Documentation coverage could not be calculated, minimum is 50.0%\n",
         result[:stdout]
       )
+    end
+
+    it 'reports the failed MinCoverage gate in text format when the offenses do not fail the run' do
+      File.write(File.join(@dir, '.yard-lint.yml'), "AllValidators:\n  FailOnSeverity: error\n")
+      File.write(File.join(@dir, 'baz.rb'), <<~RUBY)
+        # frozen_string_literal: true
+
+        # Documented class
+        class Baz
+          # Documented method
+          def qux(value)
+            value
+          end
+        end
+      RUBY
+
+      result = run_yard_lint('--min-coverage', '50', 'baz.rb')
+
+      assert_equal(1, result[:exit_code])
+      assert_includes(result[:stdout], 'Found 1 offense(s)')
+      assert_includes(result[:stdout], 'Error: Documentation coverage could not be calculated, minimum is 50.0%')
     end
 
     it 'reports the failed MinCoverage gate in quickfix format' do

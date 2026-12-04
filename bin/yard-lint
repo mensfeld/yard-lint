@@ -445,6 +445,9 @@ when 'text', nil
       end
     end
 
+    error = coverage_error.call(coverage)
+    puts error if error
+
     exit result.exit_code
   end
 else
