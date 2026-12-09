@@ -364,6 +364,14 @@ coverage_error = lambda do |coverage|
   end
 end
 
+# Machine-readable formats keep stdout parseable, so the coverage error goes to stderr.
+warn_coverage_error = lambda do
+  next unless config.min_coverage
+
+  error = coverage_error.call(result.documentation_coverage)
+  warn error if error
+end
+
 # Format and display results
 case options[:format]
 when 'json'
@@ -372,12 +380,10 @@ when 'json'
     offense_count: result.count,
     offenses: result.offenses
   })
+  warn_coverage_error.call
   exit result.exit_code
 when 'quickfix'
-  if config.min_coverage
-    error = coverage_error.call(result.documentation_coverage)
-    warn error if error
-  end
+  warn_coverage_error.call
   result.offenses.each do |offense|
     char = severity_char.call(offense[:severity])
     message = offense[:message].to_s.gsub(/\n/, ' ')
@@ -390,6 +396,7 @@ when 'sarif'
   # even when yard-lint is run from a subdirectory.
   sarif = Yard::Lint::Formatters::Sarif.new(result.offenses, base_dir: Yard::Lint::Git.repository_root)
   puts sarif.generate
+  warn_coverage_error.call
   exit result.exit_code
 when 'text', nil
   # Calculate coverage stats if requested or configured
