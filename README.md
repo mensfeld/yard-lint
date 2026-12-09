@@ -643,7 +643,7 @@ Validators:
 Configuration Generation:
       --init              Generate .yard-lint.yml config file
       --update            Update .yard-lint.yml with new validators
-      --strict            Generate strict config (use with --init or --update)
+      --strict            Generate strict config (Error severity for most validators, 100% coverage). Use with --init or --update
       --force             Force overwrite when using --init
       --auto-gen-config   Generate .yard-lint-todo.yml to silence existing violations
       --regenerate-todo   Regenerate .yard-lint-todo.yml (overwrites existing)
