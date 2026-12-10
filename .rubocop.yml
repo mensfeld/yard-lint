@@ -17,6 +17,7 @@ AllCops:
   Exclude:
     - vendor/**/*
     - test/fixtures/**/*
+    - test/integrations/fixtures/**/*
 
 Naming/PredicateMethod:
   Enabled: false

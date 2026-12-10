@@ -4,6 +4,5 @@
 module MfPredicate
   module_function
 
-  def undocumented?
-  end
+  def undocumented?; end
 end

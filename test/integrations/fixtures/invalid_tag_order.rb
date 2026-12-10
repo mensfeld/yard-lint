@@ -34,8 +34,7 @@ class InvalidTagOrder
   # @note Configuration must be validated first
   # @note Changes take effect after restart
   # @note See also the admin documentation
-  def configure_with_notes(config)
-  end
+  def configure_with_notes(config); end
 
   # Method with multiple examples in correct order - should NOT trigger order violation
   # @param value [Integer] the value to process

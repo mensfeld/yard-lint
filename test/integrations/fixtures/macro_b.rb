@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'macro_a'
+require_relative "./macro_a"
 
 # Macro usage with definition in another file
 class MacroB
