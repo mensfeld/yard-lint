@@ -305,4 +305,3 @@ describe 'Yard::Lint::ConfigLoader' do
     FileUtils.rm_f([base_config_path, merge_config_path])
   end
 end
-

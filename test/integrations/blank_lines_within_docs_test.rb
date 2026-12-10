@@ -387,4 +387,3 @@ describe 'Blank Lines Within Docs' do
     fixture.unlink
   end
 end
-

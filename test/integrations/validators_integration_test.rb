@@ -250,7 +250,7 @@ describe 'Validators Integration' do
 
     warning_offenses = result.offenses.select do |o|
       %w[UnknownTag UnknownParameterName DuplicatedParameterName
-         InvalidTagFormat].include?(o[:name])
+        InvalidTagFormat].include?(o[:name])
     end
 
     assert_kind_of(Array, warning_offenses)
@@ -807,4 +807,3 @@ describe 'Validators Integration' do
     assert_equal(result1.offenses.size, result2.offenses.size)
   end
 end
-

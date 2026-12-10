@@ -157,4 +157,3 @@ describe 'Yard::Lint::PathGrouper' do
     assert_equal(['lib/a.rb', 'lib/b.rb'], result)
   end
 end
-

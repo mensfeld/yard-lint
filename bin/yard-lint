@@ -12,134 +12,134 @@ diff_mode = nil
 
 begin
   OptionParser.new do |opts|
-  opts.banner = 'Usage: yard-lint [options] [PATH]'
+    opts.banner = 'Usage: yard-lint [options] [PATH]'
 
-  opts.on('-c', '--config FILE', 'Path to config file (default: .yard-lint.yml)') do |file|
-    config_file = file
-  end
+    opts.on('-c', '--config FILE', 'Path to config file (default: .yard-lint.yml)') do |file|
+      config_file = file
+    end
 
-  opts.on('-f', '--format FORMAT', 'Output format (text, json, quickfix, sarif)') do |format|
-    options[:format] = format
-  end
+    opts.on('-f', '--format FORMAT', 'Output format (text, json, quickfix, sarif)') do |format|
+      options[:format] = format
+    end
 
-  opts.on('-q', '--quiet', 'Quiet mode (only show summary)') do
-    options[:quiet] = true
-  end
+    opts.on('-q', '--quiet', 'Quiet mode (only show summary)') do
+      options[:quiet] = true
+    end
 
-  opts.on('--stats', 'Show statistics summary') do
-    options[:stats] = true
-  end
+    opts.on('--stats', 'Show statistics summary') do
+      options[:stats] = true
+    end
 
-  opts.on('--min-coverage PERCENT', Float, 'Minimum documentation coverage required (0-100)') do |percent|
-    options[:min_coverage] = percent
-  end
+    opts.on('--min-coverage PERCENT', Float, 'Minimum documentation coverage required (0-100)') do |percent|
+      options[:min_coverage] = percent
+    end
 
-  opts.on('--[no-]progress', 'Show progress indicator (default: auto)') do |value|
-    options[:progress] = value
-  end
+    opts.on('--[no-]progress', 'Show progress indicator (default: auto)') do |value|
+      options[:progress] = value
+    end
 
-  opts.on('--stdin', 'Read source from stdin; PATH argument is required for config/reporting') do
-    options[:stdin] = true
-  end
+    opts.on('--stdin', 'Read source from stdin; PATH argument is required for config/reporting') do
+      options[:stdin] = true
+    end
 
-  opts.separator ''
-  opts.separator 'Diff mode options (mutually exclusive):'
+    opts.separator ''
+    opts.separator 'Diff mode options (mutually exclusive):'
 
-  opts.on('--diff [REF]', 'Lint only files changed since REF (default: main/master auto-detected)') do |ref|
-    diff_mode = { mode: :ref, base_ref: ref }
-    (options[:diff_flags] ||= []) << '--diff'
-  end
+    opts.on('--diff [REF]', 'Lint only files changed since REF (default: main/master auto-detected)') do |ref|
+      diff_mode = { mode: :ref, base_ref: ref }
+      (options[:diff_flags] ||= []) << '--diff'
+    end
 
-  opts.on('--staged', 'Lint only staged files (git index)') do
-    diff_mode = { mode: :staged }
-    (options[:diff_flags] ||= []) << '--staged'
-  end
+    opts.on('--staged', 'Lint only staged files (git index)') do
+      diff_mode = { mode: :staged }
+      (options[:diff_flags] ||= []) << '--staged'
+    end
 
-  opts.on('--changed', 'Lint only uncommitted files') do
-    diff_mode = { mode: :changed }
-    (options[:diff_flags] ||= []) << '--changed'
-  end
+    opts.on('--changed', 'Lint only uncommitted files') do
+      diff_mode = { mode: :changed }
+      (options[:diff_flags] ||= []) << '--changed'
+    end
 
-  opts.separator ''
-  opts.separator 'Validator selection:'
+    opts.separator ''
+    opts.separator 'Validator selection:'
 
-  opts.on('--only VALIDATORS', 'Run only specified validators (comma-separated)') do |validators|
-    options[:only] = validators.split(',').map(&:strip)
-  end
+    opts.on('--only VALIDATORS', 'Run only specified validators (comma-separated)') do |validators|
+      options[:only] = validators.split(',').map(&:strip)
+    end
 
-  opts.on('--explain VALIDATOR', 'Explain what a validator checks and how to configure it') do |validator|
-    options[:explain] = validator
-  end
+    opts.on('--explain VALIDATOR', 'Explain what a validator checks and how to configure it') do |validator|
+      options[:explain] = validator
+    end
 
-  opts.separator ''
-  opts.separator 'Other options:'
+    opts.separator ''
+    opts.separator 'Other options:'
 
-  opts.on('--init', 'Generate .yard-lint.yml config file with defaults') do
-    options[:init] = true
-  end
+    opts.on('--init', 'Generate .yard-lint.yml config file with defaults') do
+      options[:init] = true
+    end
 
-  opts.on('--update', 'Update .yard-lint.yml to add new validators and remove obsolete ones') do
-    options[:update] = true
-  end
+    opts.on('--update', 'Update .yard-lint.yml to add new validators and remove obsolete ones') do
+      options[:update] = true
+    end
 
-  opts.on('--strict', 'Generate strict config (Error severity for most validators, 100% coverage). Use with --init or --update') do
-    options[:strict] = true
-  end
+    opts.on('--strict', 'Generate strict config (Error severity for most validators, 100% coverage). Use with --init or --update') do
+      options[:strict] = true
+    end
 
-  opts.on('--force', 'Force overwrite when using --init') do
-    options[:force] = true
-  end
+    opts.on('--force', 'Force overwrite when using --init') do
+      options[:force] = true
+    end
 
-  opts.separator ''
-  opts.separator 'Todo file generation:'
+    opts.separator ''
+    opts.separator 'Todo file generation:'
 
-  opts.on('--auto-gen-config', 'Generate .yard-lint-todo.yml to silence existing violations') do
-    options[:auto_gen_config] = true
-  end
+    opts.on('--auto-gen-config', 'Generate .yard-lint-todo.yml to silence existing violations') do
+      options[:auto_gen_config] = true
+    end
 
-  opts.on('--regenerate-todo', 'Regenerate .yard-lint-todo.yml (overwrites existing)') do
-    options[:auto_gen_config] = true
-    options[:force] = true
-  end
+    opts.on('--regenerate-todo', 'Regenerate .yard-lint-todo.yml (overwrites existing)') do
+      options[:auto_gen_config] = true
+      options[:force] = true
+    end
 
-  opts.on('--check-todo', 'Report .yard-lint-todo.yml entries that no longer match any offense') do
-    options[:check_todo] = true
-  end
+    opts.on('--check-todo', 'Report .yard-lint-todo.yml entries that no longer match any offense') do
+      options[:check_todo] = true
+    end
 
-  opts.on('--exclude-limit COUNT', Integer, 'Min files before grouping into pattern (default: 15)') do |count|
-    options[:exclude_limit] = count
-  end
+    opts.on('--exclude-limit COUNT', Integer, 'Min files before grouping into pattern (default: 15)') do |count|
+      options[:exclude_limit] = count
+    end
 
-  opts.on('-v', '--version', 'Show version') do
-    puts "yard-lint #{Yard::Lint::VERSION}"
-    exit
-  end
+    opts.on('-v', '--version', 'Show version') do
+      puts "yard-lint #{Yard::Lint::VERSION}"
+      exit
+    end
 
-  opts.on('-h', '--help', 'Show this help') do
-    puts opts
-    puts
-    puts 'Examples:'
-    puts '  yard-lint                                      # Lint current directory'
-    puts '  yard-lint lib/                                 # Lint all files in lib/'
-    puts '  yard-lint --only Tags/TypeSyntax lib/          # Run only one validator on lib/'
-    puts '  yard-lint --only Tags/Order,Tags/TypeSyntax    # Run specific validators'
-    puts '  yard-lint --explain Tags/TypeSyntax            # Explain what a validator checks'
-    puts '  yard-lint --diff main                          # Lint files changed since main branch'
-    puts '  yard-lint --staged                             # Lint only staged files'
-    puts '  yard-lint --changed                            # Lint only uncommitted files'
-    puts '  yard-lint --format json lib/                   # Output in JSON format'
-    puts '  yard-lint --format quickfix lib/               # Output in quickfix format (Vim/Emacs)'
-    puts '  yard-lint --format sarif lib/                  # Output SARIF 2.1.0 (GitHub code scanning)'
-    puts '  yard-lint --init                               # Generate default config'
-    puts '  yard-lint --init --strict                      # Generate strict config'
-    puts '  yard-lint --update                             # Update config with new validators'
-    puts '  yard-lint --auto-gen-config                    # Generate todo file for existing violations'
-    puts '  yard-lint --regenerate-todo                    # Regenerate todo file'
-    puts '  yard-lint --auto-gen-config --exclude-limit 10 # Custom grouping threshold'
-    puts '  yard-lint --check-todo                         # Fail if todo file has unused entries'
-    puts '  cat lib/foo.rb | yard-lint --stdin lib/foo.rb  # Lint source piped from stdin'
-    exit
-  end
+    opts.on('-h', '--help', 'Show this help') do
+      puts opts
+      puts
+      puts 'Examples:'
+      puts '  yard-lint                                      # Lint current directory'
+      puts '  yard-lint lib/                                 # Lint all files in lib/'
+      puts '  yard-lint --only Tags/TypeSyntax lib/          # Run only one validator on lib/'
+      puts '  yard-lint --only Tags/Order,Tags/TypeSyntax    # Run specific validators'
+      puts '  yard-lint --explain Tags/TypeSyntax            # Explain what a validator checks'
+      puts '  yard-lint --diff main                          # Lint files changed since main branch'
+      puts '  yard-lint --staged                             # Lint only staged files'
+      puts '  yard-lint --changed                            # Lint only uncommitted files'
+      puts '  yard-lint --format json lib/                   # Output in JSON format'
+      puts '  yard-lint --format quickfix lib/               # Output in quickfix format (Vim/Emacs)'
+      puts '  yard-lint --format sarif lib/                  # Output SARIF 2.1.0 (GitHub code scanning)'
+      puts '  yard-lint --init                               # Generate default config'
+      puts '  yard-lint --init --strict                      # Generate strict config'
+      puts '  yard-lint --update                             # Update config with new validators'
+      puts '  yard-lint --auto-gen-config                    # Generate todo file for existing violations'
+      puts '  yard-lint --regenerate-todo                    # Regenerate todo file'
+      puts '  yard-lint --auto-gen-config --exclude-limit 10 # Custom grouping threshold'
+      puts '  yard-lint --check-todo                         # Fail if todo file has unused entries'
+      puts '  cat lib/foo.rb | yard-lint --stdin lib/foo.rb  # Lint source piped from stdin'
+      exit
+    end
   end.parse!
 rescue OptionParser::ParseError => e
   warn "Error: #{e.message}"
@@ -287,7 +287,7 @@ if options[:check_todo]
     puts result[:message]
     exit result[:unused_entries].empty? ? 0 : 1
   rescue Yard::Lint::Errors::TodoFileNotFoundError, Yard::Lint::Errors::FileNotFoundError,
-         Yard::Lint::Git::Error => e
+    Yard::Lint::Git::Error => e
     puts "Error: #{e.message}"
     exit 1
   rescue Yard::Lint::Errors::InvalidConfigError => e
@@ -380,7 +380,7 @@ when 'quickfix'
   end
   result.offenses.each do |offense|
     char = severity_char.call(offense[:severity])
-    message = offense[:message].to_s.gsub(/\n/, ' ')
+    message = offense[:message].to_s.tr("\n", ' ')
     location = Yard::Lint::Formatters::RelativePath.call(offense[:location])
     puts "#{location}:#{offense[:location_line]}: #{char}: #{offense[:validator]}: #{message}"
   end

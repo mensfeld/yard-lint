@@ -59,4 +59,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedBooleanMethods::Par
     assert_equal([], parser.call('App::User#active?'))
   end
 end
-

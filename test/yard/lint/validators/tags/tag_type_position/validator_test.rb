@@ -20,4 +20,3 @@ describe 'Yard::Lint::Validators::Tags::TagTypePosition::Validator' do
     assert_equal(true, Yard::Lint::Validators::Tags::TagTypePosition::Validator.in_process?)
   end
 end
-

@@ -72,4 +72,3 @@ describe 'Yard::Lint::Validators::Documentation::BlankLineBeforeDefinition::Mess
     assert_equal(true, Yard::Lint::Validators::Documentation::BlankLineBeforeDefinition::MessagesBuilder::ERROR_DESCRIPTIONS.frozen?)
   end
 end
-

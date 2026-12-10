@@ -20,4 +20,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedBooleanMethods::Val
     assert_equal(true, Yard::Lint::Validators::Documentation::UndocumentedBooleanMethods::Validator.in_process?)
   end
 end
-

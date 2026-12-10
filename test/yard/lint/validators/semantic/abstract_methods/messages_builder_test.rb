@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Semantic::AbstractMethods::MessagesBuilder' do
     )
   end
 end
-

@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Documentation::MarkdownSyntax::Config' do
     )
   end
 end
-

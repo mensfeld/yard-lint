@@ -6,7 +6,7 @@ describe 'Magic Comments' do
   before do
     @fixture_path = File.expand_path('../fixtures/magic_comments.rb', __dir__)
     @config = test_config do |c|
-    c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
+      c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
     end
   end
 
@@ -16,7 +16,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('MagicCommentsExamples')
-        end
+    end
     # Should not flag the class because frozen_string_literal is not YARD documentation
     assert_empty(offenses)
   end
@@ -39,7 +39,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('EncodingTest')
-        end
+    end
     assert_empty(offenses)
 
     encoding_fixture.unlink
@@ -63,7 +63,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('WarnIndentTest')
-        end
+    end
     assert_empty(offenses)
 
     warn_indent_fixture.unlink
@@ -87,7 +87,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('ShareableTest')
-        end
+    end
     assert_empty(offenses)
 
     shareable_fixture.unlink
@@ -113,7 +113,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('YardWithMagic')
-        end
+    end
     # Should detect the single blank line between YARD docs and class definition
     assert_equal(1, offenses.size)
     assert_includes(offenses.first[:message], 'Blank line between documentation and definition')
@@ -139,7 +139,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('MultipleMagic')
-        end
+    end
     # Should not flag - magic comments are not YARD docs
     assert_empty(offenses)
 
@@ -164,7 +164,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('SpacingVariations')
-        end
+    end
     # Should not flag - magic comments regardless of spacing
     assert_empty(offenses)
 
@@ -191,7 +191,7 @@ describe 'Magic Comments' do
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition' &&
         o[:message].include?('AddLevelToTags')
-        end
+    end
     # Should not flag - frozen_string_literal is not YARD documentation
     assert_empty(offenses)
 
@@ -223,7 +223,7 @@ describe 'Magic Comments' do
 
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition'
-      end
+    end
     # Should find 2 violations: one for the class, one for the method
     assert_equal(2, offenses.size)
     class_offense = offenses.find { |o| o[:message].include?('AuthHandler') && !o[:message].include?('validate') }
@@ -259,7 +259,7 @@ describe 'Magic Comments' do
 
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition'
-      end
+    end
     # Should not flag anything - no blank lines between YARD docs and definitions
     assert_empty(offenses)
 
@@ -293,13 +293,12 @@ describe 'Magic Comments' do
 
     offenses = result.offenses.select do |o|
       o[:name] == 'BlankLineBeforeDefinition'
-      end
+    end
     # Should find 2 orphaned documentation violations
     assert_equal(2, offenses.size)
     offenses.each do |offense|
       assert_includes(offense[:message], 'orphaned')
-      end
+    end
     orphaned_fixture.unlink
   end
 end
-

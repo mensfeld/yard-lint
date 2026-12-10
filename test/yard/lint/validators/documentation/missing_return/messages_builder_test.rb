@@ -43,4 +43,3 @@ describe 'Yard::Lint::Validators::Documentation::MissingReturn::MessagesBuilder'
     assert(message.start_with?('Missing @return tag for'))
   end
 end
-

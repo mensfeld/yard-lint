@@ -46,4 +46,3 @@ describe 'Yard::Lint::Validators::Documentation::MissingReturn::Config' do
     )
   end
 end
-

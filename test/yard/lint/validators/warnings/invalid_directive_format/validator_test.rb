@@ -16,4 +16,3 @@ describe 'Yard::Lint::Validators::Warnings::InvalidDirectiveFormat::Validator' d
   it 'initialize stores config and selection' do
   end
 end
-

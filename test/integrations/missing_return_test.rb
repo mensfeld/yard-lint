@@ -24,7 +24,7 @@ describe 'Missing Return' do
   def enabled_config
     @enabled_config ||= Yard::Lint::Config.new do |c|
       c.set_validator_config('Documentation/MissingReturn', 'Enabled', true)
-      end
+    end
   end
 
   it 'when validator is disabled by default does not report missing return tags' do
@@ -43,7 +43,7 @@ describe 'Missing Return' do
     result = Yard::Lint.run(path: file, config: config)
     missing_return_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag'
-      end
+    end
     assert_empty(missing_return_offenses,
       'Validator should be disabled by default')
   end
@@ -70,7 +70,7 @@ describe 'Missing Return' do
     result = Yard::Lint.run(path: file, config: enabled_config)
     missing_return_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag'
-      end
+    end
     assert_empty(missing_return_offenses,
       'Methods with @return tags should not be flagged')
   end
@@ -91,7 +91,7 @@ describe 'Missing Return' do
     result = Yard::Lint.run(path: file, config: enabled_config)
     missing_return_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag' && o[:message].include?('multiply')
-      end
+    end
     refute_empty(missing_return_offenses,
       'Method without @return tag should be flagged')
 
@@ -114,7 +114,7 @@ describe 'Missing Return' do
     result = Yard::Lint.run(path: file, config: enabled_config)
     missing_return_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag' && o[:message].include?('initialize')
-      end
+    end
     assert_empty(missing_return_offenses,
       'Initialize methods should be excluded by default')
   end
@@ -133,7 +133,7 @@ describe 'Missing Return' do
     result = Yard::Lint.run(path: file, config: enabled_config)
     missing_return_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag' && o[:message].include?('valid?')
-      end
+    end
     assert_empty(missing_return_offenses,
       'Boolean methods have @return added automatically by YARD')
   end
@@ -143,8 +143,7 @@ describe 'Missing Return' do
       c.set_validator_config('Documentation/MissingReturn', 'Enabled', true)
       c.set_validator_config('Documentation/MissingReturn',
         'ExcludedMethods',
-        ['initialize', '/^_/']
-      )
+        ['initialize', '/^_/'])
     end
 
     file = create_test_file('private_methods.rb', <<~RUBY)
@@ -166,14 +165,14 @@ describe 'Missing Return' do
     # _helper should not be flagged (excluded by regex)
     helper_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag' && o[:message].include?('_helper')
-      end
+    end
     assert_empty(helper_offenses,
       'Methods matching /^_/ should be excluded')
 
     # public_method should be flagged
     public_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag' && o[:message].include?('public_method')
-      end
+    end
     refute_empty(public_offenses,
       'Public method without @return should be flagged')
   end
@@ -183,8 +182,7 @@ describe 'Missing Return' do
       c.set_validator_config('Documentation/MissingReturn', 'Enabled', true)
       c.set_validator_config('Documentation/MissingReturn',
         'ExcludedMethods',
-        ['initialize', 'fetch/1']
-      )
+        ['initialize', 'fetch/1'])
     end
 
     file = create_test_file('arity_test.rb', <<~RUBY)
@@ -210,7 +208,7 @@ describe 'Missing Return' do
     # so only that method can be evaluated and potentially flagged
     fetch_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag' && o[:message].include?('fetch')
-      end
+    end
     # The fetch/2 should be flagged; fetch/1 would be excluded if it existed separately
     # In Ruby, the second definition overwrites the first
     assert_equal(1, fetch_offenses.count,
@@ -249,7 +247,7 @@ describe 'Missing Return' do
     result = Yard::Lint.run(path: file, config: enabled_config)
     missing_return_offenses = result.offenses.select do |o|
       o[:name].to_s == 'MissingReturnTag'
-      end
+    end
     # Should flag: without_return
     # Should NOT flag: initialize (excluded), with_return (has @return),
     #                  valid? (has @return), enabled? (YARD adds @return automatically)
@@ -261,4 +259,3 @@ describe 'Missing Return' do
     flagged_methods.each { |e| assert_match(/without_return/, e) }
   end
 end
-

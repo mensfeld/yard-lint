@@ -122,7 +122,7 @@ describe 'Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder' do
   it 'known tags caches the result' do
     first_call = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_tags
     second_call = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_tags
-    assert_equal(first_call.object_id, second_call.object_id)
+    assert_same(first_call, second_call)
   end
 
   it 'known directives includes standard yard directives' do
@@ -146,12 +146,12 @@ describe 'Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder' do
   it 'known directives caches the result' do
     first_call = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_directives
     second_call = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_directives
-    assert_equal(first_call.object_id, second_call.object_id)
+    assert_same(first_call, second_call)
   end
 
   it 'all known tags combines tags and directives' do
     expected_size = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_tags.size +
-                    Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_directives.size
+      Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.known_directives.size
     assert_equal(expected_size, Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.all_known_tags.size)
   end
 
@@ -164,7 +164,7 @@ describe 'Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder' do
   it 'all known tags caches the result' do
     first_call = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.all_known_tags
     second_call = Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder.all_known_tags
-    assert_equal(first_call.object_id, second_call.object_id)
+    assert_same(first_call, second_call)
   end
 
   it 'levenshtein distance calculates distance between identical strings' do
@@ -257,4 +257,3 @@ describe 'Yard::Lint::Validators::Warnings::UnknownTag::MessagesBuilder' do
     assert_nil(suggestion)
   end
 end
-

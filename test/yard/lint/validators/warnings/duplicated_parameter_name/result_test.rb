@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Warnings::DuplicatedParameterName::Result' do
     assert_equal([], result.offenses)
   end
 end
-

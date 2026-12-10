@@ -393,12 +393,12 @@ module Yard
           next if METADATA_KEYS.include?(key)
 
           result[key] = if value.is_a?(Array) && result[key].is_a?(Array)
-                          value # Array replacement
-                        elsif value.is_a?(Hash) && result[key].is_a?(Hash)
-                          result[key].merge(value)
-                        else
-                          value
-                        end
+            value # Array replacement
+          elsif value.is_a?(Hash) && result[key].is_a?(Hash)
+            result[key].merge(value)
+          else
+            value
+          end
         end
 
         result

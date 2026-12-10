@@ -38,4 +38,3 @@ describe 'Yard::Lint::Validators::Tags::TagGroupSeparator::MessagesBuilder' do
     )
   end
 end
-

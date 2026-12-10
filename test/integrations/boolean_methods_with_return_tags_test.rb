@@ -686,4 +686,3 @@ describe 'Boolean Methods With Return Tags' do
       "Method 'to' with complete docs should not be flagged")
   end
 end
-

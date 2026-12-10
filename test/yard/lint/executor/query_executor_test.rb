@@ -261,7 +261,8 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
         :all
       end
 
-      def in_process_query(_object, _collector); end
+      def in_process_query(_object, _collector)
+      end
     end
 
     @registry.expects(:objects_for_validator).with(
@@ -296,7 +297,8 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
         :public
       end
 
-      def in_process_query(_object, _collector); end
+      def in_process_query(_object, _collector)
+      end
     end
 
     @registry.expects(:objects_for_validator).with(
@@ -331,7 +333,8 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
         :public
       end
 
-      def in_process_query(_object, _collector); end
+      def in_process_query(_object, _collector)
+      end
     end
 
     @registry.expects(:objects_for_validator).with(
@@ -366,7 +369,8 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
         :all
       end
 
-      def in_process_query(_object, _collector); end
+      def in_process_query(_object, _collector)
+      end
     end
 
     @registry.expects(:objects_for_validator).with(
@@ -401,7 +405,8 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
         :public
       end
 
-      def in_process_query(_object, _collector); end
+      def in_process_query(_object, _collector)
+      end
     end
 
     @registry.expects(:objects_for_validator).with(
@@ -436,7 +441,8 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
         :all
       end
 
-      def in_process_query(_object, _collector); end
+      def in_process_query(_object, _collector)
+      end
     end
 
     @registry.expects(:objects_for_validator).with(
@@ -572,4 +578,3 @@ describe 'Yard::Lint::Executor::QueryExecutor' do
     assert_equal(0, result[:exit_code])
   end
 end
-

@@ -36,9 +36,7 @@ module Yard
 
           # Get the visibility setting for in-process execution
           # @return [Symbol, nil] :public, :all, or nil if not set
-          def in_process_visibility
-            @in_process_visibility
-          end
+          attr_reader :in_process_visibility
 
           # Get the validator name from the class namespace
           # @return [String, nil] validator name like 'Tags/Order' or nil
@@ -218,7 +216,7 @@ module Yard
         # @param tag [YARD::Tags::Tag] tag whose data holder should be resolved
         # @return [YARD::Tags::Tag] the tag holding types/text data
         def tag_data(tag)
-          tag.respond_to?(:pair) && tag.pair ? tag.pair : tag
+          (tag.respond_to?(:pair) && tag.pair) ? tag.pair : tag
         end
 
         # Checks whether the object's enclosing class (or the object itself if it is
@@ -243,17 +241,17 @@ module Yard
           return false if allowed.empty?
 
           klasses = case object.type
-                    when :class
-                      # Check the class's own superclass; also check the enclosing class's
-                      # superclass so that nested classes and constants inside an allowed
-                      # parent class are exempted as well.
-                      [object, object.namespace].select { |k| k.respond_to?(:superclass) }
-                    when :method, :constant
-                      ns = object.namespace
-                      ns.respond_to?(:superclass) ? [ns] : []
-                    else
-                      []
-                    end
+          when :class
+            # Check the class's own superclass; also check the enclosing class's
+            # superclass so that nested classes and constants inside an allowed
+            # parent class are exempted as well.
+            [object, object.namespace].select { |k| k.respond_to?(:superclass) }
+          when :method, :constant
+            ns = object.namespace
+            ns.respond_to?(:superclass) ? [ns] : []
+          else
+            []
+          end
 
           return false if klasses.empty?
 
@@ -298,7 +296,7 @@ module Yard
           return false if allowed.empty?
 
           method_name = object.name.to_s
-          arity = object.parameters.reject { |p| p[0].to_s.start_with?('*', '&') }.size
+          arity = object.parameters.count { |p| !p[0].to_s.start_with?('*', '&') }
 
           allowed.any? { |pattern| matches_method_pattern?(method_name, arity, pattern) }
         end
@@ -334,7 +332,7 @@ module Yard
         # @return [Object] the configured value or default value from the validator's Config.defaults
         # @example Usage in a validator (e.g., Tags::RedundantParamDescription)
         #   def config_articles
-        #     config_or_default("Articles")
+        #     config_or_default('Articles')
         #   end
         # @note The validator name is automatically extracted from the class namespace.
         #   For example, Yard::Lint::Validators::Tags::RedundantParamDescription::Validator

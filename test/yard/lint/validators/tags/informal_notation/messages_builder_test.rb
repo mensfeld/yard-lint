@@ -81,7 +81,6 @@ describe 'Yard::Lint::Validators::Tags::InformalNotation::MessagesBuilder' do
     message = Yard::Lint::Validators::Tags::InformalNotation::MessagesBuilder.call(offense)
 
     assert_includes(message, '...')
-    assert_operator(message.length, :<, (long_text.length + 50))
+    assert_operator(message.length, :<, long_text.length + 50)
   end
 end
-

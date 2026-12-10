@@ -16,7 +16,7 @@ module Yard
 
                 if violations&.any?
                   details = violations.group_by { |v| v[:param] ? "#{v[:tag]} #{v[:param]}" : v[:tag] }
-                                      .map do |label, entries|
+                    .map do |label, entries|
                     "#{label}: #{entries.map { |v| describe_types(v) }.join(', ')}"
                   end.join('; ')
 

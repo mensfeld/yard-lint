@@ -96,7 +96,7 @@ describe 'Diff Mode' do
       diff: { mode: :ref, base_ref: 'main' }
     )
 
-    assert(result.clean?)
+    assert_predicate(result, :clean?)
     assert_equal(0, result.count)
   end
 
@@ -149,7 +149,7 @@ describe 'Diff Mode' do
       diff: { mode: :staged }
     )
 
-    assert(result.clean?)
+    assert_predicate(result, :clean?)
     assert_equal(0, result.count)
   end
 
@@ -256,4 +256,3 @@ describe 'Diff Mode' do
     end
   end
 end
-

@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Tags::RedundantParamDescription' do
     assert_equal(true, Yard::Lint::Validators::Tags::RedundantParamDescription.const_defined?(:MessagesBuilder))
   end
 end
-

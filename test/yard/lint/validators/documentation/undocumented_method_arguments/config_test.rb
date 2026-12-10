@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedMethodArguments::Co
     )
   end
 end
-

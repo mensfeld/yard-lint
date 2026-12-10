@@ -102,4 +102,3 @@ describe 'Undocumented Options' do
     assert_empty(undocumented_options)
   end
 end
-

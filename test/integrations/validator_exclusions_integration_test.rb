@@ -162,4 +162,3 @@ describe 'Validator Exclusions Integration' do
     assert_empty(config_offenses)
   end
 end
-

@@ -47,26 +47,26 @@ module Yard
               # names merely contain them (MyHash, ByteArray).
               # Hash types
               # Hash<...> is short style (should be Hash{K => V})
-              if type_str =~ /(?<![A-Za-z0-9_])Hash<.*>/
+              if /(?<![A-Za-z0-9_])Hash<.*>/.match?(type_str)
                 'short'
               # Hash{...} is long style
-              elsif type_str =~ /(?<![A-Za-z0-9_])Hash\{.*\}/
+              elsif /(?<![A-Za-z0-9_])Hash\{.*\}/.match?(type_str)
                 'long'
               # {...} without Hash prefix is short style
-              elsif type_str =~ /^\{.*\}$/
+              elsif /^\{.*\}$/.match?(type_str)
                 'short'
               # Array types
               # Array<...> is long style
-              elsif type_str =~ /(?<![A-Za-z0-9_])Array<.*>/
+              elsif /(?<![A-Za-z0-9_])Array<.*>/.match?(type_str)
                 'long'
               # Array(...) is long style
-              elsif type_str =~ /(?<![A-Za-z0-9_])Array\(.*\)/
+              elsif /(?<![A-Za-z0-9_])Array\(.*\)/.match?(type_str)
                 'long'
               # <...> without Array prefix is short style
-              elsif type_str =~ /^<.*>$/
+              elsif /^<.*>$/.match?(type_str)
                 'short'
               # (...) without Array prefix is short style (tuple shorthand)
-              elsif type_str =~ /^\(.*\)$/
+              elsif /^\(.*\)$/.match?(type_str)
                 'short'
               end
             end

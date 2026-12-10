@@ -89,7 +89,7 @@ describe 'Yard::Lint::ResultBuilder' do
     }
 
     result = Yard::Lint::ResultBuilder.new(config)
-                                      .build('Documentation/UndocumentedBooleanMethods', raw_results)
+      .build('Documentation/UndocumentedBooleanMethods', raw_results)
 
     assert_nil(result)
   end
@@ -246,4 +246,3 @@ describe 'Yard::Lint::ResultBuilder' do
     refute_nil(result)
   end
 end
-

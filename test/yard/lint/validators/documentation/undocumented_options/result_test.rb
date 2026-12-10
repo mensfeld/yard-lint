@@ -71,4 +71,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedOptions::Result' do
     assert_equal('UndocumentedOptions', Yard::Lint::Validators::Documentation::UndocumentedOptions::Result.offense_name)
   end
 end
-

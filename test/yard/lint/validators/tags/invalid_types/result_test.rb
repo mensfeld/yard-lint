@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Tags::InvalidTypes::Result' do
     assert_respond_to(Yard::Lint::Validators::Tags::InvalidTypes::Result, :offense_name)
   end
 end
-

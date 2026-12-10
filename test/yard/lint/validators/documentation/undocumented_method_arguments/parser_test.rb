@@ -17,7 +17,7 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedMethodArguments::Pa
   end
 
   it 'call handles empty input' do
-    result = parser.call('')
+    parser.call('')
   end
 
   it 'call parses the missing argument names' do

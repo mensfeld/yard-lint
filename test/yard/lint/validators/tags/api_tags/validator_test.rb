@@ -20,4 +20,3 @@ describe 'Yard::Lint::Validators::Tags::ApiTags::Validator' do
     assert_equal(true, Yard::Lint::Validators::Tags::ApiTags::Validator.in_process?)
   end
 end
-

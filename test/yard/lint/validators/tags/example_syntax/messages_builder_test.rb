@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleSyntax::MessagesBuilder' do
     )
   end
 end
-

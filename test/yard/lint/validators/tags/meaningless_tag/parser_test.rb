@@ -66,4 +66,3 @@ describe 'Yard::Lint::Validators::Tags::MeaninglessTag::Parser' do
     assert_equal([], result)
   end
 end
-

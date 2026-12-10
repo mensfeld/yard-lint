@@ -77,4 +77,3 @@ describe 'Yard::Lint::Validators::Documentation::MarkdownSyntax::MessagesBuilder
     )
   end
 end
-

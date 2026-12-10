@@ -28,8 +28,8 @@ describe 'Order Dependent Copies' do
     result = Yard::Lint.run(path: path, config: config, progress: false)
 
     objects = result.offenses
-                    .select { |o| o[:name] == 'UndocumentedObject' }
-                    .map { |o| o[:object_name] || o[:message] }
+      .select { |o| o[:name] == 'UndocumentedObject' }
+      .map { |o| o[:object_name] || o[:message] }
 
     assert_equal(1, objects.size, objects.inspect)
   end

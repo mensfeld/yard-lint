@@ -8,73 +8,73 @@ describe 'Per Validator Yard Options' do
   end
 
   it 'validator specific yardoptions override global options when global has private but validator ha' do
-      files = [File.join(fixtures_dir, 'private_methods.rb')]
+    files = [File.join(fixtures_dir, 'private_methods.rb')]
 
-      config = Yard::Lint::Config.new(
-        {
-          'AllValidators' => {
-            'YardOptions' => ['--private'],
-            'Exclude' => []
-          },
-          # This validator should NOT see private methods (empty YardOptions)
-          'Documentation/UndocumentedObjects' => {
-            'Enabled' => true,
-            'YardOptions' => []
-          },
-          # This validator SHOULD see private methods (inherits global)
-          'Tags/Order' => {
-            'Enabled' => true
-          }
+    config = Yard::Lint::Config.new(
+      {
+        'AllValidators' => {
+          'YardOptions' => ['--private'],
+          'Exclude' => []
+        },
+        # This validator should NOT see private methods (empty YardOptions)
+        'Documentation/UndocumentedObjects' => {
+          'Enabled' => true,
+          'YardOptions' => []
+        },
+        # This validator SHOULD see private methods (inherits global)
+        'Tags/Order' => {
+          'Enabled' => true
         }
-      )
+      }
+    )
 
-      runner = Yard::Lint::Runner.new(files, config)
-      result = runner.run
+    runner = Yard::Lint::Runner.new(files, config)
+    result = runner.run
 
-      # UndocumentedObjects should NOT report private methods (visibility=public due to empty YardOptions)
-      undoc_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' }
-      private_undoc = undoc_offenses.select { |o| o[:element]&.include?('undocumented_private') }
-      assert_empty(private_undoc)
+    # UndocumentedObjects should NOT report private methods (visibility=public due to empty YardOptions)
+    undoc_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' }
+    private_undoc = undoc_offenses.select { |o| o[:element]&.include?('undocumented_private') }
+    assert_empty(private_undoc)
 
-      # Tags/Order SHOULD see private methods and report wrong order
-      tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
-      private_order = tag_order_offenses.select { |o| o[:method_name]&.include?('documented_private_wrong_order') }
-      refute_empty(private_order)
+    # Tags/Order SHOULD see private methods and report wrong order
+    tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
+    private_order = tag_order_offenses.select { |o| o[:method_name]&.include?('documented_private_wrong_order') }
+    refute_empty(private_order)
   end
 
   it 'validator specific yardoptions override global options when global has no private but validator' do
-      files = [File.join(fixtures_dir, 'private_methods.rb')]
+    files = [File.join(fixtures_dir, 'private_methods.rb')]
 
-      config = Yard::Lint::Config.new(
-        {
-          'AllValidators' => {
-            'YardOptions' => [],
-            'Exclude' => []
-          },
-          # This validator should NOT see private methods (inherits empty global)
-          'Documentation/UndocumentedObjects' => {
-            'Enabled' => true
-          },
-          # This validator SHOULD see private methods (has --private)
-          'Tags/Order' => {
-            'Enabled' => true,
-            'YardOptions' => ['--private']
-          }
+    config = Yard::Lint::Config.new(
+      {
+        'AllValidators' => {
+          'YardOptions' => [],
+          'Exclude' => []
+        },
+        # This validator should NOT see private methods (inherits empty global)
+        'Documentation/UndocumentedObjects' => {
+          'Enabled' => true
+        },
+        # This validator SHOULD see private methods (has --private)
+        'Tags/Order' => {
+          'Enabled' => true,
+          'YardOptions' => ['--private']
         }
-      )
+      }
+    )
 
-      runner = Yard::Lint::Runner.new(files, config)
-      result = runner.run
+    runner = Yard::Lint::Runner.new(files, config)
+    result = runner.run
 
-      # UndocumentedObjects should NOT report private methods (visibility=public)
-      undoc_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' }
-      private_undoc = undoc_offenses.select { |o| o[:element]&.include?('private') }
-      assert_empty(private_undoc)
+    # UndocumentedObjects should NOT report private methods (visibility=public)
+    undoc_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' }
+    private_undoc = undoc_offenses.select { |o| o[:element]&.include?('private') }
+    assert_empty(private_undoc)
 
-      # Tags/Order SHOULD see private methods due to its own --private YardOption
-      tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
-      private_order = tag_order_offenses.select { |o| o[:method_name]&.include?('documented_private_wrong_order') }
-      refute_empty(private_order)
+    # Tags/Order SHOULD see private methods due to its own --private YardOption
+    tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
+    private_order = tag_order_offenses.select { |o| o[:method_name]&.include?('documented_private_wrong_order') }
+    refute_empty(private_order)
   end
 
   it 'different validators with different visibility settings allows fine grained control over which ' do
@@ -204,58 +204,58 @@ describe 'Per Validator Yard Options' do
   end
 
   it 'yardoptions with tags validators with invalidtypes validator respects per validator yardoptions' do
-      files = [File.join(fixtures_dir, 'private_methods.rb')]
+    files = [File.join(fixtures_dir, 'private_methods.rb')]
 
-      # Test that InvalidTypes can be configured to only check public methods
-      config = Yard::Lint::Config.new(
-        {
-          'AllValidators' => {
-            'YardOptions' => ['--private'],
-            'Exclude' => []
-          },
-          'Tags/InvalidTypes' => {
-            'Enabled' => true,
-            'YardOptions' => [] # Only check public methods
-          },
-          'Tags/Order' => {
-            'Enabled' => true
-            # Inherits global --private
-          }
+    # Test that InvalidTypes can be configured to only check public methods
+    config = Yard::Lint::Config.new(
+      {
+        'AllValidators' => {
+          'YardOptions' => ['--private'],
+          'Exclude' => []
+        },
+        'Tags/InvalidTypes' => {
+          'Enabled' => true,
+          'YardOptions' => [] # Only check public methods
+        },
+        'Tags/Order' => {
+          'Enabled' => true
+          # Inherits global --private
         }
-      )
+      }
+    )
 
-      runner = Yard::Lint::Runner.new(files, config)
-      result = runner.run
+    runner = Yard::Lint::Runner.new(files, config)
+    result = runner.run
 
-      # Tags/Order should see private methods
-      tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
-      assert_equal(true, tag_order_offenses.any? { |o| o[:method_name]&.include?('private') })
+    # Tags/Order should see private methods
+    tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
+    assert_equal(true, tag_order_offenses.any? { |o| o[:method_name]&.include?('private') })
   end
 
   it 'yardoptions with tags validators with typesyntax validator respects per validator yardoptions f' do
-      files = [File.join(fixtures_dir, 'private_methods.rb')]
+    files = [File.join(fixtures_dir, 'private_methods.rb')]
 
-      config = Yard::Lint::Config.new(
-        {
-          'AllValidators' => {
-            'YardOptions' => ['--private'],
-            'Exclude' => []
-          },
-          'Tags/TypeSyntax' => {
-            'Enabled' => true,
-            'YardOptions' => [] # Only check public methods
-          }
+    config = Yard::Lint::Config.new(
+      {
+        'AllValidators' => {
+          'YardOptions' => ['--private'],
+          'Exclude' => []
+        },
+        'Tags/TypeSyntax' => {
+          'Enabled' => true,
+          'YardOptions' => [] # Only check public methods
         }
-      )
+      }
+    )
 
-      runner = Yard::Lint::Runner.new(files, config)
-      result = runner.run
+    runner = Yard::Lint::Runner.new(files, config)
+    result = runner.run
 
-      # TypeSyntax should only see public methods due to its empty YardOptions
-      type_syntax_offenses = result.offenses.select { |o| o[:name] == 'InvalidTypeSyntax' }
-      # No private method type syntax issues should be reported
-      private_offenses = type_syntax_offenses.select { |o| o[:method_name]&.include?('private') }
-      assert_empty(private_offenses)
+    # TypeSyntax should only see public methods due to its empty YardOptions
+    type_syntax_offenses = result.offenses.select { |o| o[:name] == 'InvalidTypeSyntax' }
+    # No private method type syntax issues should be reported
+    private_offenses = type_syntax_offenses.select { |o| o[:method_name]&.include?('private') }
+    assert_empty(private_offenses)
   end
 
   it 'yardoptions inheritance and fallback behavior validators without explicit yardoptions inherit f' do
@@ -662,4 +662,3 @@ describe 'Per Validator Yard Options' do
     assert_equal(true, tag_order_offenses.any? { |o| o[:method_name]&.include?('private_wrong_order') })
   end
 end
-

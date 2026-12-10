@@ -44,7 +44,7 @@ describe 'Global Exclusions' do
       c.base_dir = test_dir
     end
 
-    result = Yard::Lint.run(path: test_dir, config:)
+    result = Yard::Lint.run(path: test_dir, config: config)
 
     file_paths = result.offenses.map { |o| o[:location] }
     refute_includes(file_paths, vendor_file)
@@ -58,7 +58,7 @@ describe 'Global Exclusions' do
     end
 
     Dir.chdir(test_dir) do
-      result = Yard::Lint.run(path: '.', config:)
+      result = Yard::Lint.run(path: '.', config: config)
 
       file_paths = result.offenses.map { |o| o[:location] }
       real_vendor_file = File.realpath(vendor_file)
@@ -90,7 +90,7 @@ describe 'Global Exclusions' do
       c.base_dir = test_dir
     end
 
-    result = Yard::Lint.run(path: test_dir, config:)
+    result = Yard::Lint.run(path: test_dir, config: config)
 
     file_paths = result.offenses.map { |o| o[:location] }
     refute_includes(file_paths, deep_file)
@@ -102,7 +102,7 @@ describe 'Global Exclusions' do
       c.base_dir = test_dir
     end
 
-    result = Yard::Lint.run(path: test_dir, config:)
+    result = Yard::Lint.run(path: test_dir, config: config)
 
     file_paths = result.offenses.map { |o| o[:location] }
     refute_includes(file_paths, vendor_file)
@@ -128,7 +128,7 @@ describe 'Global Exclusions' do
       c.base_dir = test_dir
     end
 
-    result = Yard::Lint.run(path: test_dir, config:)
+    result = Yard::Lint.run(path: test_dir, config: config)
 
     file_paths = result.offenses.map { |o| o[:location] }
     refute_includes(file_paths, vendor_file)
@@ -142,7 +142,7 @@ describe 'Global Exclusions' do
       c.base_dir = test_dir
     end
 
-    result = Yard::Lint.run(path: test_dir, config:)
+    result = Yard::Lint.run(path: test_dir, config: config)
 
     file_paths = result.offenses.map { |o| o[:location] }
     refute_includes(file_paths, vendor_file)
@@ -155,10 +155,9 @@ describe 'Global Exclusions' do
       c.base_dir = test_dir
     end
 
-    result = Yard::Lint.run(path: test_dir, config:)
+    result = Yard::Lint.run(path: test_dir, config: config)
 
     file_paths = result.offenses.map { |o| o[:location] }
     refute_includes(file_paths, lib_file)
   end
 end
-

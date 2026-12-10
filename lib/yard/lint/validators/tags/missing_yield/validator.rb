@@ -22,22 +22,22 @@ module Yard
             # not matched.
             # Known limitation: `yield` inside regex literals (e.g. /yield/) is
             # not stripped before scanning; it is rare enough to be acceptable.
-            YIELD_PATTERN = /(?<![:.])\byield\b(?!:)/.freeze
+            YIELD_PATTERN = /(?<![:.])\byield\b(?!:)/
 
             # @return [Regexp] matches full-line Ruby comments
-            COMMENT_LINE_PATTERN = /\A\s*#/.freeze
+            COMMENT_LINE_PATTERN = /\A\s*#/
 
             # Matches simple single- and double-quoted string literals to strip before
             # scanning for the yield keyword, reducing false positives from strings
             # that contain the word "yield".
-            STRING_LITERAL_PATTERN = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.freeze
+            STRING_LITERAL_PATTERN = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/
 
             # Matches user-written @yield, @yieldparam, or @yieldreturn tags in raw
             # docstring text. YARD infers @yield automatically for bare `yield expr`
             # statements and adds it to object.tags(), so we check docstring.all (the
             # raw source text) rather than the parsed tag list to avoid counting
             # YARD-inferred tags as explicit documentation.
-            YIELD_TAG_PATTERN = /^\s*@yield(?:param|return)?(?:\s|$)/.freeze
+            YIELD_TAG_PATTERN = /^\s*@yield(?:param|return)?(?:\s|$)/
 
             # Execute query for a single object during in-process execution.
             # Flags methods that yield without a @yield, @yieldparam, or @yieldreturn tag.

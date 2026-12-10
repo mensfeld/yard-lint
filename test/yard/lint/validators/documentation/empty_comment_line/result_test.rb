@@ -50,4 +50,3 @@ describe 'Yard::Lint::Validators::Documentation::EmptyCommentLine::Result' do
     assert_includes(result.build_message(offense), 'MyClass#process')
   end
 end
-

@@ -308,4 +308,3 @@ describe 'Yard::Lint::Validators::Tags::RedundantParamDescription::Result' do
     assert_equal('RedundantParamDescription', result.offenses.first[:name])
   end
 end
-

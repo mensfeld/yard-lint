@@ -6,7 +6,7 @@ describe 'Example Syntax Warnings' do
   before do
     @config = test_config do |c|
       c.set_validator_config('Tags/ExampleSyntax', 'Enabled', true)
-      end
+    end
   end
 
   it 'suppresses at eol warnings for argument forwarding syntax' do
@@ -38,11 +38,11 @@ describe 'Example Syntax Warnings' do
         Yard::Lint.run(path: file.path, config: @config, progress: false)
       ensure
         $stderr = original_stderr
-        end
+      end
       # Should NOT contain the Ruby parser warning about "..."
       refute_includes(captured_stderr.string, '... at EOL')
       refute_includes(captured_stderr.string, 'should be parenthesized')
-      end
+    end
   end
 
   it 'suppresses warnings for endless ranges in example code' do
@@ -71,7 +71,7 @@ describe 'Example Syntax Warnings' do
         Yard::Lint.run(path: file.path, config: @config, progress: false)
       ensure
         $stderr = original_stderr
-        end
+      end
       # Should not produce any Ruby parser warnings about endless ranges
       # Filter out unrelated library warnings (method redefined in in_process_registry)
       parser_warnings = captured_stderr.string.lines.reject { |l| l.include?('method redefined') || l.include?('previous definition') }
@@ -108,7 +108,6 @@ describe 'Example Syntax Warnings' do
       syntax_errors = result.offenses.select { |o| o[:name] == 'ExampleSyntax' }
       refute_empty(syntax_errors)
       assert_includes(syntax_errors.first[:message], 'syntax error')
-      end
+    end
   end
 end
-

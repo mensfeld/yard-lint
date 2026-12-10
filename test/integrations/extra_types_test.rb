@@ -94,13 +94,13 @@ describe 'Tags/InvalidTypes ExtraTypes configuration' do
 
     # generic is suppressed across all methods that use it
     generic_types_offense = result.offenses.find { |o| o[:name] == 'InvalidTagType' && o[:message].include?('generic_types') }
-    standalone_offense    = result.offenses.find { |o| o[:name] == 'InvalidTagType' && o[:message].include?('standalone_generic') }
+    standalone_offense = result.offenses.find { |o| o[:name] == 'InvalidTagType' && o[:message].include?('standalone_generic') }
     # awaitable is not in ExtraTypes - still flagged
-    multiple_offense      = result.offenses.find { |o| o[:name] == 'InvalidTagType' && o[:message].include?('multiple_custom') }
+    multiple_offense = result.offenses.find { |o| o[:name] == 'InvalidTagType' && o[:message].include?('multiple_custom') }
 
     assert_nil(generic_types_offense, 'generic should not be flagged when in ExtraTypes')
-    assert_nil(standalone_offense,    'standalone generic should not be flagged when in ExtraTypes')
-    refute_nil(multiple_offense,      'awaitable should still be flagged when not in ExtraTypes')
+    assert_nil(standalone_offense, 'standalone generic should not be flagged when in ExtraTypes')
+    refute_nil(multiple_offense, 'awaitable should still be flagged when not in ExtraTypes')
     assert_includes(multiple_offense[:message], 'awaitable')
   end
 end

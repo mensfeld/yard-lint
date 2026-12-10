@@ -91,7 +91,7 @@ module Yard
                 next if in_fence
 
                 non_code = line.gsub(/`[^`]*`/, '')
-                non_code.scan(/\*\*/) do
+                non_code.scan('**') do
                   match = Regexp.last_match
                   # Peek at the surrounding characters without consuming them, so
                   # adjacent runs like `**a**` (single-character bold) still pair up.

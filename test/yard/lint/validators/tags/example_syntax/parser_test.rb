@@ -163,4 +163,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleSyntax::Parser' do
     assert_includes(result[0][:error_message], '<compiled>:1: syntax error')
   end
 end
-

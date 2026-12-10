@@ -42,4 +42,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::MessagesBuilder' do
     assert_includes(message, "'Finding user (with options)'")
   end
 end
-

@@ -199,4 +199,3 @@ describe 'Edge Case Files' do
     assert_respond_to(result, :offenses)
   end
 end
-

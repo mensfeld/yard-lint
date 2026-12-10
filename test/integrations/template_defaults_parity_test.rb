@@ -41,7 +41,7 @@ describe 'Template defaults parity' do
         next unless defaults
 
         exempt = GENERAL_EXEMPT_KEYS +
-                 (INTENTIONAL_DEVIATIONS.dig(template_name, validator_name) || [])
+          (INTENTIONAL_DEVIATIONS.dig(template_name, validator_name) || [])
 
         template_cfg.each do |key, value|
           next if exempt.include?(key)

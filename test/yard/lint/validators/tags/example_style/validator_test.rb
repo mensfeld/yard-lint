@@ -2,7 +2,7 @@
 
 describe 'Yard::Lint::Validators::Tags::ExampleStyle::Validator' do
   it 'enables in process execution' do
-    assert(Yard::Lint::Validators::Tags::ExampleStyle::Validator.in_process?)
+    assert_predicate(Yard::Lint::Validators::Tags::ExampleStyle::Validator, :in_process?)
   end
 
   it 'uses all visibility' do

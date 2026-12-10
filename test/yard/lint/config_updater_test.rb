@@ -266,4 +266,3 @@ describe 'Yard::Lint::ConfigUpdater' do
     FileUtils.rm_f(custom_path) if custom_path
   end
 end
-

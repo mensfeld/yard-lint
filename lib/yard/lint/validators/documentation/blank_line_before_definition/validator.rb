@@ -35,7 +35,7 @@ module Yard
               # block's text, so it covers any such banner without hardcoding its wording.
               return if foreign_comment_block?(object, source_lines, doc_block_line)
 
-              violation_type = blank_count >= 2 ? 'orphaned' : 'single'
+              violation_type = (blank_count >= 2) ? 'orphaned' : 'single'
 
               return unless pattern_enabled?(violation_type)
 
@@ -173,11 +173,11 @@ module Yard
             def ignored_comment_patterns
               @ignored_comment_patterns ||=
                 Array(config_or_default('IgnoredCommentPatterns'))
-                .compact
-                .map { |pattern| pattern.to_s.strip }
-                .reject(&:empty?)
-                .reject { |pattern| pattern == '//' }
-                .filter_map { |pattern| compile_comment_pattern(pattern) }
+                  .compact
+                  .map { |pattern| pattern.to_s.strip }
+                  .reject(&:empty?)
+                  .reject { |pattern| pattern == '//' }
+                  .filter_map { |pattern| compile_comment_pattern(pattern) }
             end
 
             # Compile a single `IgnoredCommentPatterns` entry into a Regexp.

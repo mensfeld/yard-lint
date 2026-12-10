@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedMethodArguments::Re
     assert_respond_to(Yard::Lint::Validators::Documentation::UndocumentedMethodArguments::Result, :offense_name)
   end
 end
-

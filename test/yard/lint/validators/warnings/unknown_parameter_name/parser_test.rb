@@ -25,7 +25,6 @@ describe 'Yard::Lint::Validators::Warnings::UnknownParameterName::Parser' do
   end
 
   it 'call handles empty input' do
-    result = parser.call('')
+    parser.call('')
   end
 end
-

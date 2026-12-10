@@ -15,10 +15,10 @@ module Yard
                 @known_tags ||= begin
                   lib = ::YARD::Tags::Library.instance
                   lib.methods
-                     .grep(/_tag$/)
-                     .map { |m| m.to_s.sub(/_tag$/, '') }
-                     .sort
-                     .freeze
+                    .grep(/_tag$/)
+                    .map { |m| m.to_s.sub(/_tag$/, '') }
+                    .sort
+                    .freeze
                 end
               end
 
@@ -29,10 +29,10 @@ module Yard
                 @known_directives ||= begin
                   lib = ::YARD::Tags::Library.instance
                   lib.methods
-                     .grep(/_directive$/)
-                     .map { |m| m.to_s.sub(/_directive$/, '') }
-                     .sort
-                     .freeze
+                    .grep(/_directive$/)
+                    .map { |m| m.to_s.sub(/_directive$/, '') }
+                    .sort
+                    .freeze
                 end
               end
 
@@ -41,6 +41,7 @@ module Yard
               def all_known_tags
                 @all_known_tags ||= (known_tags + known_directives).freeze
               end
+
               # Build message with suggestion for unknown tag
               # @param offense [Hash] offense data with :message, :location (file), :line keys
               # @return [String] formatted message with suggestion if available
@@ -123,7 +124,7 @@ module Yard
                 # characters).
                 max_length = [unknown_tag.length, tag.length].max
 
-                distance < max_length / 2.0 ? tag : nil
+                (distance < max_length / 2.0) ? tag : nil
               end
 
               # Calculate Levenshtein distance between two strings
@@ -141,7 +142,7 @@ module Yard
 
                 (1..str1.length).each do |i|
                   (1..str2.length).each do |j|
-                    cost = str1[i - 1] == str2[j - 1] ? 0 : 1
+                    cost = (str1[i - 1] == str2[j - 1]) ? 0 : 1
                     matrix[i][j] = [
                       matrix[i - 1][j] + 1,      # deletion
                       matrix[i][j - 1] + 1,      # insertion

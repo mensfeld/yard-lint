@@ -183,4 +183,3 @@ describe 'Invalid Config' do
     end
   end
 end
-

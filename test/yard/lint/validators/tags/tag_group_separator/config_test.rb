@@ -43,4 +43,3 @@ describe 'Yard::Lint::Validators::Tags::TagGroupSeparator::Config' do
     )
   end
 end
-

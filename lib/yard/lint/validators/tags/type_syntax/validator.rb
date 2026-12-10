@@ -17,7 +17,7 @@ module Yard
             NUMERIC_LITERAL = /\A-?\d+(\.\d+)?\z/
 
             private_constant :SYMBOL_LITERAL, :QUOTED_SYMBOL_LITERAL, :STRING_LITERAL,
-                             :NUMERIC_LITERAL
+              :NUMERIC_LITERAL
 
             # Enable in-process execution
             in_process visibility: :public
@@ -29,7 +29,7 @@ module Yard
             # @return [void]
             def in_process_query(object, collector)
               validated_tags = config.validator_config('Tags/TypeSyntax', 'ValidatedTags') ||
-                               Config.defaults['ValidatedTags']
+                Config.defaults['ValidatedTags']
 
               all_typed_tags(object.docstring, validated_tags).each do |tag|
                 next unless tag.types

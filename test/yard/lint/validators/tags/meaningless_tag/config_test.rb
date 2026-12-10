@@ -23,4 +23,3 @@ describe 'Yard::Lint::Validators::Tags::MeaninglessTag::Config' do
     )
   end
 end
-

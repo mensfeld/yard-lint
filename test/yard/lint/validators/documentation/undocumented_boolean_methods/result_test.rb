@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedBooleanMethods::Res
     assert_respond_to(Yard::Lint::Validators::Documentation::UndocumentedBooleanMethods::Result, :offense_name)
   end
 end
-

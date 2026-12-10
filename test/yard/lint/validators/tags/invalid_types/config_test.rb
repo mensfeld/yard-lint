@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Tags::InvalidTypes::Config' do
     )
   end
 end
-

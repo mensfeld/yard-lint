@@ -50,4 +50,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::Config' do
     )
   end
 end
-

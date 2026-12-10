@@ -17,7 +17,7 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedObjects::Parser' do
   end
 
   it 'call handles empty input' do
-    result = parser.call('')
+    parser.call('')
   end
 
   describe 'ExcludedObjects' do

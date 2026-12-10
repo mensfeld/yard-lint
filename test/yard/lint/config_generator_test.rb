@@ -51,7 +51,7 @@ describe 'Yard::Lint::ConfigGenerator' do
     Yard::Lint::ConfigLoader::ALL_VALIDATORS.each do |validator_name|
       assert_includes(content, "#{validator_name}:",
         "Expected config to include #{validator_name}")
-        end
+    end
   end
 
   it 'creates file with default exclusions' do
@@ -110,4 +110,3 @@ describe 'Yard::Lint::ConfigGenerator' do
     assert(config_hash['AllValidators'].key?('FailOnSeverity'))
   end
 end
-

@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Warnings::UnknownParameterName::Config' do
     )
   end
 end
-

@@ -11,4 +11,3 @@ describe 'Yard::Lint::Validators::Tags::TagTypePosition::Config' do
     )
   end
 end
-

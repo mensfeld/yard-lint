@@ -160,4 +160,3 @@ describe 'Yard::Lint::Runner' do
     end
   end
 end
-

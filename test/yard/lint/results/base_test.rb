@@ -175,4 +175,3 @@ describe 'Yard::Lint::Results::Base' do
     assert_equal('warning', result.offenses.first[:severity])
   end
 end
-

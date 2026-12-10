@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Tags::ApiTags' do
     assert_equal(true, Yard::Lint::Validators::Tags::ApiTags.const_defined?(:Result))
   end
 end
-

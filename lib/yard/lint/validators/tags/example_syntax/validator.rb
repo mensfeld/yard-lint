@@ -49,7 +49,7 @@ module Yard
                   line = lines.first.strip
                   # Skip method calls, variable references, or simple expressions
                   next if line.match?(/^[a-z_][a-z0-9_]*(\.| |$)/) ||
-                          (line.match?(/^[A-Z]/) && !line.match?(/^(class|module|def)\s/))
+                    (line.match?(/^[A-Z]/) && !line.match?(/^(class|module|def)\s/))
                 end
 
                 # Try to parse the code
@@ -86,7 +86,7 @@ module Yard
             #   irb( irb>    irb prompt
             #   pry( / [n] pry(   pry prompt
             #   $            shell prompt
-            CONSOLE_PROMPT = /\A\s*(?:>>|\?>|=>|\$\s|irb[\s(>]|(?:\[\d+\]\s*)?pry[\s(>])/.freeze
+            CONSOLE_PROMPT = /\A\s*(?:>>|\?>|=>|\$\s|irb[\s(>]|(?:\[\d+\]\s*)?pry[\s(>])/
 
             private_constant :CONSOLE_PROMPT
 

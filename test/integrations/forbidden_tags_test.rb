@@ -11,8 +11,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -30,8 +30,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -48,8 +48,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -66,8 +66,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -86,8 +86,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'param', 'Types' => ['Object'] }
-             ])
+        { 'Tag' => 'param', 'Types' => ['Object'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -105,8 +105,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'param', 'Types' => ['Object'] }
-             ])
+        { 'Tag' => 'param', 'Types' => ['Object'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -123,8 +123,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'api' }
-             ])
+        { 'Tag' => 'api' }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -141,8 +141,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'api' }
-             ])
+        { 'Tag' => 'api' }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -159,10 +159,10 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] },
-               { 'Tag' => 'param', 'Types' => ['Object'] },
-               { 'Tag' => 'api' }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] },
+        { 'Tag' => 'param', 'Types' => ['Object'] },
+        { 'Tag' => 'api' }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -183,8 +183,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', false)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -209,8 +209,8 @@ describe 'Forbidden Tags' do
     config = test_config do |c|
       c.set_validator_config('Tags/ForbiddenTags', 'Enabled', true)
       c.set_validator_config('Tags/ForbiddenTags', 'ForbiddenPatterns', [
-               { 'Tag' => 'return', 'Types' => ['void'] }
-             ])
+        { 'Tag' => 'return', 'Types' => ['void'] }
+      ])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -221,4 +221,3 @@ describe 'Forbidden Tags' do
     assert_includes(offense[:message], 'not allowed')
   end
 end
-

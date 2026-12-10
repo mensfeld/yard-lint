@@ -262,7 +262,7 @@ module Yard
           captured
         ensure
           sc = YARD::Logger.instance.singleton_class
-          sc.remove_method(:warn) if sc.public_instance_methods(false).include?(:warn)
+          sc.remove_method(:warn) if sc.public_method_defined?(:warn, false)
         end
       end
     end

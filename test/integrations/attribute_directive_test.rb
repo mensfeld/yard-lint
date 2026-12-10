@@ -160,13 +160,13 @@ describe 'Attribute Directive' do
       result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
       flagged = result.offenses
-                      .select { |o| o[:name] == 'UndocumentedMethodArgument' }
-                      .map { |o| o[:method_name] }
-                      .sort
+        .select { |o| o[:name] == 'UndocumentedMethodArgument' }
+        .map { |o| o[:method_name] }
+        .sort
 
       expected = %w[multiple_undocumented partially_documented regular_setter= undocumented_param].sort
 
-      assert_equal(expected, flagged, "Only non-attribute methods with missing docs should be flagged")
+      assert_equal(expected, flagged, 'Only non-attribute methods with missing docs should be flagged')
     end
   end
 end

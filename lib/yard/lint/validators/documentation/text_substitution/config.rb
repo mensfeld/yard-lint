@@ -12,8 +12,8 @@ module Yard
               'Enabled' => false,
               'Severity' => 'warning',
               'Substitutions' => {
-                "—" => '-', # em-dash (—)
-                "–" => '-'  # en-dash (–)
+                '—' => '-', # em-dash (—)
+                '–' => '-'  # en-dash (–)
               }
             }.freeze
           end

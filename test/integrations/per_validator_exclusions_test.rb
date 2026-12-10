@@ -249,8 +249,8 @@ describe 'Per Validator Exclusions' do
     result = runner.run
 
     # Should NOT complain about undocumented private methods
-    undoc_object_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' && o[:element] != "AnsiHelper#red" }
-    undoc_arg_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedMethodArgument' && o[:method_name] != "red" }
+    undoc_object_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' && o[:element] != 'AnsiHelper#red' }
+    undoc_arg_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedMethodArgument' && o[:method_name] != 'red' }
 
     assert_empty(undoc_object_offenses)
     assert_empty(undoc_arg_offenses)
@@ -259,7 +259,7 @@ describe 'Per Validator Exclusions' do
     undoc_public_object_offenses = result.offenses.select { |o| o[:name] == 'UndocumentedObject' }
 
     refute_empty(undoc_public_object_offenses)
-    assert_equal("AnsiHelper#red", undoc_public_object_offenses.first[:element])
+    assert_equal('AnsiHelper#red', undoc_public_object_offenses.first[:element])
 
     # But SHOULD enforce tag order on documented private methods
     tag_order_offenses = result.offenses.select { |o| o[:name] == 'InvalidTagOrder' }
@@ -603,4 +603,3 @@ describe 'Per Validator Exclusions' do
     refute_empty(tag_order_offenses)
   end
 end
-

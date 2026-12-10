@@ -17,7 +17,7 @@ describe 'Yard::Lint::Validators::Tags::Order::Parser' do
   end
 
   it 'call handles empty input' do
-    result = parser.call('')
+    parser.call('')
   end
 
   it 'call pairs each offense with its own expected order' do
@@ -57,4 +57,3 @@ describe 'Yard::Lint::Validators::Tags::Order::Parser' do
     assert_equal('return,example', second[:order])
   end
 end
-

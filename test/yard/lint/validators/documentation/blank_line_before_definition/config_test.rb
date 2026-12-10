@@ -39,4 +39,3 @@ describe 'Yard::Lint::Validators::Documentation::BlankLineBeforeDefinition::Conf
     )
   end
 end
-

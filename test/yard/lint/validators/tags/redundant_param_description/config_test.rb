@@ -54,4 +54,3 @@ describe 'Yard::Lint::Validators::Tags::RedundantParamDescription::Config' do
     )
   end
 end
-

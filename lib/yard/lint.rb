@@ -9,7 +9,6 @@ require 'pathname'
 require 'digest'
 require 'did_you_mean'
 require 'yard'
-require 'set'
 
 # YARD Lint - comprehensive linter for YARD documentation
 module Yard
@@ -39,12 +38,12 @@ module Yard
 
         # Determine files to lint based on source, diff mode, or normal path expansion
         files = if source
-                  [File.expand_path(path)]
-                elsif diff
-                  get_diff_files(diff, path, config)
-                else
-                  expand_path(path, config)
-                end
+          [File.expand_path(path)]
+        elsif diff
+          get_diff_files(diff, path, config)
+        else
+          expand_path(path, config)
+        end
 
         runner = Runner.new(files, config, source: source)
 
@@ -91,18 +90,18 @@ module Yard
       def get_diff_files(diff, path, config)
         # Get changed files from git based on mode
         git_files = case diff[:mode]
-                    when :ref
-                      # When no explicit REF was given, honor the configured
-                      # DefaultBaseRef before falling back to main/master.
-                      base_ref = diff[:base_ref] || config&.diff_mode_default_base_ref
-                      Git.changed_files(base_ref, path)
-                    when :staged
-                      Git.staged_files(path)
-                    when :changed
-                      Git.uncommitted_files(path)
-                    else
-                      raise ArgumentError, "Unknown diff mode: #{diff[:mode]}"
-                    end
+        when :ref
+          # When no explicit REF was given, honor the configured
+          # DefaultBaseRef before falling back to main/master.
+          base_ref = diff[:base_ref] || config&.diff_mode_default_base_ref
+          Git.changed_files(base_ref, path)
+        when :staged
+          Git.staged_files(path)
+        when :changed
+          Git.uncommitted_files(path)
+        else
+          raise ArgumentError, "Unknown diff mode: #{diff[:mode]}"
+        end
 
         # Apply exclusion patterns
         git_files.reject { |file| config.excluded_path?(file, config.exclude) }

@@ -53,4 +53,3 @@ describe 'Yard::Lint::Validators::Tags::TagGroupSeparator::Result' do
     assert_includes(offense[:message], 'return')
   end
 end
-

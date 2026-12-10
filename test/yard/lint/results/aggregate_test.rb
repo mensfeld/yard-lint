@@ -199,4 +199,3 @@ describe 'Yard::Lint::Results::Aggregate' do
     assert_equal(0, agg.exit_code)
   end
 end
-

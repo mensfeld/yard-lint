@@ -374,7 +374,7 @@ describe 'AllowedMethods (Documentation/UndocumentedMethodArguments)' do
     RUBY
     result = lint(file, config_with_allowed(['call']))
     undoc = result.offenses.select { |o| o[:name].to_s == 'UndocumentedObject' }
-    assert(undoc.any?, 'UndocumentedObjects should still flag the undocumented class/method')
+    assert_predicate(undoc, :any?, 'UndocumentedObjects should still flag the undocumented class/method')
   end
 
   it 'does not skip methods that are already fully documented' do

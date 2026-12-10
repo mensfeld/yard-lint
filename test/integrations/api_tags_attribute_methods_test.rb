@@ -20,8 +20,8 @@ describe 'Tags/ApiTags attribute methods' do
 
   def api_tag_offenses
     Yard::Lint.run(path: fixture_path, config: config, progress: false)
-              .offenses
-              .select { |o| o[:name] == 'ApiTag' }
+      .offenses
+      .select { |o| o[:name] == 'ApiTag' }
   end
 
   def api_tag_offense_for(object_name)

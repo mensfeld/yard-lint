@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleSyntax' do
     assert_equal(true, Yard::Lint::Validators::Tags::ExampleSyntax.const_defined?(:MessagesBuilder))
   end
 end
-

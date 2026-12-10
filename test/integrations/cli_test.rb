@@ -87,7 +87,7 @@ describe 'Cli' do
           &:read
         )
         assert_equal(0, $CHILD_STATUS.exitstatus,
-                     "Expected clean exit for well-documented source, output: #{output}")
+          "Expected clean exit for well-documented source, output: #{output}")
       end
     end
 
@@ -107,7 +107,7 @@ describe 'Cli' do
           &:read
         )
         assert_includes(output, virtual,
-                        "Expected virtual path in offense output, got:\n#{output}")
+          "Expected virtual path in offense output, got:\n#{output}")
       end
     end
 
@@ -128,4 +128,3 @@ describe 'Cli' do
     end
   end
 end
-

@@ -149,4 +149,3 @@ describe 'Markdown Syntax' do
     assert_includes(message, 'Unclosed bold formatting')
   end
 end
-

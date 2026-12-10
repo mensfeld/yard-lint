@@ -45,4 +45,3 @@ describe 'Yard::Lint::Validators::Tags::NonAsciiType::Validator' do
     refute_match(pattern, hash_type)
   end
 end
-

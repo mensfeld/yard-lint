@@ -148,4 +148,3 @@ describe 'Empty Initialize Methods' do
     })
   end
 end
-

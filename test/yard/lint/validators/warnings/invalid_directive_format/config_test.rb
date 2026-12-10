@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Warnings::InvalidDirectiveFormat::Config' do
     )
   end
 end
-

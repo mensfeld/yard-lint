@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Documentation::EmptyCommentLine::Config' do
     )
   end
 end
-

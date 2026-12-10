@@ -43,4 +43,3 @@ describe 'Yard::Lint::Validators::Tags::Order::Config' do
     )
   end
 end
-

@@ -14,7 +14,7 @@ module Yard
         # @example Bad - @abstract tag on implemented method
         #   # @abstract
         #   def process
-        #     puts "This is actually implemented!"
+        #     puts 'This is actually implemented!'
         #   end
         #
         # @example Good - @abstract method raises NotImplementedError

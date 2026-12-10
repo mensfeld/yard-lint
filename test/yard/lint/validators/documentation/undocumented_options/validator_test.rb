@@ -22,4 +22,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedOptions::Validator'
     assert_equal(true, Yard::Lint::Validators::Documentation::UndocumentedOptions::Validator.in_process?)
   end
 end
-

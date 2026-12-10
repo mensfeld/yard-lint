@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Warnings::InvalidDirectiveFormat::Result' do
     assert_equal([], result.offenses)
   end
 end
-

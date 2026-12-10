@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Tags::OptionTags::MessagesBuilder' do
     )
   end
 end
-

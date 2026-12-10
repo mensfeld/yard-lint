@@ -84,4 +84,3 @@ describe 'Yard::Lint::Validators::Tags::CollectionType::Parser' do
     assert_equal([], result)
   end
 end
-

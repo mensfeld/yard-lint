@@ -21,7 +21,7 @@ module Yard
                 located = listed.join(', ')
                 located += " (+#{remainder} more)" if remainder.positive?
 
-                differ = offense[:conflict] == 'differ' ? ' The docstrings differ, so content is lost.' : ''
+                differ = (offense[:conflict] == 'differ') ? ' The docstrings differ, so content is lost.' : ''
 
                 "Namespace `#{offense[:namespace]}` is documented in #{sites.size} files; " \
                   "YARD keeps only one docstring and discards the rest.#{differ} " \

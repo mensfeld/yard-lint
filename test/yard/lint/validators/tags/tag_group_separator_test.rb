@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Tags::TagGroupSeparator' do
     assert_equal(true, Yard::Lint::Validators::Tags::TagGroupSeparator.const_defined?(:Result))
   end
 end
-

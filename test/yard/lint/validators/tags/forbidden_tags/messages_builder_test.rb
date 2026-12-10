@@ -10,7 +10,7 @@ describe 'Yard::Lint::Validators::Tags::ForbiddenTags::MessagesBuilder' do
 
     message = Yard::Lint::Validators::Tags::ForbiddenTags::MessagesBuilder.call(offense)
     assert_equal(
-      "Forbidden tag pattern detected: @return [void]. " \
+      'Forbidden tag pattern detected: @return [void]. ' \
       "Type(s) 'void' are not allowed for @return.",
       message
     )
@@ -42,7 +42,7 @@ describe 'Yard::Lint::Validators::Tags::ForbiddenTags::MessagesBuilder' do
     message = Yard::Lint::Validators::Tags::ForbiddenTags::MessagesBuilder.call(offense)
 
     assert_equal(
-      "Forbidden tag pattern detected: @param [Object,Hash]. " \
+      'Forbidden tag pattern detected: @param [Object,Hash]. ' \
       "Type(s) 'Object,Hash' are not allowed for @param.",
       message
     )
@@ -64,4 +64,3 @@ describe 'Yard::Lint::Validators::Tags::ForbiddenTags::MessagesBuilder' do
     )
   end
 end
-

@@ -19,4 +19,3 @@ describe 'Yard::Lint::Validators::Tags::ForbiddenTags::Config' do
     )
   end
 end
-

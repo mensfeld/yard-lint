@@ -207,13 +207,13 @@ module Yard
           next if INHERITANCE_KEYS.include?(key)
 
           result[key] = if value.is_a?(Hash) && result[key].is_a?(Hash)
-                          merge_configs(result[key], value)
-                        elsif value.is_a?(Array) && result[key].is_a?(Array)
-                          # For arrays, override completely (RuboCop behavior)
-                          value
-                        else
-                          value
-                        end
+            merge_configs(result[key], value)
+          elsif value.is_a?(Array) && result[key].is_a?(Array)
+            # For arrays, override completely (RuboCop behavior)
+            value
+          else
+            value
+          end
         end
 
         result

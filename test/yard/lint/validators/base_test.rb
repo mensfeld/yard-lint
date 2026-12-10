@@ -193,8 +193,7 @@ describe 'YardLintValidatorsBaseCachedLines' do
       lines = validator.send(:cached_lines, file.path)
 
       assert(lines.all?(&:valid_encoding?), 'expected scrubbed lines to be valid UTF-8')
-      assert(lines.first.match?(/\A#/), 'scrubbed line should match a UTF-8 regex without raising')
+      assert_match(/\A#/, lines.first, 'scrubbed line should match a UTF-8 regex without raising')
     end
   end
 end
-

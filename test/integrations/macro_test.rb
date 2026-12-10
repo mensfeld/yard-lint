@@ -14,13 +14,12 @@ describe 'Macro' do
   it 'macro attachment and expansion correctly attaches and expands macros across files' do
     result = Yard::Lint.run(path: fixtures_path, config: config, progress: false)
 
-    assert_operator(result.count, :==, 0)
+    assert_equal(0, result.count)
   end
 
   it 'macro attachment and expansion correctly attaches and expands macros across files reversed order' do
     result = Yard::Lint.run(path: fixtures_path.reverse, config: config, progress: false)
 
-    assert_operator(result.count, :==, 0)
+    assert_equal(0, result.count)
   end
 end
-

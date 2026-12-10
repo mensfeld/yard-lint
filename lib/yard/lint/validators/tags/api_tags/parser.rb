@@ -27,8 +27,8 @@ module Yard
                 object_name = match[3]
 
                 api_value = if status_line.start_with?('invalid:')
-                              status_line.sub('invalid:', '')
-                            end
+                  status_line.sub('invalid:', '')
+                end
 
                 results << {
                   name: 'ApiTag',

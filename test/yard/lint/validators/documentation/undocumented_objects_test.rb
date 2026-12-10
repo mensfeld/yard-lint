@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedObjects' do
     assert_equal(true, Yard::Lint::Validators::Documentation::UndocumentedObjects.const_defined?(:Result))
   end
 end
-

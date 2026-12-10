@@ -345,4 +345,3 @@ describe 'Unknown Parameter Name' do
     assert_includes(kwarg_offense[:message], "did you mean 'kwargs'?")
   end
 end
-

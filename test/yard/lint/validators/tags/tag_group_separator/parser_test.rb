@@ -88,4 +88,3 @@ describe 'Yard::Lint::Validators::Tags::TagGroupSeparator::Parser' do
     assert_equal('return->error', second[:separators])
   end
 end
-

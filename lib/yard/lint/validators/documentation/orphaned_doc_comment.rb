@@ -18,11 +18,11 @@ module Yard
         # @example Bad - comment before variable assignment
         #   # @param name [String] the name
         #   # @return [void]
-        #   MY_CONSTANT = "value"
+        #   MY_CONSTANT = 'value'
         #
         # @example Bad - comment before require
         #   # @param name [String] the name
-        #   require "some_gem"
+        #   require 'some_gem'
         #
         # @example Bad - comment at end of file
         #   # @param name [String] the name

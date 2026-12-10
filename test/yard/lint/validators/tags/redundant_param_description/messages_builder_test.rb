@@ -215,4 +215,3 @@ describe 'Yard::Lint::Validators::Tags::RedundantParamDescription::MessagesBuild
     end
   end
 end
-

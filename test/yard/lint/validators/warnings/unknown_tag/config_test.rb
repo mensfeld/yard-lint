@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Warnings::UnknownTag::Config' do
     )
   end
 end
-

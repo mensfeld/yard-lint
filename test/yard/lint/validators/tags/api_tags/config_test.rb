@@ -31,4 +31,3 @@ describe 'Yard::Lint::Validators::Tags::ApiTags::Config' do
     )
   end
 end
-

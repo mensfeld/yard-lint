@@ -12,7 +12,7 @@ describe 'Yard::Lint::Executor::InProcessRegistry' do
   end
 
   it 'initialize sets parsed to false' do
-    refute(registry.parsed?)
+    refute_predicate(registry, :parsed?)
   end
 
   it 'parse with files populates the registry' do
@@ -83,7 +83,7 @@ describe 'Yard::Lint::Executor::InProcessRegistry' do
 
   it 'parse with source marks registry as parsed' do
     registry.parse(['/virtual/file.rb'], source: '# Documented\nclass Foo; end')
-    assert(registry.parsed?)
+    assert_predicate(registry, :parsed?)
   end
 
   it 'parse with files marks registry as parsed' do
@@ -92,7 +92,7 @@ describe 'Yard::Lint::Executor::InProcessRegistry' do
     file.close
 
     registry.parse([file.path])
-    assert(registry.parsed?)
+    assert_predicate(registry, :parsed?)
   ensure
     file.unlink
   end
@@ -360,9 +360,9 @@ describe 'Yard::Lint::Executor::InProcessRegistry' do
 
   it 'clear resets parsed state' do
     registry.parse(['/virtual/file.rb'], source: '# Doc\nclass Foo; end')
-    assert(registry.parsed?)
+    assert_predicate(registry, :parsed?)
 
     registry.clear!
-    refute(registry.parsed?)
+    refute_predicate(registry, :parsed?)
   end
 end

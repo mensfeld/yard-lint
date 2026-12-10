@@ -31,7 +31,7 @@ describe 'TextSubstitution' do
 
   it 'detects em-dash in documentation' do
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
-    offenses = text_sub_offenses(result).select { |o| o[:forbidden] == "—" }
+    offenses = text_sub_offenses(result).select { |o| o[:forbidden] == '—' }
     refute_empty(offenses)
     assert(offenses.all? { |o| o[:message].include?("'—'") })
     assert(offenses.all? { |o| o[:message].include?("'-'") })
@@ -39,7 +39,7 @@ describe 'TextSubstitution' do
 
   it 'detects en-dash in documentation' do
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
-    offenses = text_sub_offenses(result).select { |o| o[:forbidden] == "–" }
+    offenses = text_sub_offenses(result).select { |o| o[:forbidden] == '–' }
     refute_empty(offenses)
   end
 
@@ -74,7 +74,7 @@ describe 'TextSubstitution' do
       def render; end
     RUBY
     result = Yard::Lint.run(path: file, config: config, progress: false)
-    offenses = text_sub_offenses(result).select { |o| o[:forbidden] == "—" }
+    offenses = text_sub_offenses(result).select { |o| o[:forbidden] == '—' }
     refute_empty(offenses)
   end
 
@@ -96,15 +96,15 @@ describe 'TextSubstitution' do
     offenses = text_sub_offenses(result)
 
     assert_equal(2, offenses.size)
-    assert_includes(offenses.map { |o| o[:forbidden] }, "—")
-    assert_includes(offenses.map { |o| o[:forbidden] }, "–")
+    assert_includes(offenses.map { |o| o[:forbidden] }, '—')
+    assert_includes(offenses.map { |o| o[:forbidden] }, '–')
   end
 
   it 'respects user-configured substitutions' do
     custom_config = test_config do |c|
       c.set_validator_config('Documentation/TextSubstitution', 'Enabled', true)
       c.set_validator_config('Documentation/TextSubstitution', 'Substitutions',
-                             { '...' => 'ellipsis' })
+        { '...' => 'ellipsis' })
     end
 
     file = create_test_file('custom_sub.rb', <<~RUBY)
@@ -138,7 +138,7 @@ describe 'TextSubstitution' do
     custom_config = test_config do |c|
       c.set_validator_config('Documentation/TextSubstitution', 'Enabled', true)
       c.set_validator_config('Documentation/TextSubstitution', 'Substitutions',
-                             { 'a|b' => 'c' })
+        { 'a|b' => 'c' })
     end
 
     file = create_test_file('pipe_in_forbidden.rb', <<~RUBY)

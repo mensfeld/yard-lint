@@ -318,4 +318,3 @@ describe 'Example Style E2e' do
     end
   end
 end
-

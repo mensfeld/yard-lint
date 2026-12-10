@@ -31,4 +31,3 @@ describe 'Yard::Lint::Validators::Tags::Order::MessagesBuilder' do
     )
   end
 end
-

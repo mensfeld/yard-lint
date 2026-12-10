@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Semantic::AbstractMethods::Config' do
     )
   end
 end
-

@@ -11,7 +11,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects return before param' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -24,7 +24,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects note before return' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -35,7 +35,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects note before example' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -46,7 +46,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects see before return' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -57,7 +57,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects todo before note' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -68,7 +68,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects yield tags in wrong order' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -79,7 +79,7 @@ describe 'Tag Order' do
   end
 
   it 'detecting invalid tag order detects raise before return' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -90,7 +90,7 @@ describe 'Tag Order' do
   end
 
   it 'correct tag order does not flag methods with correct full tag order' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -101,7 +101,7 @@ describe 'Tag Order' do
   end
 
   it 'correct tag order does not flag methods with correct partial tag order' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -112,7 +112,7 @@ describe 'Tag Order' do
   end
 
   it 'correct tag order does not flag simple param return order' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -123,7 +123,7 @@ describe 'Tag Order' do
   end
 
   it 'consecutive same tags does not flag multiple consecutive param tags' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -134,7 +134,7 @@ describe 'Tag Order' do
   end
 
   it 'consecutive same tags does not flag multiple consecutive note tags' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -145,7 +145,7 @@ describe 'Tag Order' do
   end
 
   it 'consecutive same tags does not flag multiple consecutive example tags' do
-    result = Yard::Lint.run(path: fixture_path, config:, progress: false)
+    result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     offenses = result.offenses.select do |o|
       o[:name] == 'InvalidTagOrder' &&
@@ -173,4 +173,3 @@ describe 'Tag Order' do
     assert_empty(order_offenses)
   end
 end
-

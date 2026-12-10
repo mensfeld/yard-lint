@@ -140,4 +140,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::Parser' do
     assert_equal([], result)
   end
 end
-

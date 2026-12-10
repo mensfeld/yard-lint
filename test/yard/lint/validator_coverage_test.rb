@@ -13,7 +13,7 @@ describe 'Yard::Lint::ValidatorCoverage' do
 
     @all_validators.each do |validator_name|
       assert_includes(config_content, "#{validator_name}:",
-                      "Missing validator #{validator_name} in .yard-lint.yml")
+        "Missing validator #{validator_name} in .yard-lint.yml")
     end
   end
 
@@ -23,7 +23,7 @@ describe 'Yard::Lint::ValidatorCoverage' do
 
     @all_validators.each do |validator_name|
       assert_includes(template_content, "#{validator_name}:",
-                      "Missing validator #{validator_name} in default_config.yml")
+        "Missing validator #{validator_name} in default_config.yml")
     end
   end
 
@@ -33,8 +33,7 @@ describe 'Yard::Lint::ValidatorCoverage' do
 
     @all_validators.each do |validator_name|
       assert_includes(template_content, "#{validator_name}:",
-                      "Missing validator #{validator_name} in strict_config.yml")
+        "Missing validator #{validator_name} in strict_config.yml")
     end
   end
 end
-
