@@ -2,6 +2,7 @@
 
 require 'English'
 require 'json'
+require 'open3'
 require 'shellwords'
 
 describe 'Cli' do
@@ -116,10 +117,8 @@ describe 'Cli' do
 
       Dir.mktmpdir do |dir|
         virtual = File.join(dir, 'json_stdin.rb')
-        output = IO.popen(
-          "printf #{Shellwords.escape(source)} | #{@bin_path} --stdin #{Shellwords.escape(virtual)} " \
-          '--format json --no-progress 2>&1',
-          &:read
+        output, _stderr, _status = Open3.capture3(
+          @bin_path, '--stdin', virtual, '--format', 'json', '--no-progress', stdin_data: source
         )
         parsed = JSON.parse(output)
         assert(parsed.key?('offense_count'))

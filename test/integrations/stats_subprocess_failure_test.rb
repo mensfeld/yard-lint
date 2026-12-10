@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'json'
 require 'open3'
 
 # Proves that documentation coverage is reported as unknown (not 100%) when the
@@ -34,7 +35,7 @@ describe 'Stats subprocess failure' do
       # Fake xargs, not yard: bundler/setup puts the bundle's bin dir, which holds
       # the real yard, in front of PATH in the child process
       fake_xargs = File.join(@fake_bin, 'xargs')
-      File.write(fake_xargs, "#!/bin/sh\nexit 1\n")
+      File.write(fake_xargs, "#!/bin/sh\ntouch \"$0.called\"\nexit 1\n")
       File.chmod(0o755, fake_xargs)
       File.write(File.join(@dir, 'foo.rb'), <<~RUBY)
         # frozen_string_literal: true
@@ -97,6 +98,26 @@ describe 'Stats subprocess failure' do
 
       assert_equal(1, result[:exit_code])
       assert_includes(result[:stderr], 'Error: Documentation coverage could not be calculated, minimum is 50.0%')
+    end
+
+    %w[json sarif].each do |format|
+      it "reports the failed MinCoverage gate on stderr in #{format} format and keeps stdout valid JSON" do
+        result = run_yard_lint('--format', format, '--min-coverage', '50', 'foo.rb')
+
+        assert_equal(1, result[:exit_code])
+        assert_equal(
+          "Error: Documentation coverage could not be calculated, minimum is 50.0%\n",
+          result[:stderr]
+        )
+        JSON.parse(result[:stdout])
+      end
+
+      it "does not run the stats subprocess in #{format} format without MinCoverage" do
+        result = run_yard_lint('--format', format, 'foo.rb')
+
+        assert_equal(0, result[:exit_code])
+        refute_path_exists(File.join(@fake_bin, 'xargs.called'))
+      end
     end
   end
 end
