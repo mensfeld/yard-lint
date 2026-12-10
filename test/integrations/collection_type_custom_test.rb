@@ -15,7 +15,7 @@ describe 'CollectionType custom classes' do
     result = Yard::Lint.run(path: fixture_path, config: test_config, progress: false)
 
     refute(offenses_for(result).any? { |o| o[:message].include?('MyHash') },
-           'a custom MyHash class was flagged as a collection-style violation')
+      'a custom MyHash class was flagged as a collection-style violation')
     # The genuine short-style Hash is still flagged
     assert(offenses_for(result).any? { |o| o[:message].include?('Hash<Symbol, String>') })
   end
@@ -26,6 +26,6 @@ describe 'CollectionType custom classes' do
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
 
     refute(offenses_for(result).any? { |o| o[:message].include?('ByteArray') },
-           'a custom ByteArray class was flagged as a collection-style violation')
+      'a custom ByteArray class was flagged as a collection-style violation')
   end
 end

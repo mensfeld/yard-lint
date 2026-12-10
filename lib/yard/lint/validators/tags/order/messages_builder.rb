@@ -13,10 +13,10 @@ module Yard
               # @return [String] formatted message
               def call(offense)
                 expected_order = offense[:order]
-                                 .to_s
-                                 .split(',')
-                                 .map { |tag| "`#{tag}`" }
-                                 .join(', ')
+                  .to_s
+                  .split(',')
+                  .map { |tag| "`#{tag}`" }
+                  .join(', ')
 
                 "The `#{offense[:method_name]}` has yard tags in an invalid order. " \
                   "Following tags need to be in the presented order: #{expected_order}."

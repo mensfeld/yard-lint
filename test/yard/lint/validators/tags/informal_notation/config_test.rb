@@ -39,4 +39,3 @@ describe 'Yard::Lint::Validators::Tags::InformalNotation::Config' do
     )
   end
 end
-

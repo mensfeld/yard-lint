@@ -29,4 +29,3 @@ describe 'Yard::Lint::Validators::Tags::TypeSyntax::Config' do
     )
   end
 end
-

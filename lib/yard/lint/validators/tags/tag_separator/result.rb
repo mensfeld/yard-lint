@@ -8,9 +8,9 @@ module Yard
           # Result object for tag separator validation.
           # Transforms parsed separator violations into offense objects.
           class Result < Results::Base
-            self.default_severity = "convention"
-            self.offense_type = "method"
-            self.offense_name = "MissingTagSeparator"
+            self.default_severity = 'convention'
+            self.offense_type = 'method'
+            self.offense_name = 'MissingTagSeparator'
 
             # Build human-readable message for tag separator offense.
             #

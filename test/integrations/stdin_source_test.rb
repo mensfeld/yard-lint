@@ -18,8 +18,8 @@ describe 'Stdin/In-memory source linting' do
       config = test_config
       result = Yard::Lint.run(path: '/virtual/undocumented.rb', source: source, config: config, progress: false)
 
-      refute(result.clean?)
-      assert(result.offenses.any?)
+      refute_predicate(result, :clean?)
+      assert_predicate(result.offenses, :any?)
     end
 
     it 'lints a well-documented class from memory and finds no Documentation offenses' do
@@ -59,10 +59,10 @@ describe 'Stdin/In-memory source linting' do
       config = test_config
       result = Yard::Lint.run(path: virtual, source: source, config: config, progress: false)
 
-      assert(result.offenses.any?)
+      assert_predicate(result.offenses, :any?)
       result.offenses.each do |offense|
         assert_equal(virtual, offense[:location],
-                     "Expected offense location to be virtual path, got: #{offense[:location]}")
+          "Expected offense location to be virtual path, got: #{offense[:location]}")
       end
     end
 
@@ -81,7 +81,7 @@ describe 'Stdin/In-memory source linting' do
       disk_names = disk_result.offenses.map { |o| o[:name] }.sort
       memory_names = memory_result.offenses.map { |o| o[:name] }.sort
       assert_equal(disk_names, memory_names,
-                   'In-memory linting should find the same offenses as disk-based linting')
+        'In-memory linting should find the same offenses as disk-based linting')
     end
 
     it 'does not read the file from disk when source is given' do
@@ -102,7 +102,7 @@ describe 'Stdin/In-memory source linting' do
       # InjectedClass should appear in offenses; no real lib classes should.
       offense_messages = result.offenses.map { |o| o[:message] }.join(' ')
       assert_includes(offense_messages, 'InjectedClass',
-                      'Offenses should reference InjectedClass from in-memory source')
+        'Offenses should reference InjectedClass from in-memory source')
     end
   end
 

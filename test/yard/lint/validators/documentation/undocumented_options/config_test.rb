@@ -34,4 +34,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedOptions::Config' do
     )
   end
 end
-

@@ -43,7 +43,7 @@ describe 'Todo Generation' do
           end
         end
       RUBY
-      end
+    end
   end
 
   def create_clean_file
@@ -62,7 +62,7 @@ describe 'Todo Generation' do
     result = run_yard_lint('--auto-gen-config')
 
     assert_equal(0, result[:exit_code])
-    assert(File.exist?('.yard-lint-todo.yml'))
+    assert_path_exists('.yard-lint-todo.yml')
   end
 
   it 'auto gen config with violations displays success message' do
@@ -99,14 +99,14 @@ describe 'Todo Generation' do
       assert_includes(validator_name, '/')
       assert(config.key?('Exclude'))
       assert_kind_of(Array, config['Exclude'])
-      end
+    end
   end
 
   it 'auto gen config with violations creates or updates yard lint yml to inherit from todo file' do
     create_file_with_violations
     run_yard_lint('--auto-gen-config')
 
-    assert(File.exist?('.yard-lint.yml'))
+    assert_path_exists('.yard-lint.yml')
 
     config = YAML.load_file('.yard-lint.yml')
     assert_includes(config['inherit_from'], '.yard-lint-todo.yml')
@@ -123,7 +123,7 @@ describe 'Todo Generation' do
         # Should not contain absolute paths
         refute(pattern.start_with?('/'))
         refute_includes(pattern, @test_dir)
-        end
+      end
     end
   end
 
@@ -145,7 +145,7 @@ describe 'Todo Generation' do
     result = run_yard_lint('--auto-gen-config')
 
     assert_equal(0, result[:exit_code])
-    refute(File.exist?('.yard-lint-todo.yml'))
+    refute_path_exists('.yard-lint-todo.yml')
   end
 
   it 'auto gen config with clean codebase displays appropriate message' do
@@ -283,7 +283,7 @@ describe 'Todo Generation' do
     result = run_yard_lint('--auto-gen-config', 'lib/')
 
     assert_equal(0, result[:exit_code])
-    assert(File.exist?('.yard-lint-todo.yml'))
+    assert_path_exists('.yard-lint-todo.yml')
   end
 
   # -- regenerate-todo --
@@ -316,7 +316,7 @@ describe 'Todo Generation' do
     result = run_yard_lint('--auto-gen-config', '--exclude-limit', '3')
 
     assert_equal(0, result[:exit_code])
-    assert(File.exist?('.yard-lint-todo.yml'))
+    assert_path_exists('.yard-lint-todo.yml')
   end
 
   it 'exclude limit affects grouping behavior' do
@@ -417,7 +417,7 @@ describe 'Todo Generation' do
       doc_pos = content.index(doc_validators.first)
       tags_pos = content.index(tags_validators.first)
       assert_operator(doc_pos, :<, tags_pos)
-      end
+    end
   end
 
   # -- error handling --
@@ -455,7 +455,6 @@ describe 'Todo Generation' do
     result = run_yard_lint('--auto-gen-config')
 
     assert_equal(0, result[:exit_code])
-    assert(File.exist?('.yard-lint-todo.yml'))
+    assert_path_exists('.yard-lint-todo.yml')
   end
 end
-

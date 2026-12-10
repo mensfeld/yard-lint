@@ -21,9 +21,9 @@ describe 'Undocumented module functions' do
     result = Yard::Lint.run(path: files, config: config, progress: false)
 
     result.offenses
-          .select { |o| o[:name] == 'UndocumentedObject' }
-          .map { |o| o[:message][/`(.+)`/, 1] }
-          .sort
+      .select { |o| o[:name] == 'UndocumentedObject' }
+      .map { |o| o[:message][/`(.+)`/, 1] }
+      .sort
   end
 
   [[], ['--private']].each do |options|

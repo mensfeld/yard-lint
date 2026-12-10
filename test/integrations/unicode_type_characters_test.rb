@@ -212,4 +212,3 @@ describe 'Unicode Type Characters' do
     assert_operator(non_ascii_offenses.size, :<=, 1)
   end
 end
-

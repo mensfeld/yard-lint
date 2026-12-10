@@ -30,14 +30,14 @@ module Yard
                 # accidentally introduce between distinct paths/methods.
                 key = location.strip
 
-                if separators == "valid"
-                  entries_by_location[key] = "valid"
+                if separators == 'valid'
+                  entries_by_location[key] = 'valid'
                 else
                   entries_by_location[key] ||= [location, separators]
                 end
               end
 
-              entries_by_location.delete_if { |_key, value| value == "valid" }
+              entries_by_location.delete_if { |_key, value| value == 'valid' }
 
               location_parser = Validators::Documentation::UndocumentedMethodArguments::Parser.new
 

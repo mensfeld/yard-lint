@@ -69,7 +69,7 @@ describe 'Todo file with a composite child validator' do
 
     assert_equal(0, result[:exit_code], result[:output])
     assert_includes(result[:output], 'No offenses found')
-    refute(File.exist?(File.join(project_dir, '.yard-lint-todo.yml')))
+    refute_path_exists(File.join(project_dir, '.yard-lint-todo.yml'))
   end
 
   it 'counts a child entry that silences an offense as used' do

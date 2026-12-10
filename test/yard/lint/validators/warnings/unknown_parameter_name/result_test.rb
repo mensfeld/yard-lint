@@ -25,4 +25,3 @@ describe 'Yard::Lint::Validators::Warnings::UnknownParameterName::Result' do
     assert_equal([], result.offenses)
   end
 end
-

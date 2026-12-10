@@ -7,7 +7,7 @@ describe 'Tag Type Position' do
     @fixture_path = File.expand_path('../fixtures/tag_type_position_examples.rb', __dir__)
     @config = test_config do |c|
       c.set_validator_config('Tags/TagTypePosition', 'Enabled', true)
-      end
+    end
   end
 
   it 'detects type before parameter name violates yard standard' do
@@ -27,7 +27,6 @@ describe 'Tag Type Position' do
     if offense
       assert_includes(offense[:message], 'after parameter name')
       assert_includes(offense[:message], '@')
-      end
+    end
   end
 end
-

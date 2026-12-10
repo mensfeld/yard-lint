@@ -29,4 +29,3 @@ describe 'Yard::Lint::Validators::Tags::NonAsciiType::Config' do
     )
   end
 end
-

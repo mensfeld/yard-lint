@@ -35,4 +35,3 @@ describe 'Yard::Lint::Validators::Tags::MeaninglessTag::Result' do
     assert_equal(Yard::Lint::Results::Base, Yard::Lint::Validators::Tags::MeaninglessTag::Result.superclass)
   end
 end
-

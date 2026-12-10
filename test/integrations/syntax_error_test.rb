@@ -53,7 +53,7 @@ describe 'Warnings/SyntaxError' do
     config = test_config { |c| c.set_validator_config('Warnings/SyntaxError', 'Enabled', true) }
     result = Yard::Lint.run(path: file, config: config, progress: false)
 
-    assert(result.statistics[:error] >= 1, 'syntax error should count as an error-severity offense')
+    assert_operator(result.statistics[:error], :>=, 1, 'syntax error should count as an error-severity offense')
     refute_equal(0, result.exit_code, 'run must not exit 0 when a file has a syntax error')
   end
 

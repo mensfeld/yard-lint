@@ -23,10 +23,10 @@ module Yard
 
           # Get file excludes from config
           excludes = if validator_name && validator.config
-                       validator.config.validator_exclude(validator_name)
-                     else
-                       []
-                     end
+            validator.config.validator_exclude(validator_name)
+          else
+            []
+          end
 
           objects = @registry.objects_for_validator(
             visibility: visibility,

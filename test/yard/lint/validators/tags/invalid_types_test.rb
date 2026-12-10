@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Tags::InvalidTypes' do
     assert_equal(true, Yard::Lint::Validators::Tags::InvalidTypes.const_defined?(:Result))
   end
 end
-

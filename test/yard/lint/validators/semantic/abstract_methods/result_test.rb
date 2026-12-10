@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Semantic::AbstractMethods::Result' do
     assert_respond_to(Yard::Lint::Validators::Semantic::AbstractMethods::Result, :offense_name)
   end
 end
-

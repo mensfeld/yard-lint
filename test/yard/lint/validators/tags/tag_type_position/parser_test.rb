@@ -96,4 +96,3 @@ describe 'Yard::Lint::Validators::Tags::TagTypePosition::Parser' do
     assert_equal([], result)
   end
 end
-

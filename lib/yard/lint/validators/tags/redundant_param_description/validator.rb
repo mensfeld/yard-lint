@@ -88,7 +88,7 @@ module Yard
               # PossessiveParam pattern
               if patterns['PossessiveParam'] && word_count <= 4 && desc_parts.length >= 3
                 if desc_parts[0].match?(articles_re) && desc_parts[1].end_with?('s') &&
-                   desc_parts[1].include?("'") && desc_parts[2].downcase == param_name.downcase
+                    desc_parts[1].include?("'") && desc_parts[2].downcase == param_name.downcase
                   return 'possessive_param'
                 end
               end
@@ -111,15 +111,15 @@ module Yard
               # wrongly flagged.
               if patterns['ParamToVerb'] && word_count <= 4 && desc_parts.length == 3
                 if desc_parts[0].downcase == param_name.downcase &&
-                   desc_parts[1].downcase == 'to' &&
-                   low_value_verbs.include?(desc_parts[2].downcase)
+                    desc_parts[1].downcase == 'to' &&
+                    low_value_verbs.include?(desc_parts[2].downcase)
                   return 'param_to_verb'
                 end
               end
 
               # IdPattern
               if patterns['IdPattern'] && word_count <= 6 && param_name =~ /_id$|_uuid$|_identifier$/
-                if description =~ /^(ID|Unique identifier|Identifier)\s+(of|for)\s+/i
+                if /^(ID|Unique identifier|Identifier)\s+(of|for)\s+/i.match?(description)
                   return 'id_pattern'
                 end
               end
@@ -140,11 +140,11 @@ module Yard
 
               # ArticleParamPhrase pattern: "The action being performed"
               if patterns['ArticleParamPhrase'] && word_count >= 3 && desc_parts.length >= 3 &&
-                 desc_parts[0].match?(articles_re) &&
-                 desc_parts[1].downcase == param_name.downcase &&
-                 connectors.include?(desc_parts[2].downcase) &&
-                 (desc_parts.length == 3 ||
-                  (desc_parts.length == 4 && low_value_verbs.include?(desc_parts[3].downcase)))
+                  desc_parts[0].match?(articles_re) &&
+                  desc_parts[1].downcase == param_name.downcase &&
+                  connectors.include?(desc_parts[2].downcase) &&
+                  (desc_parts.length == 3 ||
+                   (desc_parts.length == 4 && low_value_verbs.include?(desc_parts[3].downcase)))
                 return 'article_param_phrase'
               end
 

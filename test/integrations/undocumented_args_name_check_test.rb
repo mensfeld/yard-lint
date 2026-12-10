@@ -22,10 +22,10 @@ describe 'Documentation/UndocumentedMethodArguments BUG-041 options' do
     end
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
     result.offenses
-          .select { |o| o[:name] == 'UndocumentedMethodArgument' }
-          .map { |o| o[:method_name] }
-          .compact
-          .sort
+      .select { |o| o[:name] == 'UndocumentedMethodArgument' }
+      .map { |o| o[:method_name] }
+      .compact
+      .sort
   end
 
   it 'flags a misnamed @param by default (name-based)' do

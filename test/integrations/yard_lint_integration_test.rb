@@ -9,7 +9,7 @@ describe 'Yard Lint Integration' do
       c.exclude = []
       # Disable ExampleSyntax to avoid false positives on output format examples
       c.set_validator_config('Tags/ExampleSyntax', 'Enabled', false)
-      end
+    end
   end
 
   it 'undocumented classes detection detects undocumented classes and modules' do
@@ -22,8 +22,8 @@ describe 'Yard Lint Integration' do
 
     # Should find UndocumentedClass, UndocumentedModule, and nested class
     undocumented_names = result.offenses
-                               .select { |o| o[:name] == 'UndocumentedObject' }
-                               .map { |o| o[:element] }
+      .select { |o| o[:name] == 'UndocumentedObject' }
+      .map { |o| o[:element] }
   end
 
   it 'undocumented classes detection reports correct file locations' do
@@ -34,7 +34,7 @@ describe 'Yard Lint Integration' do
     result.offenses.select { |o| o[:name] == 'UndocumentedObject' }.each do |offense|
       assert_includes(offense[:location], 'undocumented_class.rb')
       assert_operator(offense[:line], :>, 0)
-      end
+    end
   end
 
   it 'missing parameter documentation detects methods with missing param docs' do
@@ -46,8 +46,8 @@ describe 'Yard Lint Integration' do
 
     # Should find calculate and greet methods
     methods = result.offenses
-                    .select { |o| o[:name] == 'UndocumentedMethodArgument' }
-                    .map { |o| o[:method_name] }
+      .select { |o| o[:name] == 'UndocumentedMethodArgument' }
+      .map { |o| o[:method_name] }
   end
 
   it 'invalid tag ordering detects tags in wrong order' do
@@ -58,8 +58,7 @@ describe 'Yard Lint Integration' do
       # Use default tag order (param should come before return)
       c.set_validator_config('Tags/Order',
         'EnforcedOrder',
-        %w[param option yield yieldparam yieldreturn return raise see example note todo]
-      )
+        %w[param option yield yieldparam yieldreturn return raise see example note todo])
     end
 
     result = Yard::Lint.run(path: file, config: config)
@@ -68,8 +67,8 @@ describe 'Yard Lint Integration' do
 
     # Should find process and validate methods
     methods = result.offenses
-                    .select { |o| o[:name] == 'InvalidTagOrder' }
-                    .map { |o| o[:method_name] }
+      .select { |o| o[:name] == 'InvalidTagOrder' }
+      .map { |o| o[:method_name] }
   end
 
   it 'invalid tag ordering does not flag consecutive same tags as order violations' do
@@ -79,8 +78,7 @@ describe 'Yard Lint Integration' do
       c.exclude = []
       c.set_validator_config('Tags/Order',
         'EnforcedOrder',
-        %w[param option yield yieldparam yieldreturn return raise see example note todo]
-      )
+        %w[param option yield yieldparam yieldreturn return raise see example note todo])
     end
 
     result = Yard::Lint.run(path: file, config: config)
@@ -99,8 +97,8 @@ describe 'Yard Lint Integration' do
     # YARD adds @return [Boolean] to every '?' method on its own; the validator
     # must still flag the ones whose comment has no @return
     undocumented_booleans = result.offenses
-                                  .select { |o| o[:name] == 'UndocumentedObject' }
-                                  .select { |o| o[:element].to_s.end_with?('?') }
+      .select { |o| o[:name] == 'UndocumentedObject' }
+      .select { |o| o[:element].to_s.end_with?('?') }
 
     assert_equal(
       [['BooleanMethods#active?', 6], ['BooleanMethods#ready?', 17]],
@@ -126,7 +124,7 @@ describe 'Yard Lint Integration' do
       c.exclude = []
       c.set_validator_config('Tags/ApiTags', 'Enabled', true)
       c.set_validator_config('Tags/ApiTags', 'AllowedApis', %w[public private internal])
-      end
+    end
     result = Yard::Lint.run(path: file, config: config)
 
     # Should detect methods without @api tags
@@ -140,7 +138,7 @@ describe 'Yard Lint Integration' do
     config = Yard::Lint::Config.new do |c|
       c.exclude = []
       c.set_validator_config('Tags/OptionTags', 'Enabled', true)
-      end
+    end
     result = Yard::Lint.run(path: file, config: config)
 
     # Should find methods with options/opts/kwargs params but no @option tags
@@ -149,15 +147,15 @@ describe 'Yard Lint Integration' do
 
     if result.offenses.any? { |o| o[:name].to_s.include?('Option') }
       methods_with_issues = result.offenses
-                                  .select { |o| o[:name].to_s.include?('Option') }
-                                  .map { |o| o[:method_name] }
+        .select { |o| o[:name].to_s.include?('Option') }
+        .map { |o| o[:method_name] }
 
       # Should NOT flag create_user which has @option tags
       correctly_documented = result.offenses.find do |o|
         o[:name].to_s.include?('Option') && o[:method_name].to_s == 'create_user'
-        end
-      assert_nil(correctly_documented)
       end
+      assert_nil(correctly_documented)
+    end
   end
 
   it 'yard warnings detects various yard parser warnings' do
@@ -173,10 +171,10 @@ describe 'Yard Lint Integration' do
     # Warnings should be detected from the fixture file
     if result.offenses.any? { |o| o[:severity] == 'error' }
       warning_messages = result.offenses
-                               .select { |o| o[:severity] == 'error' }
-                               .map { |w| w[:message] }
+        .select { |o| o[:severity] == 'error' }
+        .map { |w| w[:message] }
       assert_operator(warning_messages.size, :>, 0)
-      end
+    end
   end
 
   it 'abstract methods detects abstract methods with actual implementations' do
@@ -185,7 +183,7 @@ describe 'Yard Lint Integration' do
     config = Yard::Lint::Config.new do |c|
       c.exclude = []
       c.set_validator_config('Semantic/AbstractMethods', 'Enabled', true)
-      end
+    end
     result = Yard::Lint.run(path: file, config: config)
 
     # Should validate abstract method usage
@@ -195,9 +193,9 @@ describe 'Yard Lint Integration' do
     # Should detect calculate method which has @abstract but also implementation
     if result.offenses.any? { |o| o[:name].to_s.include?('Abstract') }
       methods_with_issues = result.offenses
-                                  .select { |o| o[:name].to_s.include?('Abstract') }
-                                  .map { |o| o[:method_name] }
-                                  end
+        .select { |o| o[:name].to_s.include?('Abstract') }
+        .map { |o| o[:method_name] }
+    end
   end
 
   it 'clean code no offenses finds no offenses in properly documented code' do
@@ -230,7 +228,7 @@ describe 'Yard Lint Integration' do
   it 'configuration options respects custom exclude patterns' do
     config = Yard::Lint::Config.new do |c|
       c.exclude = ['**/undocumented_class.rb']
-      end
+    end
     # Try to run on excluded file - should process no files
     file = File.join(@fixtures_dir, 'undocumented_class.rb')
     result = Yard::Lint.run(path: file, config: config)
@@ -243,7 +241,7 @@ describe 'Yard Lint Integration' do
     config = Yard::Lint::Config.new do |c|
       c.exclude = []
       c.fail_on_severity = 'error'
-      end
+    end
     file = File.join(@fixtures_dir, 'invalid_tag_order.rb')
     result = Yard::Lint.run(path: file, config: config)
 
@@ -278,7 +276,7 @@ describe 'Yard Lint Integration' do
     # Verify at least the known offense from glob_test_file.rb exists
     has_undocumented = result.offenses.any? do |o|
       o[:name] == 'UndocumentedObject' && o[:element]&.include?('GlobTestClass')
-      end
+    end
     assert_equal(true, has_undocumented,
       "Expected to find UndocumentedObject for GlobTestClass. Found: #{result.offenses.map { |o| [o[:name], o[:element]] }}")
   end
@@ -296,7 +294,7 @@ describe 'Yard Lint Integration' do
     # Verify at least the known offense from glob_test_file.rb exists
     has_undocumented = result.offenses.any? do |o|
       o[:name] == 'UndocumentedObject' && o[:element]&.include?('GlobTestClass')
-      end
+    end
     assert_equal(true, has_undocumented,
       "Expected to find UndocumentedObject for GlobTestClass. Found offenses: #{result.offenses.map { |o| o[:name] }.uniq.join(', ')}")
     # Should have processed multiple types of offenses (not just from one validator)
@@ -328,7 +326,7 @@ describe 'Yard Lint Integration' do
       assert_kind_of(String, offense[:message])
       refute_empty(offense[:message])
       assert_includes(offense[:location], '.rb')
-      end
+    end
   end
 
   it 'error handling raises filenotfounderror for non existent files' do
@@ -353,4 +351,3 @@ describe 'Yard Lint Integration' do
     File.delete(invalid_file) if File.exist?(invalid_file)
   end
 end
-

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'ripper'
-require 'set'
 
 module Yard
   module Lint
@@ -22,7 +21,7 @@ module Yard
               /\A\s*#\s*@(#{tags})\b/
             end.freeze
             # @return [Regexp] matches YARD directive lines (@!macro, @!method, etc.)
-            YARD_DIRECTIVE_PATTERN = /\A\s*#\s*@!/.freeze
+            YARD_DIRECTIVE_PATTERN = /\A\s*#\s*@!/
             # Matches method/class/module/attribute/alias definitions (with optional visibility prefix)
             # and constant assignments (uppercase-leading identifier followed by =), both of which
             # YARD tracks and attaches preceding doc comments to.
@@ -42,20 +41,20 @@ module Yard
               \A\s*@@[A-Za-z_]\w*\s*=
               |
               \A\s*\w+\s+def\b
-            /x.freeze
+            /x
 
             # Matches a DSL-style method call whose first argument is a symbol or string literal
             # (e.g. `ransacker :foo do`, `validates(:name, ...)`, `scope :active, -> { ... }`).
             # YARD's DSL handler turns such a call into a documentable method object when the
             # preceding comment carries an implicit-docstring tag, so a doc comment in front of
             # one of these is NOT orphaned.
-            DSL_CALL_PATTERN = %r{\A\s*(?:[A-Za-z_][\w:]*\.)?(?<method>[a-z_]\w*[!?]?)(?:\s+|\s*\(\s*)(?::\w|:["']|["'])}.freeze
+            DSL_CALL_PATTERN = %r{\A\s*(?:[A-Za-z_][\w:]*\.)?(?<method>[a-z_]\w*[!?]?)(?:\s+|\s*\(\s*)(?::\w|:["']|["'])}
             # Matches a plain method call (optionally with a receiver), used when
             # the comment carries a @method/@attribute tag that names the object
             # YARD creates - then the call's argument shape does not matter.
-            METHOD_CALL_PATTERN = /\A\s*(?:[A-Za-z_][\w:]*\.)?[a-z_]\w*[!?]?(?:[\s(]|\z)/.freeze
+            METHOD_CALL_PATTERN = /\A\s*(?:[A-Za-z_][\w:]*\.)?[a-z_]\w*[!?]?(?:[\s(]|\z)/
             # Matches a @method/@attribute tag that names a created object.
-            NAMED_OBJECT_TAG_PATTERN = /\A\s*#\s*@(?:method|attribute)\s+\S/.freeze
+            NAMED_OBJECT_TAG_PATTERN = /\A\s*#\s*@(?:method|attribute)\s+\S/
             # Mirror of YARD::Handlers::Ruby::DSLHandlerMethods::IGNORE_METHODS - calls to these
             # are skipped by YARD's DSL handler, so a preceding doc comment really is dropped.
             # (The `attr*`/`alias*` entries are already covered by DEFINITION_PATTERN.)
@@ -70,7 +69,7 @@ module Yard
             # and would otherwise be missed by YARD_TAG_PATTERN. Directive (`@!`) forms are excluded
             # here because directive blocks are already skipped upstream.
             IMPLICIT_DOCSTRING_TAG_PATTERN =
-              /\A\s*#\s*@(?:method|attribute|overload|visibility|scope|return)\b/.freeze
+              /\A\s*#\s*@(?:method|attribute|overload|visibility|scope|return)\b/
 
             # @param object [YARD::CodeObjects::Base] the code object to query
             # @param collector [Executor::ResultCollector] collector for output

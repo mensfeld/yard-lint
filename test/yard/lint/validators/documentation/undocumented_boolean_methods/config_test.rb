@@ -34,4 +34,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedBooleanMethods::Con
     )
   end
 end
-

@@ -20,4 +20,3 @@ describe 'Yard::Lint::Validators::Semantic::AbstractMethods::Validator' do
     assert_equal(true, Yard::Lint::Validators::Semantic::AbstractMethods::Validator.in_process?)
   end
 end
-

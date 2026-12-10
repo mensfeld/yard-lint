@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Semantic::AbstractMethods' do
     assert_equal(true, Yard::Lint::Validators::Semantic::AbstractMethods.const_defined?(:Result))
   end
 end
-

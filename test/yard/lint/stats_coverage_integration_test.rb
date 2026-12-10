@@ -14,10 +14,10 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
 
   def run_yard_lint(path, options = {})
     config = if options[:config_file]
-               Yard::Lint::Config.from_file(options[:config_file])
-             else
-               Yard::Lint::Config.new
-             end
+      Yard::Lint::Config.from_file(options[:config_file])
+    else
+      Yard::Lint::Config.new
+    end
 
     config.min_coverage = options[:min_coverage] if options[:min_coverage]
 
@@ -60,7 +60,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(3, coverage[:total]) # class + 2 methods
     assert_equal(3, coverage[:documented])
-    assert_equal(100.0, coverage[:coverage])
+    assert_in_delta(100.0, coverage[:coverage])
   end
 
   it 'basic coverage calculates partial coverage for mixed documentation' do
@@ -111,7 +111,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(2, coverage[:total]) # class + method
     assert_equal(0, coverage[:documented])
-    assert_equal(0.0, coverage[:coverage])
+    assert_in_delta(0.0, coverage[:coverage])
   end
 
   it 'excluded methods respects config' do
@@ -152,7 +152,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(2, coverage[:total])
     assert_equal(1, coverage[:documented])
-    assert_equal(50.0, coverage[:coverage])
+    assert_in_delta(50.0, coverage[:coverage])
   end
 
   it 'min coverage passes when meets minimum threshold' do
@@ -300,7 +300,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(0, coverage[:total])
     assert_equal(0, coverage[:documented])
-    assert_equal(0.0, coverage[:coverage])
+    assert_in_delta(0.0, coverage[:coverage])
   end
 
   it 'excluded methods arity ignores splat and block params' do
@@ -390,7 +390,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(4, coverage[:total])
     assert_equal(2, coverage[:documented])
-    assert_equal(50.0, coverage[:coverage])
+    assert_in_delta(50.0, coverage[:coverage])
   end
 
   it 'module coverage includes modules in calculation' do
@@ -417,7 +417,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(3, coverage[:total])
     assert_equal(3, coverage[:documented])
-    assert_equal(100.0, coverage[:coverage])
+    assert_in_delta(100.0, coverage[:coverage])
   end
 
   it 'module coverage handles nested undocumented structures' do
@@ -444,7 +444,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     refute_nil(coverage)
     assert_equal(4, coverage[:total])
     assert_equal(0, coverage[:documented])
-    assert_equal(0.0, coverage[:coverage])
+    assert_in_delta(0.0, coverage[:coverage])
   end
 
   it 'exit code exits 0 when coverage meets threshold and no offenses' do
@@ -471,7 +471,7 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     result = Yard::Lint.run(path: clean_file, config: config, progress: false)
     coverage = result.documentation_coverage
 
-    assert_equal(100.0, coverage[:coverage])
+    assert_in_delta(100.0, coverage[:coverage])
   end
 
   it 'exit code exits 1 when coverage below threshold' do
@@ -493,4 +493,3 @@ describe 'Yard::Lint::StatsCoverageIntegration' do
     assert_equal(1, result.exit_code)
   end
 end
-

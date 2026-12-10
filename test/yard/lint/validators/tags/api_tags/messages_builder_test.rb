@@ -35,4 +35,3 @@ describe 'Yard::Lint::Validators::Tags::ApiTags::MessagesBuilder' do
     assert_equal("Object `MyClass` has invalid @api tag value: 'deprecated'", message)
   end
 end
-

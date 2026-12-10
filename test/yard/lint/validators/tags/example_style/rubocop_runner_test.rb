@@ -228,4 +228,3 @@ describe 'YardLintValidatorsTagsExampleStyleRubocopRunnerErrorHandling' do
     assert_equal([], result)
   end
 end
-

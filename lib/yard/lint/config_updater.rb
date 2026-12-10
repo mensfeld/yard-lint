@@ -114,12 +114,12 @@ module Yard
           next unless current_validators.include?(key)
 
           merged[key] = if existing.key?(key)
-                          # Preserve existing user config, but merge with template defaults
-                          merge_validator_config(template[key], existing[key])
-                        else
-                          # New validator - use template defaults
-                          template[key].dup
-                        end
+            # Preserve existing user config, but merge with template defaults
+            merge_validator_config(template[key], existing[key])
+          else
+            # New validator - use template defaults
+            template[key].dup
+          end
         end
 
         {

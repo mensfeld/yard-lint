@@ -110,4 +110,3 @@ describe 'Meaningless Tag' do
     refute_empty(offenses)
   end
 end
-

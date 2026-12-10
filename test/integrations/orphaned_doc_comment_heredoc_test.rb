@@ -26,7 +26,7 @@ describe 'Documentation/OrphanedDocComment heredoc and string content' do
   end
 
   it 'does not flag a tag-looking line inside a squiggly heredoc' do
-    assert_empty(offenses_for(<<~'RUBY'))
+    assert_empty(offenses_for(<<~RUBY))
       class C
         def template
           <<~SQL
@@ -43,7 +43,7 @@ describe 'Documentation/OrphanedDocComment heredoc and string content' do
   end
 
   it 'does not flag a tag-looking line inside a heredoc assigned to a constant' do
-    assert_empty(offenses_for(<<~'RUBY'))
+    assert_empty(offenses_for(<<~RUBY))
       TEMPLATE = <<~TEXT
         # @param x [Integer] inside heredoc, not a comment
         done
@@ -52,7 +52,7 @@ describe 'Documentation/OrphanedDocComment heredoc and string content' do
   end
 
   it 'does not flag a tag-looking line inside a dash heredoc' do
-    assert_empty(offenses_for(<<~'RUBY'))
+    assert_empty(offenses_for(<<~RUBY))
       class C
         def sql
           <<-SQL
@@ -65,7 +65,7 @@ describe 'Documentation/OrphanedDocComment heredoc and string content' do
   end
 
   it 'does not flag a tag-looking line inside a multi-line string literal' do
-    assert_empty(offenses_for(<<~'RUBY'))
+    assert_empty(offenses_for(<<~RUBY))
       class C
         def banner
           "
@@ -77,7 +77,7 @@ describe 'Documentation/OrphanedDocComment heredoc and string content' do
   end
 
   it 'still flags a genuinely orphaned comment in a file that also contains a heredoc' do
-    offenses = offenses_for(<<~'RUBY')
+    offenses = offenses_for(<<~RUBY)
       class C
         def template
           <<~SQL
@@ -97,7 +97,7 @@ describe 'Documentation/OrphanedDocComment heredoc and string content' do
   end
 
   it 'still attaches a real doc comment that follows a heredoc method' do
-    assert_empty(offenses_for(<<~'RUBY'))
+    assert_empty(offenses_for(<<~RUBY))
       class C
         def sql
           <<~SQL

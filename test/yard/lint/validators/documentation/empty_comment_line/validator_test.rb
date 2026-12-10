@@ -20,4 +20,3 @@ describe 'Yard::Lint::Validators::Documentation::EmptyCommentLine::Validator' do
     assert_equal(true, Yard::Lint::Validators::Documentation::EmptyCommentLine::Validator.in_process?)
   end
 end
-

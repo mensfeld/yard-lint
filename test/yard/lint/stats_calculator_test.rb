@@ -65,7 +65,7 @@ describe 'Yard::Lint::StatsCalculator' do
     result = calculator.calculate
     assert_equal(3, result[:total])
     assert_equal(3, result[:documented])
-    assert_equal(100.0, result[:coverage])
+    assert_in_delta(100.0, result[:coverage])
   end
 
   it 'calculate with all undocumented objects returns 0 coverage' do
@@ -78,7 +78,7 @@ describe 'Yard::Lint::StatsCalculator' do
     result = calculator.calculate
     assert_equal(2, result[:total])
     assert_equal(0, result[:documented])
-    assert_equal(0.0, result[:coverage])
+    assert_in_delta(0.0, result[:coverage])
   end
 
   it 'calculate with no documentable objects returns 0 coverage' do
@@ -205,7 +205,7 @@ describe 'Yard::Lint::StatsCalculator' do
 
     assert_equal(0, result[:total])
     assert_equal(0, result[:documented])
-    assert_equal(0.0, result[:coverage])
+    assert_in_delta(0.0, result[:coverage])
   end
 
   it 'calculate coverage percentage handles zero documented objects' do
@@ -217,7 +217,7 @@ describe 'Yard::Lint::StatsCalculator' do
 
     assert_equal(10, result[:total])
     assert_equal(0, result[:documented])
-    assert_equal(0.0, result[:coverage])
+    assert_in_delta(0.0, result[:coverage])
   end
 
   # #build_stats_query
@@ -239,4 +239,3 @@ describe 'Yard::Lint::StatsCalculator' do
     assert_equal({ total: 1, documented: 1, coverage: 100.0 }, calculator.calculate)
   end
 end
-

@@ -88,7 +88,7 @@ module Yard
 
               return unless namespace.is_a?(YARD::CodeObjects::NamespaceObject)
 
-              scope = match[:separator] == '#' ? :instance : :class
+              scope = (match[:separator] == '#') ? :instance : :class
               return if external_method?(namespace, match[:name], scope)
 
               candidates = namespace.meths(scope: scope).map { |meth| meth.name.to_s }

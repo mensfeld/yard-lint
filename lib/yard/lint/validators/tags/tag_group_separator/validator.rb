@@ -109,7 +109,7 @@ module Yard
             # @return [Hash] configured tag groups
             def tag_groups
               @tag_groups ||= config.validator_config('Tags/TagGroupSeparator', 'TagGroups') ||
-                              Config.defaults['TagGroups']
+                Config.defaults['TagGroups']
             end
 
             # @return [Boolean] whether to require separator after description

@@ -17,4 +17,3 @@ describe 'Yard::Lint::Version' do
     assert_predicate(Yard::Lint::VERSION, :frozen?)
   end
 end
-

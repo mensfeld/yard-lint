@@ -10,7 +10,7 @@ module Yard
           #   # "path/to/file.rb:10: @param,@return"
           class Parser < ::Yard::Lint::Parsers::Base
             # @return [Regexp] parses "file:line: @tag1,@tag2" collector output lines
-            LINE_REGEX = /^(.+):(\d+): ([@a-z,_]+)$/.freeze
+            LINE_REGEX = /^(.+):(\d+): ([@a-z,_]+)$/
 
             # @param validator_output [String] raw validator results string
             # @return [Array<Hash>] array of orphaned comment offense hashes

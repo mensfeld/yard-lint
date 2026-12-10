@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Tags::Order' do
     assert_equal(true, Yard::Lint::Validators::Tags::Order.const_defined?(:Result))
   end
 end
-

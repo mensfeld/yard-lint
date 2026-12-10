@@ -37,9 +37,9 @@ describe 'Boolean method missing return message' do
     config = Yard::Lint::Config.new(raw_config)
     config.only_validators = only
     Yard::Lint.run(path: @file, config: config, progress: false)
-              .offenses
-              .select { |o| o[:name] == 'UndocumentedObject' }
-              .to_h { |o| [o[:element], o] }
+      .offenses
+      .select { |o| o[:name] == 'UndocumentedObject' }
+      .to_h { |o| [o[:element], o] }
   end
 
   it 'names the missing @return for a documented method in a normal run' do

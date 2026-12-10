@@ -81,4 +81,3 @@ describe 'Yard::Lint::Validators::Tags::InformalNotation::Parser' do
     assert_equal('', result[0][:line_text])
   end
 end
-

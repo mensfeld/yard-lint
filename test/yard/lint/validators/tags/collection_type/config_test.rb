@@ -22,4 +22,3 @@ describe 'Yard::Lint::Validators::Tags::CollectionType::Config' do
     )
   end
 end
-

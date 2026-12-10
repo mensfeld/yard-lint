@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Documentation::MarkdownSyntax::Result' do
     assert_respond_to(Yard::Lint::Validators::Documentation::MarkdownSyntax::Result, :offense_name)
   end
 end
-

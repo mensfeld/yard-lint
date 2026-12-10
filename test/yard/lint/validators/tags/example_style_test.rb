@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle' do
     assert_equal(true, Yard::Lint::Validators::Tags::ExampleStyle.const_defined?(:RubocopRunner))
   end
 end
-

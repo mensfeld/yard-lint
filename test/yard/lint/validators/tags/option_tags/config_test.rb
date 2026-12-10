@@ -31,4 +31,3 @@ describe 'Yard::Lint::Validators::Tags::OptionTags::Config' do
     )
   end
 end
-

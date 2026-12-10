@@ -20,7 +20,7 @@ module Yard
 
                 if line_text && !line_text.empty?
                   # Truncate long lines for readability
-                  truncated = line_text.length > 60 ? "#{line_text[0..57]}..." : line_text
+                  truncated = (line_text.length > 60) ? "#{line_text[0..57]}..." : line_text
                   message += ". Found: \"#{truncated}\""
                 end
 

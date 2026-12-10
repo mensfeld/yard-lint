@@ -78,4 +78,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::Result' do
     assert_includes(offense[:message], 'Prefer single-quoted strings')
   end
 end
-

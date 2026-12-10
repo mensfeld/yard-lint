@@ -14,11 +14,7 @@ AllCops:
   NewCops: enable
   TargetRubyVersion: 3.3
 
-  Include:
-    - Gemfile.lint
-
   Exclude:
-    - bin/**/*
     - vendor/**/*
     - test/fixtures/**/*
 
@@ -77,6 +73,39 @@ Style/OpenStructUse:
 Lint/UselessAssignment:
   Exclude:
     - 'test/integrations/**/*'
+
+# Integration tests keep their fixtures and helpers in constants next to the describe block using them
+Lint/ConstantDefinitionInBlock:
+  Exclude:
+    - 'test/integrations/**/*'
+
+# assert with a Boolean expression and a failure message, not an expected value
+Minitest/AssertWithExpectedArgument:
+  Exclude:
+    - 'test/integrations/min_coverage_text_output_test.rb'
+    - 'test/yard/lint/executor/in_process_registry_test.rb'
+
+# Tests run the CLI and YARD inside temporary directories, one process per test file
+ThreadSafety/DirChdir:
+  Exclude:
+    - 'test/**/*'
+
+# Class-level settings, memoized lookups and a one-time warning flag: a racing write stores the same value
+ThreadSafety/ClassInstanceVariable:
+  Exclude:
+    - 'lib/yard/lint/contractable/**/*'
+    - 'lib/yard/lint/results/base.rb'
+    - 'lib/yard/lint/validators/base.rb'
+    - 'lib/yard/lint/validators/config.rb'
+    - 'lib/yard/lint/validators/warnings/unknown_tag/messages_builder.rb'
+
+ThreadSafety/ClassAndModuleAttributes:
+  Exclude:
+    - 'lib/yard/lint/contractable/**/*'
+    - 'lib/yard/lint/parsers/base.rb'
+    - 'lib/yard/lint/results/base.rb'
+    - 'lib/yard/lint/validators/config.rb'
+    - 'lib/yard/lint/validators/tags/example_style/validator.rb'
 
 Style/CommentAnnotation:
   Exclude:
@@ -158,4 +187,32 @@ Performance/RedundantBlockCall:
   Enabled: false
 
 Minitest/MultipleAssertions:
+  Enabled: false
+
+# The code base is written with single quotes and spaced hash braces
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: single_quotes
+
+Layout/SpaceInsideHashLiteralBraces:
+  EnforcedStyle: space
+
+# Kernel#warn is silent under -W0; this warning must always print
+Style/StderrPuts:
+  Exclude:
+    - 'lib/yard/lint/config_loader.rb'
+
+Style/RescueStandardError:
+  EnforcedStyle: explicit
+
+Minitest/EmptyLineBeforeAssertionMethods:
+  Enabled: false
+
+# assert_equal true/false checks the exact Boolean; assert/refute would accept any truthy/falsy value
+Minitest/AssertTruthy:
+  Enabled: false
+
+Minitest/RefuteFalse:
   Enabled: false

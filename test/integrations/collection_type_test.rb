@@ -154,4 +154,3 @@ describe 'Collection Type' do
     assert_empty(collection_type_offenses)
   end
 end
-

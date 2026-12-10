@@ -399,4 +399,3 @@ describe 'Yard::Lint::TodoGenerator' do
     end
   end
 end
-

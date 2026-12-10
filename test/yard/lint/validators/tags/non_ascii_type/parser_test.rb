@@ -100,4 +100,3 @@ describe 'Yard::Lint::Validators::Tags::NonAsciiType::Parser' do
     assert_equal(Yard::Lint::Parsers::Base, Yard::Lint::Validators::Tags::NonAsciiType::Parser.superclass)
   end
 end
-

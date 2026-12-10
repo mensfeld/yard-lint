@@ -36,4 +36,3 @@ describe 'Yard::Lint::Validators::Tags::TagTypePosition::Result' do
     assert_equal(Yard::Lint::Results::Base, Yard::Lint::Validators::Tags::TagTypePosition::Result.superclass)
   end
 end
-

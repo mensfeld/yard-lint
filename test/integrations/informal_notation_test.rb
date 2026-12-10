@@ -143,4 +143,3 @@ describe 'Informal Notation' do
     refute_empty(offenses)
   end
 end
-

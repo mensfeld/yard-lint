@@ -34,4 +34,3 @@ describe 'Yard::Lint::Validators::Tags::InformalNotation::Result' do
     assert_equal(Yard::Lint::Results::Base, Yard::Lint::Validators::Tags::InformalNotation::Result.superclass)
   end
 end
-

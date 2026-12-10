@@ -9,7 +9,7 @@ describe 'TagTypePosition misfires' do
     fixture_path = File.expand_path('../fixtures/tag_type_position_misfires.rb', __dir__)
     config = test_config { |c| c.set_validator_config('Tags/TagTypePosition', 'EnforcedStyle', style) }
     Yard::Lint.run(path: fixture_path, config: config, progress: false)
-       .offenses.select { |o| o[:name] == 'TagTypePosition' }
+      .offenses.select { |o| o[:name] == 'TagTypePosition' }
   end
 
   it 'does not flag a valid @option under type_first' do

@@ -149,8 +149,12 @@ module Yard
                 depth = 0
                 params_str.each_char do |char|
                   case char
-                  when '(', '[', '{' then depth += 1; current << char
-                  when ')', ']', '}' then depth -= 1; current << char
+                  when '(', '[', '{'
+                    depth += 1
+                    current << char
+                  when ')', ']', '}'
+                    depth -= 1
+                    current << char
                   when ','
                     if depth.zero?
                       parts << current
@@ -210,7 +214,7 @@ module Yard
                 # "corrected" to an unrelated parameter.
                 max_length = [unknown_param.length, param.length].max
 
-                distance < max_length / 2.0 ? param : nil
+                (distance < max_length / 2.0) ? param : nil
               end
 
               # Calculate Levenshtein distance between two strings
@@ -228,7 +232,7 @@ module Yard
 
                 (1..str1.length).each do |i|
                   (1..str2.length).each do |j|
-                    cost = str1[i - 1] == str2[j - 1] ? 0 : 1
+                    cost = (str1[i - 1] == str2[j - 1]) ? 0 : 1
                     matrix[i][j] = [
                       matrix[i - 1][j] + 1,      # deletion
                       matrix[i][j - 1] + 1,      # insertion

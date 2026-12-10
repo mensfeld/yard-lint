@@ -17,7 +17,6 @@ describe 'Yard::Lint::Validators::Semantic::AbstractMethods::Parser' do
   end
 
   it 'call handles empty input' do
-    result = parser.call('')
+    parser.call('')
   end
 end
-

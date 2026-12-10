@@ -51,4 +51,3 @@ describe 'Yard::Lint::Parsers::OneLineBase' do
     assert_kind_of(Yard::Lint::Parsers::OneLineBase, parser)
   end
 end
-

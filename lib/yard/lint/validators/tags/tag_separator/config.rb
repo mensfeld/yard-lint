@@ -9,10 +9,10 @@ module Yard
           class Config < ::Yard::Lint::Validators::Config
             self.id = :tag_separator
             self.defaults = {
-              "Enabled" => false,
-              "Severity" => "convention",
-              "Exempt" => [],
-              "RequireAfterDescription" => false
+              'Enabled' => false,
+              'Severity' => 'convention',
+              'Exempt' => [],
+              'RequireAfterDescription' => false
             }.freeze
           end
         end

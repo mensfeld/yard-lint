@@ -17,7 +17,7 @@ module Yard
             def build_message(offense)
               base = 'File could not be parsed by YARD and was skipped'
               detail = offense[:message]
-              detail && !detail.empty? ? "#{base}: #{detail}" : base
+              (detail && !detail.empty?) ? "#{base}: #{detail}" : base
             end
           end
         end

@@ -229,4 +229,3 @@ describe 'Yard::Lint::Validators::Tags::TagGroupSeparator::Validator' do
     twin
   end
 end
-

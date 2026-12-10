@@ -1124,4 +1124,3 @@ describe 'Excluded Methods' do
     refute(result.offenses.any? { |o| o[:message].match?(/initialize/) })
   end
 end
-

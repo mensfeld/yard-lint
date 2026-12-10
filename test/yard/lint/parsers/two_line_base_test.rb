@@ -5,12 +5,12 @@ describe 'Yard::Lint::Parsers::TwoLineBase' do
 
   before do
     @parser_class = Class.new(Yard::Lint::Parsers::TwoLineBase) do
-    self.regexps = {
-    general: /^Error:/,
-    message: /^Error: (.+)$/,
-    location: /^  in (.+\.rb) at line/,
-    line: /^  in .+ at line (\d+)$/
-    }.freeze
+      self.regexps = {
+        general: /^Error:/,
+        message: /^Error: (.+)$/,
+        location: /^  in (.+\.rb) at line/,
+        line: /^  in .+ at line (\d+)$/
+      }.freeze
     end
     @parser = parser_class.new
   end
@@ -31,15 +31,14 @@ describe 'Yard::Lint::Parsers::TwoLineBase' do
   end
 
   it 'call handles empty input' do
-    result = parser.call('')
+    parser.call('')
   end
 
   it 'call handles multiple two line patterns' do
     input = "Error: First\n  in file1.rb at line 5\nError: Second\n  in file2.rb at line 10\n"
-    result = parser.call(input)
-    end
+    parser.call(input)
+  end
   it 'inheritance can be subclassed' do
     assert_kind_of(Yard::Lint::Parsers::TwoLineBase, parser)
   end
 end
-

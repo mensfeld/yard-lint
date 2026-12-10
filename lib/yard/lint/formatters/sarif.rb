@@ -160,7 +160,7 @@ module Yard
           # another offense's normalized message cannot collide.
           identity = element.empty? ? "m:#{normalized_message(offense[:message])}" : "e:#{element}"
           parts = [offense[:validator], uri, identity]
-          Digest::SHA256.hexdigest(parts.map(&:to_s).join("\x00"))
+          Digest::SHA256.hexdigest(parts.join("\x00"))
         end
 
         # Message reduced to a stable identity for offenses with no :element:

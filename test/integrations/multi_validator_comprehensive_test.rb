@@ -191,4 +191,3 @@ describe 'Multi Validator Comprehensive' do
     assert_equal(result1.count, result2.count)
   end
 end
-

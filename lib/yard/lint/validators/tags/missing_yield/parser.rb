@@ -10,7 +10,7 @@ module Yard
           #   # "path/to/file.rb:10: ClassName#method_name"
           class Parser < ::Yard::Lint::Parsers::Base
             # @return [Regexp] parses "file:line: element" collector output lines
-            LINE_REGEX = /^(.+):(\d+): (.+)$/.freeze
+            LINE_REGEX = /^(.+):(\d+): (.+)$/
 
             # @param validator_output [String] raw collector output
             # @param config [Yard::Lint::Config, nil] configuration (unused)

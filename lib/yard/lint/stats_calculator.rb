@@ -134,11 +134,11 @@ module Yard
             title = match[1]
             arity = match[2].to_i
             next if excluded_methods.any? &&
-                    exclusion_parser.method_excluded?(title, arity, excluded_methods)
+              exclusion_parser.method_excluded?(title, arity, excluded_methods)
           end
 
           next if title && excluded_objects.any? &&
-                  exclusion_parser.object_excluded?(title, arity, excluded_objects)
+            exclusion_parser.object_excluded?(title, arity, excluded_objects)
 
           if state == 'doc'
             stats[type][:documented] += 1
@@ -180,10 +180,10 @@ module Yard
         total_objects = total_documented + total_undocumented
 
         coverage = if total_objects.zero?
-                     0.0
-                   else
-                     (total_documented.to_f / total_objects * 100)
-                   end
+          0.0
+        else
+          (total_documented.to_f / total_objects * 100)
+        end
 
         {
           total: total_objects,

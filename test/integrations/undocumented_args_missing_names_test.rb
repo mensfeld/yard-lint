@@ -15,8 +15,8 @@ describe 'Documentation/UndocumentedMethodArguments missing argument names' do
     end
     result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
     result.offenses
-          .select { |o| o[:name] == 'UndocumentedMethodArgument' }
-          .to_h { |o| [o[:method_name], o] }
+      .select { |o| o[:name] == 'UndocumentedMethodArgument' }
+      .to_h { |o| [o[:method_name], o] }
   end
 
   it 'names a misnamed @param argument' do

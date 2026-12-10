@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Warnings::DuplicatedParameterName::Config' do
     )
   end
 end
-

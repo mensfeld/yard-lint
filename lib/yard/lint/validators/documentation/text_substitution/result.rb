@@ -8,8 +8,8 @@ module Yard
           # Result wrapper for TextSubstitution violations
           class Result < Results::Base
             self.default_severity = 'warning'
-            self.offense_type     = 'line'
-            self.offense_name     = 'TextSubstitution'
+            self.offense_type = 'line'
+            self.offense_name = 'TextSubstitution'
 
             # @param offense [Hash]
             # @return [String]

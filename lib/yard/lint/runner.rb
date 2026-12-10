@@ -65,26 +65,26 @@ module Yard
           validator_selection = filter_files_for_validator(validator_name, selection)
 
           result = if warning_dispatcher.warning_validator?(validator_name)
-                     # Use dispatched warnings for warning validators
-                     warning_dispatcher.format_for_validator(
-                       dispatched_warnings[validator_name] || []
-                     )
-                   else
-                     # Use in-process execution
-                     validator = validator_class.new(config, validator_selection)
-                     in_process_result = query_executor.execute(validator, file_selection: validator_selection)
+            # Use dispatched warnings for warning validators
+            warning_dispatcher.format_for_validator(
+              dispatched_warnings[validator_name] || []
+            )
+          else
+            # Use in-process execution
+            validator = validator_class.new(config, validator_selection)
+            in_process_result = query_executor.execute(validator, file_selection: validator_selection)
 
-                     # Tags/Order requires special result wrapping for its parser
-                     if validator_name == 'Tags/Order'
-                       tags_order = config.validator_config('Tags/Order', 'EnforcedOrder')
-                       in_process_result[:stdout] = {
-                         result: in_process_result[:stdout],
-                         tags_order: tags_order
-                       }
-                     end
+            # Tags/Order requires special result wrapping for its parser
+            if validator_name == 'Tags/Order'
+              tags_order = config.validator_config('Tags/Order', 'EnforcedOrder')
+              in_process_result[:stdout] = {
+                result: in_process_result[:stdout],
+                tags_order: tags_order
+              }
+            end
 
-                     in_process_result
-                   end
+            in_process_result
+          end
 
           results[validator_cfg.id] = result
         end

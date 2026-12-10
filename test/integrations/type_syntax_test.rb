@@ -163,4 +163,3 @@ describe 'Type Syntax' do
     assert_nil(offense)
   end
 end
-

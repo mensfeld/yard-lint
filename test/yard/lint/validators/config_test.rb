@@ -74,4 +74,3 @@ describe 'Yard::Lint::Validators::Config' do
     assert_equal({ 'B' => false }, config_b.defaults)
   end
 end
-

@@ -4,16 +4,19 @@
 class OrderCore
   # Runs things
   # @return [void]
-  def run; end
+  def run
+  end
 end
 
 # Defines the module functions declared in order_dependent_a.rb
 module OrderUtil
   # Tells if it is ready
   # @return [Boolean] true when ready
-  def ready?; end
+  def ready?
+  end
 
   # Does the work
   # @return [void]
-  def work; end
+  def work
+  end
 end

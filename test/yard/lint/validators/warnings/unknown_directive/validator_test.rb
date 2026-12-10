@@ -16,4 +16,3 @@ describe 'Yard::Lint::Validators::Warnings::UnknownDirective::Validator' do
   it 'initialize stores config and selection' do
   end
 end
-

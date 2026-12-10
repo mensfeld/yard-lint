@@ -20,4 +20,3 @@ describe 'Yard::Lint::Validators::Documentation::MissingReturn::Validator' do
     assert_equal(true, Yard::Lint::Validators::Documentation::MissingReturn::Validator.in_process?)
   end
 end
-

@@ -43,9 +43,9 @@ module Yard
               collector.puts "#{object.file}:#{object.line}: #{object.title}"
 
               if transitions.empty?
-                collector.puts "valid"
+                collector.puts 'valid'
               else
-                collector.puts transitions.map { |transition| "#{transition[:from]}->#{transition[:to]}" }.join(",")
+                collector.puts transitions.map { |transition| "#{transition[:from]}->#{transition[:to]}" }.join(',')
               end
             end
 
@@ -88,12 +88,12 @@ module Yard
 
                 if tag_name
                   if offending_transition?(previous_segment_name, had_blank_line, tag_name)
-                    transitions << {from: previous_segment_name, to: tag_name}
+                    transitions << { from: previous_segment_name, to: tag_name }
                   end
 
                   previous_segment_name = tag_name
                 elsif previous_segment_name.nil?
-                  previous_segment_name = "description"
+                  previous_segment_name = 'description'
                 end
 
                 had_blank_line = false
@@ -121,7 +121,7 @@ module Yard
               # In a description->tag transition, exempt does not apply. This
               # transition is only an offense if the RequireAfterDescription option
               # is set.
-              return require_after_description? if previous_segment_name == "description"
+              return require_after_description? if previous_segment_name == 'description'
 
               return false if exempt.include?(tag_name)
 
@@ -130,15 +130,15 @@ module Yard
 
             # @return [Array<String>] tag names that may follow without a blank line
             def exempt
-              @exempt ||= config.validator_config("Tags/TagSeparator", "Exempt") ||
-                Config.defaults["Exempt"]
+              @exempt ||= config.validator_config('Tags/TagSeparator', 'Exempt') ||
+                Config.defaults['Exempt']
             end
 
             # @return [Boolean] whether to require separator after description
             def require_after_description?
               @require_after_description ||= config.validator_config(
-                "Tags/TagSeparator",
-                "RequireAfterDescription"
+                'Tags/TagSeparator',
+                'RequireAfterDescription'
               ) || false
             end
           end

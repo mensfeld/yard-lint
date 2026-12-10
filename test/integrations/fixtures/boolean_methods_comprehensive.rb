@@ -19,7 +19,7 @@ class BooleanMethodsExample
   # @param value [String] value to check
   # @return [String] returns 'yes' or 'no'
   def active?(value)
-    value == 'active' ? 'yes' : 'no'
+    (value == 'active') ? 'yes' : 'no'
   end
 
   # Boolean method with Boolean return properly documented

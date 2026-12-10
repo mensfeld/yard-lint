@@ -18,7 +18,7 @@ module Yard
         # @return [Hash] result with :message, :offense_count, :validator_count
         def generate(path:, config:, force: false, exclude_limit: DEFAULT_EXCLUDE_LIMIT, config_path: nil)
           new(path: path, config: config, force: force, exclude_limit: exclude_limit,
-              config_path: config_path).generate
+            config_path: config_path).generate
         end
 
         # Report .yard-lint-todo.yml Exclude entries that no longer match any offense
@@ -199,7 +199,7 @@ module Yard
         return 'No unused entries found in .yard-lint-todo.yml' if unused_entries.empty?
 
         count = unused_entries.values.sum(&:size)
-        lines = ["Found #{count} unused entr#{count == 1 ? 'y' : 'ies'} in .yard-lint-todo.yml:"]
+        lines = ["Found #{count} unused entr#{(count == 1) ? 'y' : 'ies'} in .yard-lint-todo.yml:"]
         unused_entries.each do |validator_name, patterns|
           lines << "  #{validator_name}:"
           patterns.each { |pattern| lines << "    - '#{pattern}'" }

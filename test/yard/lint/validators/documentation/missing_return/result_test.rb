@@ -117,4 +117,3 @@ describe 'Yard::Lint::Validators::Documentation::MissingReturn::Result' do
     result.build_message(offense)
   end
 end
-

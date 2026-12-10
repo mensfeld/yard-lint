@@ -310,4 +310,3 @@ describe 'Yard::Lint::Git' do
     assert_equal(false, result)
   end
 end
-

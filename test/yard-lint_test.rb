@@ -26,4 +26,3 @@ describe 'Yard-Lint' do
     assert_respond_to(Yard::Lint, :run)
   end
 end
-

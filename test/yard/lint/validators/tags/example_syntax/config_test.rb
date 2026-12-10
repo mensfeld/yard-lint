@@ -31,4 +31,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleSyntax::Config' do
     )
   end
 end
-

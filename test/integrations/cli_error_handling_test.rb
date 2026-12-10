@@ -17,7 +17,7 @@ describe 'CLI error handling' do
   end
 
   def backtrace?(output)
-    output.match?(/yard-lint:\d+:in / ) || output.include?("\tfrom ")
+    output.match?(/yard-lint:\d+:in /) || output.include?("\tfrom ")
   end
 
   it 'reports an unknown flag without a backtrace' do

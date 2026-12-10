@@ -95,4 +95,3 @@ describe 'Yard::Lint::Validators::Documentation::BlankLineBeforeDefinition::Resu
     assert_equal('Documentation/BlankLineBeforeDefinition', result.offenses.first[:validator])
   end
 end
-

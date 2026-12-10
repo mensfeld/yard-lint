@@ -89,7 +89,7 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector' do
   it 'detect with auto detection detects standard from gemfile lock' do
     Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.stubs(:rubocop_available?).returns(false)
     Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.stubs(:standard_available?).returns(true)
-    File.write(File.join(temp_dir, 'Gemfile.lock'), "  standard (1.0.0)")
+    File.write(File.join(temp_dir, 'Gemfile.lock'), '  standard (1.0.0)')
 
     result = Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.detect('auto', project_root: temp_dir)
     assert_equal(:standard, result)
@@ -98,7 +98,7 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector' do
   it 'detect with auto detection detects rubocop from gemfile lock' do
     Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.stubs(:rubocop_available?).returns(true)
     Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.stubs(:standard_available?).returns(false)
-    File.write(File.join(temp_dir, 'Gemfile.lock'), "  rubocop (1.0.0)")
+    File.write(File.join(temp_dir, 'Gemfile.lock'), '  rubocop (1.0.0)')
 
     result = Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.detect('auto', project_root: temp_dir)
     assert_equal(:rubocop, result)
@@ -132,4 +132,3 @@ describe 'Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector' do
     assert_equal(false, Yard::Lint::Validators::Tags::ExampleStyle::LinterDetector.standard_available?)
   end
 end
-

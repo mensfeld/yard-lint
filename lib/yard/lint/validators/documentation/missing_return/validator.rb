@@ -28,7 +28,7 @@ module Yard
               return unless all_typed_tags(object.docstring, %w[return]).empty?
 
               # Calculate arity (exclude splat and block parameters)
-              arity = object.parameters.reject { |p| p[0].to_s.start_with?('*', '&') }.size
+              arity = object.parameters.count { |p| !p[0].to_s.start_with?('*', '&') }
 
               # Output method with arity for parser filtering
               collector.puts "#{object.file}:#{object.line}: #{object.title}|#{arity}"

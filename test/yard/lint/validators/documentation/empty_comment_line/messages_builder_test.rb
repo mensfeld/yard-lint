@@ -55,4 +55,3 @@ describe 'Yard::Lint::Validators::Documentation::EmptyCommentLine::MessagesBuild
     assert_equal(true, Yard::Lint::Validators::Documentation::EmptyCommentLine::MessagesBuilder::ERROR_DESCRIPTIONS.frozen?)
   end
 end
-

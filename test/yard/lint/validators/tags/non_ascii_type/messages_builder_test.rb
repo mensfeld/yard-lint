@@ -67,4 +67,3 @@ describe 'Yard::Lint::Validators::Tags::NonAsciiType::MessagesBuilder' do
     assert_includes(message, 'U+00E9')
   end
 end
-

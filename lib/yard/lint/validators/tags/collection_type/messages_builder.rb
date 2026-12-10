@@ -18,7 +18,7 @@ module Yard
 
                 # Extract the corrected version based on detected style
                 corrected = suggest_correction(type_string, detected_style)
-                style_description = detected_style == 'short' ? 'long' : 'short'
+                style_description = (detected_style == 'short') ? 'long' : 'short'
 
                 "Use #{style_description} collection syntax #{corrected} instead of " \
                   "#{type_string} in @#{tag_name} tag."

@@ -466,4 +466,3 @@ describe 'ExampleStyleAdvancedDisabledCops' do
     runner.run('code', 'Example')
   end
 end
-

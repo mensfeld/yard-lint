@@ -18,4 +18,3 @@ describe 'Yard::Lint::Validators::Warnings::DuplicatedParameterName::Validator' 
     assert_equal(selection, validator.selection)
   end
 end
-

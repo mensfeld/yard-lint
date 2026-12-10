@@ -17,7 +17,7 @@ describe 'Yard::Lint::Errors' do
   it 'configfilenotfounderror can be raised with a message' do
     error = assert_raises(Yard::Lint::Errors::ConfigFileNotFoundError) do
       raise Yard::Lint::Errors::ConfigFileNotFoundError, 'File not found'
-      end
+    end
     assert_equal('File not found', error.message)
   end
 
@@ -28,8 +28,7 @@ describe 'Yard::Lint::Errors' do
   it 'circulardependencyerror can be raised with a message' do
     error = assert_raises(Yard::Lint::Errors::CircularDependencyError) do
       raise Yard::Lint::Errors::CircularDependencyError, 'Circular dependency detected'
-      end
+    end
     assert_equal('Circular dependency detected', error.message)
   end
 end
-

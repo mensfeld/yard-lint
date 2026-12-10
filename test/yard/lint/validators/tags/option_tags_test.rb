@@ -21,4 +21,3 @@ describe 'Yard::Lint::Validators::Tags::OptionTags' do
     assert_equal(true, Yard::Lint::Validators::Tags::OptionTags.const_defined?(:Result))
   end
 end
-

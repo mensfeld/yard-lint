@@ -50,7 +50,7 @@ module Yard
               primary_file, primary_line = documented.first
               sites = documented.map { |file, line| "#{file}:#{line}" }.join('|')
               texts = documented.map { |file, line| doc_text(file, line) }
-              conflict = texts.uniq.size > 1 ? 'differ' : 'same'
+              conflict = (texts.uniq.size > 1) ? 'differ' : 'same'
 
               collector.puts "#{primary_file}:#{primary_line}: #{object.title}\t#{sites}\t#{conflict}"
             end

@@ -235,4 +235,3 @@ describe 'Config Update' do
     assert_includes(update_result[:stdout], 'already up to date')
   end
 end
-

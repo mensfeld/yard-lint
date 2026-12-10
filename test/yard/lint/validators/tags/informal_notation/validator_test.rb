@@ -23,4 +23,3 @@ describe 'Yard::Lint::Validators::Tags::InformalNotation::Validator' do
   it 'in process visibility returns public' do
   end
 end
-

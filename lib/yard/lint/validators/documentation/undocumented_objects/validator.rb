@@ -22,7 +22,7 @@ module Yard
                 return unless undocumented_method?(object)
 
                 # For methods, include arity (excluding splat and block params)
-                arity = object.parameters.reject { |p| p[0].to_s.start_with?('*', '&') }.size
+                arity = object.parameters.count { |p| !p[0].to_s.start_with?('*', '&') }
                 collector.puts "#{object.file}:#{object.line}: #{object.title}|#{arity}"
               else
                 return unless object.docstring.all.empty?

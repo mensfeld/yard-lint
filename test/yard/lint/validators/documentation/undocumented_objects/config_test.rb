@@ -43,4 +43,3 @@ describe 'Yard::Lint::Validators::Documentation::UndocumentedObjects::Config' do
     )
   end
 end
-

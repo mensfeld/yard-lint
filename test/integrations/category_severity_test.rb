@@ -83,7 +83,7 @@ describe 'CLI category-level severity' do
       JSON.parse(lowered_output)['offense_count'],
       'lowering severity must not change the reported offense count'
     )
-    assert(JSON.parse(lowered_output)['offense_count'].positive?)
+    assert_predicate(JSON.parse(lowered_output)['offense_count'], :positive?)
   end
 
   it 'rejects an invalid category-level Severity without a backtrace' do

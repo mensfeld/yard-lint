@@ -62,9 +62,9 @@ describe 'Empty Comment Line' do
     leading_only_config = test_config do |c|
       c.set_validator_config('Documentation/EmptyCommentLine', 'Enabled', true)
       c.set_validator_config('Documentation/EmptyCommentLine', 'EnabledPatterns', {
-               'Leading' => true,
-               'Trailing' => false
-             })
+        'Leading' => true,
+        'Trailing' => false
+      })
     end
 
     result = Yard::Lint.run(path: fixture_path, config: leading_only_config, progress: false)
@@ -81,9 +81,9 @@ describe 'Empty Comment Line' do
     trailing_only_config = test_config do |c|
       c.set_validator_config('Documentation/EmptyCommentLine', 'Enabled', true)
       c.set_validator_config('Documentation/EmptyCommentLine', 'EnabledPatterns', {
-               'Leading' => false,
-               'Trailing' => true
-             })
+        'Leading' => false,
+        'Trailing' => true
+      })
     end
 
     result = Yard::Lint.run(path: fixture_path, config: trailing_only_config, progress: false)
@@ -126,4 +126,3 @@ describe 'Empty Comment Line' do
     assert_empty(valid_method_offenses)
   end
 end
-

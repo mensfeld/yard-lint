@@ -23,7 +23,7 @@ describe 'UnknownTag directive suggestion' do
     end
 
     refute_nil(offense)
-    assert_includes(offense[:message], "@!parse")
+    assert_includes(offense[:message], '@!parse')
     refute_includes(offense[:message], "mean '@parse'")
   end
 end

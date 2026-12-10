@@ -5,9 +5,9 @@ describe 'Yard::Lint::Parsers::Base' do
 
   before do
     @parser_class = Class.new(Yard::Lint::Parsers::Base) do
-    self.regexps = {
-    test: /(?<value>\d+)/
-    }.freeze
+      self.regexps = {
+        test: /(?<value>\d+)/
+      }.freeze
     end
     @parser = parser_class.new
   end
@@ -20,15 +20,15 @@ describe 'Yard::Lint::Parsers::Base' do
   end
 
   it 'match extracts captures using named regexp' do
-    result = parser.match('Value: 123', :test)
+    parser.match('Value: 123', :test)
   end
 
   it 'match returns empty array when no match' do
-    result = parser.match('No numbers here', :test)
+    parser.match('No numbers here', :test)
   end
 
   it 'match returns captures from matched groups' do
-    result = parser.match('42', :test)
+    parser.match('42', :test)
   end
 
   it 'inheritance can be subclassed' do
@@ -36,4 +36,3 @@ describe 'Yard::Lint::Parsers::Base' do
     assert_kind_of(Yard::Lint::Parsers::Base, subclass.new)
   end
 end
-

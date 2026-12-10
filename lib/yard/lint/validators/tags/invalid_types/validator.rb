@@ -46,10 +46,10 @@ module Yard
 
                 (tag_data(tag).types || []).compact.uniq.filter_map do |type|
                   bad = extract_type_names(type)
-                        .uniq
-                        .reject { |name| allowed_types.include?(name) }
-                        .reject { |name| type_defined?(name, strict: strict) }
-                        .reject { |name| name.include?('#') }
+                    .uniq
+                    .reject { |name| allowed_types.include?(name) }
+                    .reject { |name| type_defined?(name, strict: strict) }
+                    .reject { |name| name.include?('#') }
                   next if bad.empty?
 
                   "#{label}:#{bad.map { |name| escape_field(name) }.join(',')}:#{escape_field(type)}"

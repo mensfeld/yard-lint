@@ -206,4 +206,3 @@ describe 'Yard::Lint::Validators::Warnings::UnknownParameterName::MessagesBuilde
     refute_nil(suggestion)
   end
 end
-

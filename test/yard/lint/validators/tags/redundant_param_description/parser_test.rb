@@ -169,4 +169,3 @@ describe 'Yard::Lint::Validators::Tags::RedundantParamDescription::Parser' do
     assert_equal('user', result[0][:param_name])
   end
 end
-

@@ -21,7 +21,7 @@ module Yard
                   "The `#{offense[:method_name]}` is missing a blank line between the " \
                     "`#{from}` and `#{to}` tags."
                 else
-                  formatted = transitions.map { |from, to| "`#{from}` -> `#{to}`" }.join(", ")
+                  formatted = transitions.map { |from, to| "`#{from}` -> `#{to}`" }.join(', ')
                   "The `#{offense[:method_name]}` is missing blank lines between tags: " \
                     "#{formatted}."
                 end
@@ -37,8 +37,8 @@ module Yard
               def parse_transitions(separators)
                 separators
                   .to_s
-                  .split(",")
-                  .map { |transition| transition.split("->") }
+                  .split(',')
+                  .map { |transition| transition.split('->') }
               end
             end
           end

@@ -49,4 +49,3 @@ describe 'Yard::Lint::Validators::Tags::MeaninglessTag::MessagesBuilder' do
     )
   end
 end
-

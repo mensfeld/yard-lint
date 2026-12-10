@@ -37,4 +37,3 @@ describe 'Yard::Lint::Validators::Tags::OptionTags::Result' do
     assert_respond_to(Yard::Lint::Validators::Tags::OptionTags::Result, :offense_name)
   end
 end
-

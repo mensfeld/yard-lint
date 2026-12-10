@@ -37,13 +37,13 @@ module Yard
                 next unless line_offset_str
 
                 violations << {
-                  location:    location_match[1],
-                  line:        location_match[2].to_i,
+                  location: location_match[1],
+                  line: location_match[2].to_i,
                   object_name: location_match[3],
-                  forbidden:   forbidden_line,
+                  forbidden: forbidden_line,
                   replacement: replacement_line,
                   line_offset: line_offset_str.to_i,
-                  line_text:   line_text || ''
+                  line_text: line_text || ''
                 }
               end
 

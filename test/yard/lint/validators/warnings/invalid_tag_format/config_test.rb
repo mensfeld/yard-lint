@@ -33,4 +33,3 @@ describe 'Yard::Lint::Validators::Warnings::InvalidTagFormat::Config' do
     )
   end
 end
-

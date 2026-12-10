@@ -82,7 +82,7 @@ module Yard
       # @return [Results::Base, nil] composite result or nil
       def build_composite_result(validator_name, validator_module, validator_cfg, raw)
         combined = composite_members(validator_name, validator_module, validator_cfg)
-                   .flat_map { |_name, mod, cfg| parse_validator_output(mod, cfg, raw) }
+          .flat_map { |_name, mod, cfg| parse_validator_output(mod, cfg, raw) }
 
         return nil if combined.empty?
 
@@ -171,10 +171,10 @@ module Yard
       # @return [Array<Class>] array of parser classes
       def discover_parsers(validator_module)
         validator_module.constants
-                        .map { |const_name| validator_module.const_get(const_name) }
-                        .select { |const| const.is_a?(Class) }
-                        .select { |klass| klass < Parsers::Base }
-                        .reject do |klass|
+          .map { |const_name| validator_module.const_get(const_name) }
+          .select { |const| const.is_a?(Class) }
+          .select { |klass| klass < Parsers::Base }
+          .reject do |klass|
           [validator_module::Validator, validator_module::Result].include?(klass)
         end
       end

@@ -114,12 +114,12 @@ module Yard
               escaped_pattern = Regexp.escape(pattern)
 
               regex_str = if require_start
-                            # Match at start of line after optional whitespace
-                            "^\\s*#{escaped_pattern}:"
-                          else
-                            # Match anywhere in line (after start or whitespace)
-                            "(?:^|\\s)#{escaped_pattern}:"
-                          end
+                # Match at start of line after optional whitespace
+                "^\\s*#{escaped_pattern}:"
+              else
+                # Match anywhere in line (after start or whitespace)
+                "(?:^|\\s)#{escaped_pattern}:"
+              end
 
               flags = case_sensitive ? nil : Regexp::IGNORECASE
               regex = Regexp.new(regex_str, flags)

@@ -94,8 +94,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'EnabledPatterns',
-        { 'SingleBlankLine' => true, 'OrphanedDocs' => false }
-      )
+        { 'SingleBlankLine' => true, 'OrphanedDocs' => false })
     end
 
     result = Yard::Lint.run(path: fixture_path, config: single_only_config, progress: false)
@@ -112,8 +111,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'EnabledPatterns',
-        { 'SingleBlankLine' => false, 'OrphanedDocs' => true }
-      )
+        { 'SingleBlankLine' => false, 'OrphanedDocs' => true })
     end
 
     result = Yard::Lint.run(path: fixture_path, config: orphaned_only_config, progress: false)
@@ -187,8 +185,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'YardOptions',
-        ['--private']
-      )
+        ['--private'])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: private_config, progress: false)
@@ -206,8 +203,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'YardOptions',
-        ['--private']
-      )
+        ['--private'])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: private_config, progress: false)
@@ -223,8 +219,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'YardOptions',
-        ['--protected']
-      )
+        ['--protected'])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: protected_config, progress: false)
@@ -242,8 +237,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'YardOptions',
-        ['--private', '--protected']
-      )
+        ['--private', '--protected'])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: all_visibility_config, progress: false)
@@ -264,8 +258,7 @@ describe 'Blank Line Before Definition' do
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition',
         'YardOptions',
-        ['--private', '--protected']
-      )
+        ['--private', '--protected'])
     end
 
     public_result = Yard::Lint.run(path: fixture_path, config: config, progress: false)
@@ -336,7 +329,7 @@ describe 'Blank Line Before Definition' do
     all_visibility_config = test_config do |c|
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'YardOptions',
-             ['--private', '--protected'])
+        ['--private', '--protected'])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: all_visibility_config, progress: false)
@@ -353,7 +346,7 @@ describe 'Blank Line Before Definition' do
     all_visibility_config = test_config do |c|
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'Enabled', true)
       c.set_validator_config('Documentation/BlankLineBeforeDefinition', 'YardOptions',
-             ['--private', '--protected'])
+        ['--private', '--protected'])
     end
 
     result = Yard::Lint.run(path: fixture_path, config: all_visibility_config, progress: false)
@@ -366,4 +359,3 @@ describe 'Blank Line Before Definition' do
     assert_empty(valid_offenses)
   end
 end
-
