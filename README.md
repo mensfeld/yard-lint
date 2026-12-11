@@ -647,10 +647,10 @@ Other options:
       --force             Force overwrite when using --init
 
 Todo file generation:
-      --auto-gen-config      Generate .yard-lint-todo.yml to silence existing violations
-      --regenerate-todo      Regenerate .yard-lint-todo.yml (overwrites existing)
-      --check-todo           Report .yard-lint-todo.yml entries that no longer match any offense
-      --exclude-limit COUNT  Min files before grouping into pattern (default: 15)
+      --auto-gen-config   Generate .yard-lint-todo.yml to silence existing violations
+      --regenerate-todo   Regenerate .yard-lint-todo.yml (overwrites existing)
+      --check-todo        Report .yard-lint-todo.yml entries that no longer match any offense
+      --exclude-limit COUNT Min files before grouping into pattern (default: 15)
 
 Information:
   -v, --version           Show version
