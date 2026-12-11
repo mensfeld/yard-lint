@@ -17,18 +17,19 @@ describe 'Yard::Lint::Parsers::Base' do
   end
 
   it 'regexps can be accessed via instance' do
+    assert_same(parser_class.regexps, parser.class.regexps)
   end
 
   it 'match extracts captures using named regexp' do
-    parser.match('Value: 123', :test)
+    assert_equal(['123'], parser.match('Value: 123', :test))
   end
 
   it 'match returns empty array when no match' do
-    parser.match('No numbers here', :test)
+    assert_equal([], parser.match('No numbers here', :test))
   end
 
   it 'match returns captures from matched groups' do
-    parser.match('42', :test)
+    assert_equal(['42'], parser.match('42', :test))
   end
 
   it 'inheritance can be subclassed' do
