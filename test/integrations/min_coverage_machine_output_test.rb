@@ -31,7 +31,7 @@ describe 'Min coverage machine-readable output' do
   def run_yard_lint(*args)
     bin_path = File.expand_path('../../bin/yard-lint', __dir__)
     stdout, stderr, status = Open3.capture3(bin_path, *args, chdir: @dir)
-    {stdout: stdout, stderr: stderr, exit_code: status.exitstatus}
+    { stdout: stdout, stderr: stderr, exit_code: status.exitstatus }
   end
 
   %w[json sarif].each do |format|
