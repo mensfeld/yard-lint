@@ -142,8 +142,8 @@ begin
     end
   end.parse!
 rescue OptionParser::ParseError => e
-  warn "Error: #{e.message}"
-  warn 'Run `yard-lint --help` for usage.'
+  $stderr.puts "Error: #{e.message}"
+  $stderr.puts 'Run `yard-lint --help` for usage.'
   exit 1
 end
 
@@ -369,7 +369,7 @@ warn_coverage_error = lambda do
   next unless config.min_coverage
 
   error = coverage_error.call(result.documentation_coverage)
-  warn error if error
+  $stderr.puts error if error
 end
 
 # Format and display results
