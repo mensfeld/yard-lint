@@ -200,9 +200,10 @@ Style/StringLiteralsInInterpolation:
 Layout/SpaceInsideHashLiteralBraces:
   EnforcedStyle: space
 
-# Kernel#warn is silent under -W0; this warning must always print
+# Kernel#warn is silent under -W0; these error and warning lines must always print
 Style/StderrPuts:
   Exclude:
+    - 'bin/yard-lint'
     - 'lib/yard/lint/config_loader.rb'
 
 Style/RescueStandardError:
