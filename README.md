@@ -640,15 +640,17 @@ Validators:
       --only VALIDATORS   Run only specified validators (comma-separated)
       --explain VALIDATOR Explain what a validator checks and how to configure it
 
-Configuration Generation:
-      --init              Generate .yard-lint.yml config file
-      --update            Update .yard-lint.yml with new validators
+Other options:
+      --init              Generate .yard-lint.yml config file with defaults
+      --update            Update .yard-lint.yml to add new validators and remove obsolete ones
       --strict            Generate strict config (Error severity for most validators, 100% coverage). Use with --init or --update
       --force             Force overwrite when using --init
+
+Todo file generation:
       --auto-gen-config   Generate .yard-lint-todo.yml to silence existing violations
       --regenerate-todo   Regenerate .yard-lint-todo.yml (overwrites existing)
       --check-todo        Report .yard-lint-todo.yml entries that no longer match any offense
-      --exclude-limit N   Min files before grouping into pattern (default: 15)
+      --exclude-limit COUNT Min files before grouping into pattern (default: 15)
 
 Information:
   -v, --version           Show version
