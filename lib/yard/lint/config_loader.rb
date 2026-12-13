@@ -191,7 +191,9 @@ module Yard
 
         load_file(config_path)
       rescue Gem::MissingSpecError
-        warn "Warning: Gem '#{gem_name}' not found for configuration inheritance"
+        # Stay loud: Kernel#warn prints nothing under RUBYOPT=-W0, so a config
+        # inheriting from a missing gem would fail silently
+        $stderr.puts "Warning: Gem '#{gem_name}' not found for configuration inheritance"
         nil
       end
 
