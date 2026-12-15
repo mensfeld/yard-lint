@@ -3,15 +3,20 @@
 require 'open3'
 require 'tmpdir'
 
-# Proves that the missing-gem inheritance warning still reaches stderr when Ruby
-# warnings are disabled (RUBYOPT=-W0, so $VERBOSE is nil). It used Kernel#warn,
-# which prints nothing in that mode: the run skipped the missing gem in silence.
+# Proves that the inherit_gem inheritance warnings (missing gem, and a file
+# missing from an installed gem) reach stderr even when Ruby warnings are
+# disabled (RUBYOPT=-W0, so $VERBOSE is nil): Kernel#warn prints nothing in that
+# mode, so a skipped inheritance would fail silently.
 describe 'inherit_gem warning with disabled warnings' do
   before do
     @dir = Dir.mktmpdir
     File.write(File.join(@dir, 'gem_config.yml'), <<~YAML)
       inherit_gem:
         non_existent_gem: config.yml
+    YAML
+    File.write(File.join(@dir, 'gem_file_config.yml'), <<~YAML)
+      inherit_gem:
+        yard: no_such_config.yml
     YAML
     File.write(File.join(@dir, 'baz.rb'), <<~RUBY)
       # frozen_string_literal: true
@@ -45,6 +50,16 @@ describe 'inherit_gem warning with disabled warnings' do
     assert_equal(0, result[:exit_code])
     assert_equal(
       "Warning: Gem 'non_existent_gem' not found for configuration inheritance\n",
+      result[:stderr]
+    )
+  end
+
+  it 'prints the missing-file-in-gem warning on stderr' do
+    result = run_yard_lint('--config', 'gem_file_config.yml', 'baz.rb')
+
+    assert_equal(0, result[:exit_code])
+    assert_equal(
+      "Warning: 'no_such_config.yml' not found in gem 'yard' for configuration inheritance\n",
       result[:stderr]
     )
   end
