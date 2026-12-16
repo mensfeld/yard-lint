@@ -245,6 +245,23 @@ describe 'Yard::Lint::ConfigLoader' do
     FileUtils.rm_f(gem_config_path)
   end
 
+  it 'gem inheritance handles a file missing from an installed gem gracefully' do
+    gem_config_path = File.join(config_dir, 'test_gem_config.yml')
+    File.write(gem_config_path, <<~YAML)
+      inherit_gem:
+        yard: no_such_config.yml
+      AllValidators:
+        FailOnSeverity: error
+    YAML
+
+    loader = Yard::Lint::ConfigLoader.new(gem_config_path)
+    config = loader.load
+
+    assert_equal('error', config['AllValidators']['FailOnSeverity'])
+
+    FileUtils.rm_f(gem_config_path)
+  end
+
   # merge behavior
 
   it 'merge behavior does not include inherit from in merged config' do

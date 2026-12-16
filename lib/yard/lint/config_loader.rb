@@ -187,7 +187,12 @@ module Yard
         gem_spec = Gem::Specification.find_by_name(gem_name)
         config_path = File.join(gem_spec.gem_dir, gem_file)
 
-        return nil unless File.exist?(config_path)
+        unless File.exist?(config_path)
+          # Stay loud: Kernel#warn prints nothing under RUBYOPT=-W0, so a config
+          # inheriting a file its gem does not ship would fail silently
+          $stderr.puts "Warning: '#{gem_file}' not found in gem '#{gem_name}' for configuration inheritance"
+          return nil
+        end
 
         load_file(config_path)
       rescue Gem::MissingSpecError
