@@ -9,7 +9,7 @@ describe 'Config Update' do
 
   before do
     @original_dir = Dir.pwd
-    @test_dir = Dir.mktmpdir
+    @test_dir = File.realpath(Dir.mktmpdir)
     @bin_path = File.expand_path('../../bin/yard-lint', __dir__)
     Dir.chdir(@test_dir)
   end
