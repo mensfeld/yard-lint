@@ -430,7 +430,7 @@ describe 'Yard::Lint::ConfigLoader' do
 
   it 'gem inheritance loads an Array of files in order and the local config last' do
     Dir.mktmpdir do |dir|
-      File.write(File.join(dir, 'one.yml'), "AllValidators:\n  FailOnSeverity: convention\n  MinCoverage: 10\n")
+      File.write(File.join(dir, 'one.yml'), "AllValidators:\n  FailOnSeverity: convention\n  MinCoverage: 10\n  YardOptions: ['--no-output']\n")
       File.write(File.join(dir, 'two.yml'), "AllValidators:\n  FailOnSeverity: error\n  MinCoverage: 20\n")
       stub_gem('fake_gem', dir)
       path = File.join(config_dir, 'gem_array.yml')
@@ -449,6 +449,7 @@ describe 'Yard::Lint::ConfigLoader' do
 
       assert_equal('error', config['AllValidators']['FailOnSeverity'])
       assert_equal(30, config['AllValidators']['MinCoverage'])
+      assert_equal(['--no-output'], config['AllValidators']['YardOptions'])
       assert_equal(['spec/**/*'], config['AllValidators']['Exclude'])
 
       FileUtils.rm_f(path)
