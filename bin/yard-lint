@@ -239,7 +239,7 @@ if options[:update]
       puts '.yard-lint.yml is already up to date'
     end
     exit 0
-  rescue Yard::Lint::Errors::ConfigFileNotFoundError => e
+  rescue Yard::Lint::Errors::ConfigFileNotFoundError, Yard::Lint::Errors::InvalidConfigError => e
     puts "Error: #{e.message}"
     exit 1
   end

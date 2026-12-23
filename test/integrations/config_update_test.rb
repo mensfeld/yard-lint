@@ -9,7 +9,7 @@ describe 'Config Update' do
 
   before do
     @original_dir = Dir.pwd
-    @test_dir = Dir.mktmpdir
+    @test_dir = File.realpath(Dir.mktmpdir)
     @bin_path = File.expand_path('../../bin/yard-lint', __dir__)
     Dir.chdir(@test_dir)
   end
@@ -37,6 +37,31 @@ describe 'Config Update' do
 
     assert_includes(result[:stdout], 'Config file not found')
     assert_includes(result[:stdout], 'Use --init to create one')
+  end
+
+  # -- update with an unreadable config file --
+
+  it 'update with a config whose YAML is not a Hash exits 1 with a one-line error' do
+    File.write(File.join(test_dir, '.yard-lint.yml'), "- a\n")
+
+    result = run_yard_lint('--update')
+
+    assert_equal(1, result[:exit_code])
+    assert_equal(
+      "Error: Invalid config in #{test_dir}/.yard-lint.yml: expected a Hash, got Array\n",
+      result[:stdout]
+    )
+    assert_empty(result[:stderr])
+  end
+
+  it 'update with malformed config YAML exits 1 with a one-line error' do
+    File.write(File.join(test_dir, '.yard-lint.yml'), "a: [b\n")
+
+    result = run_yard_lint('--update')
+
+    assert_equal(1, result[:exit_code])
+    assert_includes(result[:stdout], "Error: Invalid YAML in #{test_dir}/.yard-lint.yml:")
+    assert_empty(result[:stderr])
   end
 
   # -- update when config file exists and is up to date --
