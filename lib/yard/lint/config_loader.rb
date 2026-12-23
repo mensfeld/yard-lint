@@ -177,7 +177,8 @@ module Yard
         end
 
         # Load inherit_gem (gem-based configs)
-        if (inherit_gem = yaml['inherit_gem'])
+        inherit_gem = yaml['inherit_gem']
+        unless inherit_gem.nil?
           unless inherit_gem.is_a?(Hash)
             raise Errors::InvalidConfigError, "Invalid inherit_gem: must be a Hash, got #{inherit_gem.class}"
           end

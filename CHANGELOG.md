@@ -11,6 +11,7 @@
 - **[Bugfix]** `Tags/InvalidTypes` no longer reports `|`, `&`, `[` and `]` as unknown types (e.g. ``@return: `|` in `String | nil` ``). It now checks each member of a union, intersection or group, so ``@return: `strng` in `strng | nil` `` is still reported. `Tags/TypeSyntax` accepts the new syntax through YARD's parser.
 - **[Bugfix]** A bad `inherit_gem` value now stops the run with a one-line `Configuration Error:` and exit 1 instead of a Ruby backtrace: `inherit_gem` itself not a Hash, a gem name that is not a String, a file value that is not a String or an Array of Strings, an empty value (`nil`, `""`, whitespace or `[]`), and a file path that names a directory in the gem.
 - **[Bugfix]** A config file whose YAML is not a Hash - the main config, an `inherit_from` file or an `inherit_gem` file - now stops the run with `Invalid config in <path>: expected a Hash, got <type>` and exit 1 instead of a Ruby backtrace.
+- **[Bugfix]** `--update` with a config file whose YAML is malformed or is not a Hash now prints `Error: <reason>` and exits 1 instead of a Ruby backtrace.
 
 ## 1.15.0 (2026-11-24)
 - **[Maintenance]** Release with a Sigstore attestation. 1.14.0 was pushed to RubyGems.org without one: the release job's `sigstore-cli 0.2.3` failed with json 3.1.0, and the push went ahead unsigned. The release job now installs its gems into `vendor/bundle`, so they do not reach the signer, and uses `rubygems/release-gem` v1.4.2, which fixes the release wait that failed the job under Ruby 4.0. No code changes since 1.14.0.

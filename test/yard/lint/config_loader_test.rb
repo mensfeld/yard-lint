@@ -276,7 +276,8 @@ describe 'Yard::Lint::ConfigLoader' do
   [
     ['a String', "inherit_gem: shared.yml\n", 'String'],
     ['an Integer', "inherit_gem: 42\n", 'Integer'],
-    ['an Array', "inherit_gem:\n  - shared.yml\n", 'Array']
+    ['an Array', "inherit_gem:\n  - shared.yml\n", 'Array'],
+    ['a Boolean', "inherit_gem: false\n", 'FalseClass']
   ].each do |label, yaml, klass|
     it "gem inheritance rejects an inherit_gem that is #{label}" do
       path = File.join(config_dir, 'inherit_gem_type.yml')
@@ -306,7 +307,7 @@ describe 'Yard::Lint::ConfigLoader' do
     ['an empty String', "inherit_gem:\n  yard: ''\n"],
     ['whitespace', "inherit_gem:\n  yard: ' '\n"],
     ['an empty Array', "inherit_gem:\n  yard: []\n"],
-    ['an Array with an empty String', "inherit_gem:\n  yard:\n    - ''\n"]
+    ['an Array with an empty String', "inherit_gem:\n  yard:\n    - ok.yml\n    - ''\n"]
   ].each do |label, yaml|
     it "gem inheritance rejects an empty inherit_gem file value (#{label})" do
       path = File.join(config_dir, 'gem_file_empty.yml')
@@ -323,7 +324,7 @@ describe 'Yard::Lint::ConfigLoader' do
   [
     ['an Integer', "inherit_gem:\n  yard: 42\n", 'Integer'],
     ['a Hash', "inherit_gem:\n  yard:\n    a: b\n", 'Hash'],
-    ['an Array with an Integer', "inherit_gem:\n  yard:\n    - 42\n", 'Integer']
+    ['an Array with an Integer', "inherit_gem:\n  yard:\n    - ok.yml\n    - 42\n", 'Integer']
   ].each do |label, yaml, klass|
     it "gem inheritance rejects an inherit_gem file value that is #{label}" do
       path = File.join(config_dir, 'gem_file_type.yml')
@@ -346,6 +347,25 @@ describe 'Yard::Lint::ConfigLoader' do
       stub_gem('fake_gem', dir)
       path = File.join(config_dir, 'gem_dir.yml')
       File.write(path, "inherit_gem:\n  fake_gem: sub\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_equal(
+        "Invalid inherit_gem file 'sub' in gem 'fake_gem': expected a file, found a directory",
+        error.message
+      )
+
+      FileUtils.rm_f(path)
+    end
+  end
+
+  it 'gem inheritance rejects an Array whose second path is a directory' do
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, 'ok.yml'), "AllValidators:\n  FailOnSeverity: warning\n")
+      FileUtils.mkdir_p(File.join(dir, 'sub'))
+      stub_gem('fake_gem', dir)
+      path = File.join(config_dir, 'gem_array_dir.yml')
+      File.write(path, "inherit_gem:\n  fake_gem:\n    - ok.yml\n    - sub\n")
 
       error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
 
@@ -411,7 +431,7 @@ describe 'Yard::Lint::ConfigLoader' do
   it 'gem inheritance loads an Array of files in order and the local config last' do
     Dir.mktmpdir do |dir|
       File.write(File.join(dir, 'one.yml'), "AllValidators:\n  FailOnSeverity: convention\n  MinCoverage: 10\n")
-      File.write(File.join(dir, 'two.yml'), "AllValidators:\n  FailOnSeverity: error\n")
+      File.write(File.join(dir, 'two.yml'), "AllValidators:\n  FailOnSeverity: error\n  MinCoverage: 20\n")
       stub_gem('fake_gem', dir)
       path = File.join(config_dir, 'gem_array.yml')
       File.write(path, <<~YAML)
@@ -420,6 +440,7 @@ describe 'Yard::Lint::ConfigLoader' do
             - one.yml
             - two.yml
         AllValidators:
+          MinCoverage: 30
           Exclude:
             - 'spec/**/*'
       YAML
@@ -427,7 +448,7 @@ describe 'Yard::Lint::ConfigLoader' do
       config = Yard::Lint::ConfigLoader.load(path)
 
       assert_equal('error', config['AllValidators']['FailOnSeverity'])
-      assert_equal(10, config['AllValidators']['MinCoverage'])
+      assert_equal(30, config['AllValidators']['MinCoverage'])
       assert_equal(['spec/**/*'], config['AllValidators']['Exclude'])
 
       FileUtils.rm_f(path)
