@@ -87,8 +87,14 @@ module Yard
         # @param path [String] path to the YAML file
         # @return [Hash] parsed YAML, or an empty hash for empty files
         # @raise [Errors::InvalidConfigError] when the file contains invalid YAML
+        #   or a value that is not a Hash
         def load_yaml_file(path)
-          YAML.load_file(path, aliases: true) || {}
+          config = YAML.load_file(path, aliases: true) || {}
+          unless config.is_a?(Hash)
+            raise Errors::InvalidConfigError, "Invalid config in #{path}: expected a Hash, got #{config.class}"
+          end
+
+          config
         rescue Psych::SyntaxError => e
           raise Errors::InvalidConfigError, "Invalid YAML in #{path}: #{e.message}"
         end
@@ -171,9 +177,15 @@ module Yard
         end
 
         # Load inherit_gem (gem-based configs)
-        yaml['inherit_gem']&.each do |gem_name, gem_file|
-          inherited = load_gem_config(gem_name, gem_file)
-          config = merge_configs(config, inherited) if inherited
+        if (inherit_gem = yaml['inherit_gem'])
+          unless inherit_gem.is_a?(Hash)
+            raise Errors::InvalidConfigError, "Invalid inherit_gem: must be a Hash, got #{inherit_gem.class}"
+          end
+
+          inherit_gem.each do |gem_name, gem_file|
+            inherited = load_gem_config(gem_name, gem_file)
+            config = merge_configs(config, inherited) if inherited
+          end
         end
 
         config
@@ -181,25 +193,66 @@ module Yard
 
       # Load configuration from a gem
       # @param gem_name [String] name of the gem
-      # @param gem_file [String] relative path within the gem
-      # @return [Hash, nil] configuration hash or nil if not found
+      # @param gem_file [String, Array<String>] config file path, or list of paths,
+      #   relative to the gem directory; later paths override earlier ones
+      # @return [Hash, nil] configuration hash or nil if no file was found
       def load_gem_config(gem_name, gem_file)
-        gem_spec = Gem::Specification.find_by_name(gem_name)
-        config_path = File.join(gem_spec.gem_dir, gem_file)
-
-        unless File.exist?(config_path)
-          # Stay loud: Kernel#warn prints nothing under RUBYOPT=-W0, so a config
-          # inheriting a file its gem does not ship would fail silently
-          $stderr.puts "Warning: '#{gem_file}' not found in gem '#{gem_name}' for configuration inheritance"
-          return nil
+        unless gem_name.is_a?(String)
+          raise Errors::InvalidConfigError, "Invalid inherit_gem: gem name must be a String, got #{gem_name.class}"
         end
 
-        load_file(config_path)
+        gem_spec = Gem::Specification.find_by_name(gem_name)
+        config = nil
+
+        gem_files(gem_name, gem_file).each do |file|
+          config_path = File.join(gem_spec.gem_dir, file)
+
+          if File.directory?(config_path)
+            raise Errors::InvalidConfigError,
+              "Invalid inherit_gem file '#{file}' in gem '#{gem_name}': expected a file, found a directory"
+          end
+
+          unless File.exist?(config_path)
+            # Stay loud: Kernel#warn prints nothing under RUBYOPT=-W0, so a config
+            # inheriting a file its gem does not ship would fail silently
+            $stderr.puts "Warning: '#{file}' not found in gem '#{gem_name}' for configuration inheritance"
+            next
+          end
+
+          inherited = load_file(config_path)
+          config = config ? merge_configs(config, inherited) : inherited
+        end
+
+        config
       rescue Gem::MissingSpecError
         # Stay loud: Kernel#warn prints nothing under RUBYOPT=-W0, so a config
         # inheriting from a missing gem would fail silently
         $stderr.puts "Warning: Gem '#{gem_name}' not found for configuration inheritance"
         nil
+      end
+
+      # Normalize an inherit_gem file value to a list of paths
+      # @param gem_name [String] name of the gem, for the error message
+      # @param gem_file [Object] configured value: a path or a list of paths
+      # @return [Array<String>] config paths relative to the gem directory
+      # @raise [Errors::InvalidConfigError] when the value is not a non-empty
+      #   String or a non-empty Array of non-empty Strings
+      def gem_files(gem_name, gem_file)
+        files = gem_file.is_a?(Array) ? gem_file : [gem_file]
+        empty = "Invalid inherit_gem value for '#{gem_name}': must not be empty"
+
+        raise Errors::InvalidConfigError, empty if files.empty?
+
+        files.each do |file|
+          raise Errors::InvalidConfigError, empty if file.nil? || (file.is_a?(String) && file.strip.empty?)
+
+          unless file.is_a?(String)
+            raise Errors::InvalidConfigError,
+              "Invalid inherit_gem value for '#{gem_name}': must be a String or an Array of Strings, got #{file.class}"
+          end
+        end
+
+        files
       end
 
       # Merge two configuration hashes
