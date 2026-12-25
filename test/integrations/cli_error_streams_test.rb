@@ -5,7 +5,7 @@ require 'tmpdir'
 
 # Proves that every CLI error path prints its message on stderr and nothing on
 # stdout, so a `json` or `sarif` run never gets error text mixed into its
-# report. They used to print on stdout.
+# report.
 describe 'CLI error streams' do
   before do
     @dir = Dir.mktmpdir
