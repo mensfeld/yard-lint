@@ -66,9 +66,10 @@ describe 'Stats subprocess failure' do
       result = run_yard_lint('--min-coverage', '50', 'foo.rb')
 
       assert_equal(1, result[:exit_code])
+      assert_empty(result[:stdout])
       assert_equal(
         "Error: Documentation coverage could not be calculated, minimum is 50.0%\n",
-        result[:stdout]
+        result[:stderr]
       )
     end
 
@@ -90,7 +91,8 @@ describe 'Stats subprocess failure' do
 
       assert_equal(1, result[:exit_code])
       assert_includes(result[:stdout], 'Found 1 offense(s)')
-      assert_includes(result[:stdout], 'Error: Documentation coverage could not be calculated, minimum is 50.0%')
+      refute_includes(result[:stdout], 'Error:')
+      assert_includes(result[:stderr], 'Error: Documentation coverage could not be calculated, minimum is 50.0%')
     end
 
     it 'reports the failed MinCoverage gate in quickfix format' do

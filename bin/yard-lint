@@ -34,7 +34,7 @@ begin
       options[:min_coverage] = percent
     end
 
-    opts.on('--[no-]progress', 'Show progress indicator (default: auto)') do |value|
+    opts.on('--[no-]progress', 'Show progress indicator (default: auto; never with json or sarif)') do |value|
       options[:progress] = value
     end
 
@@ -153,7 +153,7 @@ validate_options = lambda do |*keys|
   result = Yard::Lint::Contracts::CliOptions.new.call(options.slice(*keys))
   next if result.success?
 
-  result.errors.each_value { |message| puts "Error: #{message}" }
+  result.errors.each_value { |message| $stderr.puts "Error: #{message}" }
   exit 1
 end
 
@@ -175,10 +175,10 @@ load_config = lambda do
     Yard::Lint::Config.load || Yard::Lint::Config.new
   end
 rescue Yard::Lint::Errors::ConfigFileNotFoundError, Yard::Lint::Errors::CircularDependencyError => e
-  puts "Configuration Error: #{e.message}"
+  $stderr.puts "Configuration Error: #{e.message}"
   exit 1
 rescue Yard::Lint::Errors::InvalidConfigError => e
-  puts "Configuration Error:\n#{e.message}"
+  $stderr.puts "Configuration Error:\n#{e.message}"
   exit 1
 end
 
@@ -215,8 +215,8 @@ if options[:init]
     end
     exit 0
   else
-    puts 'Error: .yard-lint.yml already exists'
-    puts 'Use --init --force to overwrite'
+    $stderr.puts 'Error: .yard-lint.yml already exists'
+    $stderr.puts 'Use --init --force to overwrite'
     exit 1
   end
 end
@@ -240,7 +240,7 @@ if options[:update]
     end
     exit 0
   rescue Yard::Lint::Errors::ConfigFileNotFoundError => e
-    puts "Error: #{e.message}"
+    $stderr.puts "Error: #{e.message}"
     exit 1
   end
 end
@@ -265,13 +265,13 @@ if options[:auto_gen_config]
     puts result[:message]
     exit 0
   rescue Yard::Lint::Errors::InvalidConfigError => e
-    puts "Configuration Error:\n#{e.message}"
+    $stderr.puts "Configuration Error:\n#{e.message}"
     exit 1
   rescue Yard::Lint::Errors::TodoFileExistsError => e
-    puts "Error: #{e.message}"
+    $stderr.puts "Error: #{e.message}"
     exit 1
   rescue Yard::Lint::Git::Error, Yard::Lint::Errors::FileNotFoundError => e
-    puts "Error: #{e.message}"
+    $stderr.puts "Error: #{e.message}"
     exit 1
   end
 end
@@ -288,10 +288,10 @@ if options[:check_todo]
     exit result[:unused_entries].empty? ? 0 : 1
   rescue Yard::Lint::Errors::TodoFileNotFoundError, Yard::Lint::Errors::FileNotFoundError,
     Yard::Lint::Git::Error => e
-    puts "Error: #{e.message}"
+    $stderr.puts "Error: #{e.message}"
     exit 1
   rescue Yard::Lint::Errors::InvalidConfigError => e
-    puts "Configuration Error:\n#{e.message}"
+    $stderr.puts "Configuration Error:\n#{e.message}"
     exit 1
   end
 end
@@ -303,7 +303,7 @@ path = ARGV[0] || '.'
 stdin_source = nil
 if options[:stdin]
   if path == '.' || File.directory?(path)
-    puts 'Error: --stdin requires an explicit file path argument (e.g. yard-lint --stdin lib/foo.rb)'
+    $stderr.puts 'Error: --stdin requires an explicit file path argument (e.g. yard-lint --stdin lib/foo.rb)'
     exit 1
   end
   stdin_source = $stdin.read
@@ -324,8 +324,11 @@ apply_only.call(config)
 # work, rather than running the whole lint and only then rejecting them.
 validate_options.call(:format, :min_coverage)
 
-# Suppress progress for machine-readable formats to avoid contaminating output
-options[:progress] = false if %w[quickfix sarif].include?(options[:format]) && options[:progress].nil?
+# json and sarif stdout must stay parseable, so progress is off there even with
+# an explicit --progress. quickfix defaults to off but an explicit --progress
+# still shows it.
+options[:progress] = false if %w[json sarif].include?(options[:format])
+options[:progress] = false if options[:format] == 'quickfix' && options[:progress].nil?
 
 # Run the linter
 begin
@@ -337,13 +340,13 @@ begin
     source: stdin_source
   )
 rescue ArgumentError => e
-  puts "Error: #{e.message}"
+  $stderr.puts "Error: #{e.message}"
   exit 1
 rescue Yard::Lint::Git::Error => e
-  puts "Git error: #{e.message}"
+  $stderr.puts "Git error: #{e.message}"
   exit 1
 rescue Yard::Lint::Errors::FileNotFoundError => e
-  puts "Error: #{e.message}"
+  $stderr.puts "Error: #{e.message}"
   exit 1
 end
 
@@ -364,7 +367,8 @@ coverage_error = lambda do |coverage|
   end
 end
 
-# Machine-readable formats keep stdout parseable, so the coverage error goes to stderr.
+# The coverage error goes to stderr in every format: stdout stays the report
+# itself, parseable for json and sarif.
 warn_coverage_error = lambda do
   next unless config.min_coverage
 
@@ -421,19 +425,17 @@ when 'text', nil
 
   if result.clean?
     # Still check coverage requirement even if no offenses
-    error = coverage_error.call(coverage)
-    if error
-      puts error
-      exit result.exit_code
-    end
+    warn_coverage_error.call
 
-    puts 'No offenses found' unless options[:quiet]
-    exit 0
+    puts 'No offenses found' if result.exit_code.zero? && !options[:quiet]
   else
     # Show statistics if requested or in quiet mode
     if options[:stats] || options[:quiet]
       stats = result.statistics
-      puts "#{result.count} offense(s) detected"
+      # `Severity: never` offenses are omitted from the breakdown below, so the
+      # total sums the same three counts to keep them equal.
+      total = stats[:error] + stats[:warning] + stats[:convention]
+      puts "#{total} offense(s) detected"
       puts "  Errors:      #{stats[:error]}"
       puts "  Warnings:    #{stats[:warning]}"
       puts "  Conventions: #{stats[:convention]}"
@@ -452,12 +454,11 @@ when 'text', nil
       end
     end
 
-    error = coverage_error.call(coverage)
-    puts error if error
-
-    exit result.exit_code
+    warn_coverage_error.call
   end
+
+  exit result.exit_code
 else
-  puts "Error: Unknown format '#{options[:format]}'"
+  $stderr.puts "Error: Unknown format '#{options[:format]}'"
   exit 1
 end
