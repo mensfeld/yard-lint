@@ -144,6 +144,46 @@ describe 'Min coverage text output' do
     )
   end
 
+  it 'counts error, warning and convention offenses in the --stats total' do
+    File.write(File.join(@dir, '.yard-lint.yml'), <<~YAML)
+      AllValidators:
+        FailOnSeverity: error
+      Documentation/UndocumentedObjects:
+        Severity: error
+      Documentation/MissingReturn:
+        Enabled: true
+        Severity: never
+    YAML
+    File.write(File.join(@dir, 'mix.rb'), <<~RUBY)
+      # frozen_string_literal: true
+
+      # Documented class
+      class Mix
+        # Documented method
+        def bare_arg(value)
+          value
+        end
+
+        def undocumented; end
+
+        # Does work.
+        # @return [Integer] the sum
+        # @param value [Integer] the input
+        def misordered(value)
+          value + 1
+        end
+      end
+    RUBY
+
+    result = run_yard_lint('--stats', 'mix.rb')
+
+    assert_equal(1, result[:exit_code])
+    assert_includes(
+      result[:stdout],
+      "3 offense(s) detected\n  Errors:      1\n  Warnings:    1\n  Conventions: 1\n"
+    )
+  end
+
   it 'reports a zero total when every offense has never severity' do
     File.write(File.join(@dir, '.yard-lint.yml'), <<~YAML)
       AllValidators:
