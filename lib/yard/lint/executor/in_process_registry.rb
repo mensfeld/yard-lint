@@ -186,12 +186,17 @@ module Yard
         # File.cleanpath raises for them. YARD forces each path to the locale
         # encoding and cleans it before recording the name; a name that is not
         # valid in that encoding raises there, and YARD then reports the file
-        # as `(stdin)`, losing which file failed.
+        # as `(stdin)`, losing which file failed. Only such a name can raise,
+        # so `valid_encoding?` screens the good files out first and the clean
+        # runs for the rare bad one, which is also where the message comes from.
         # @param files [Array<String>] the file list given to {#parse}
         # @return [Hash{String => ArgumentError}] the unrecordable files, in parse order
         def unrecordable_names(files)
           files.each_with_object({}) do |file, unrecordable|
-            File.cleanpath(file.dup.force_encoding(Encoding.default_external))
+            path = file.dup.force_encoding(Encoding.default_external)
+            next if path.valid_encoding?
+
+            File.cleanpath(path)
           rescue ArgumentError => e
             unrecordable[file] = e
           end
