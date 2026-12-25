@@ -24,6 +24,10 @@ describe 'Warnings/SyntaxError' do
     path = File.join(@test_dir, name)
     File.write(path, content)
     path
+  rescue Errno::EILSEQ
+    # APFS accepts only valid UTF-8 file names, so the macOS CI job cannot
+    # create a file whose name holds a raw byte that is not valid UTF-8
+    skip "the file system refuses the name #{name.inspect}"
   end
 
   def syntax_offenses(result)

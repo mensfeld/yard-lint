@@ -129,7 +129,13 @@ describe 'Yard::Lint::Executor::InProcessRegistry' do
     # file list the caller hands over, which the check must leave untouched
     dir = Dir.mktmpdir
     path = File.join(dir, "bad\xE9.rb").b.freeze
-    File.write(path, "# A doc.\nclass BadName\nend\n")
+    begin
+      File.write(path, "# A doc.\nclass BadName\nend\n")
+    rescue Errno::EILSEQ
+      # APFS accepts only valid UTF-8 file names, so the macOS CI job cannot
+      # create this file; the Linux jobs run the test
+      skip "the file system refuses the name #{path.inspect}"
+    end
 
     registry.parse([path])
 
