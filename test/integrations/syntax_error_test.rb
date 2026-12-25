@@ -158,6 +158,17 @@ describe 'Warnings/SyntaxError' do
     assert_equal(1, syntax_offenses(result).count)
   end
 
+  it 'reports a file whose name is not valid in the locale encoding when the second parse pass runs' do
+    write_file("bad\xE9.rb", "# A doc.\nclass BadName\nend\n")
+    write_file('macro.rb', "# @!macro my_macro\n#   A macro description.\nclass Macro; end\n")
+    result = Yard::Lint.run(path: test_dir, config: test_config, progress: false)
+
+    offenses = syntax_offenses(result)
+    assert_equal(1, offenses.count)
+    assert_equal("bad\uFFFD.rb", File.basename(offenses.first[:location].to_s))
+    assert_equal(1, offenses.first[:location_line])
+  end
+
   it 'flags in-memory source that YARD cannot read at the virtual path' do
     source = "# Does caf\xE9 things\nclass Lat; end\n"
     virtual = '/some/virtual/lat.rb'

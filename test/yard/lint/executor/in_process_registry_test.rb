@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'tmpdir'
+
 describe 'Yard::Lint::Executor::InProcessRegistry' do
   attr_reader :registry
 
@@ -120,6 +122,24 @@ describe 'Yard::Lint::Executor::InProcessRegistry' do
     registry.parse(['/virtual/file.rb'], source: source)
     # Warnings may or may not be captured depending on YARD version, but the call must not raise
     assert_kind_of(Array, registry.warnings)
+  end
+
+  it 'parse reports a file whose name is not valid in the locale encoding' do
+    # a raw \xE9 byte is not valid UTF-8; the path is tagged and frozen like a
+    # file list the caller hands over, which the check must leave untouched
+    dir = Dir.mktmpdir
+    path = File.join(dir, "bad\xE9.rb").b.freeze
+    File.write(path, "# A doc.\nclass BadName\nend\n")
+
+    registry.parse([path])
+
+    warning = registry.warnings.find { |w| w.start_with?('Cannot parse') }
+    refute_nil(warning, registry.warnings.inspect)
+    assert_includes(warning, "bad\uFFFD.rb")
+    assert_empty(registry.all_objects)
+    assert_equal(Encoding::BINARY, path.encoding)
+  ensure
+    FileUtils.rm_rf(dir)
   end
 
   describe 'parse with files' do

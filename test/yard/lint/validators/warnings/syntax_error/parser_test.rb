@@ -70,6 +70,18 @@ describe 'Yard::Lint::Validators::Warnings::SyntaxError::Parser' do
     assert_equal(3, result.first[:line])
   end
 
+  it 'keeps a syntax error path containing a backtick when the message has one too' do
+    # the line and column are what close the path: without them a path or a
+    # message holding a backtick moves where the path appears to end
+    warning = '[warn]: Syntax error in `a`b.rb`:(3,4): unexpected `x` token'
+    result = parser.call(warning)
+
+    assert_equal(1, result.count)
+    assert_equal('a`b.rb', result.first[:location])
+    assert_equal('unexpected `x` token', result.first[:message])
+    assert_equal(3, result.first[:line])
+  end
+
   it 'reports no location for a warning line in an unexpected format' do
     # an offense without a location is dropped by the runner, so a line that
     # matches the general pattern but neither message form cannot crash a run

@@ -21,7 +21,10 @@ module Yard
             # the cannot-parse form - so `message` and `location` hold one
             # pattern per form, each paired with that form's terminator. One
             # pattern over both forms would cut a path at the first delimiter
-            # of either kind.
+            # of either kind. The syntax form's line and column marker is what
+            # makes its path unambiguous; the cannot-parse message says nothing
+            # past its apostrophe, so a path holding `':` there stays ambiguous
+            # and is read up to the first one.
             self.regexps = {
               general: /^\[warn\]: (?:Syntax error in |Cannot parse )/,
               message: [
