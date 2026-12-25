@@ -205,10 +205,43 @@ describe 'Warnings/SyntaxError' do
     assert_empty(syntax_offenses(result))
   end
 
+  it 'reports a file whose name is not valid in the locale encoding' do
+    # a raw \xE9 byte is not valid UTF-8 in any locale
+    write_file("bad\xE9.rb", "# A doc.\nclass BadName\nend\n")
+    result = Yard::Lint.run(path: test_dir, config: test_config, progress: false)
+
+    offenses = syntax_offenses(result)
+    assert_equal(1, offenses.count)
+    assert_equal("bad\uFFFD.rb", File.basename(offenses.first[:location].to_s))
+    assert_equal(1, offenses.first[:location_line])
+    assert_equal(1, result.exit_code)
+  end
+
+  it 'reports one offense per file whose name is not valid in the locale encoding' do
+    write_file("bad\xE9-one.rb", "# A doc.\nclass BadOne\nend\n")
+    write_file("bad\xE9-two.rb", "# A doc.\nclass BadTwo\nend\n")
+    result = Yard::Lint.run(path: test_dir, config: test_config, progress: false)
+
+    offenses = syntax_offenses(result)
+    assert_equal(2, offenses.count)
+    assert_equal(
+      ["bad\uFFFD-one.rb", "bad\uFFFD-two.rb"],
+      offenses.map { |o| File.basename(o[:location].to_s) }.sort
+    )
+  end
+
+  it 'honours Exclude for a file whose name is not valid in the locale encoding' do
+    write_file("bad\xE9.rb", "# A doc.\nclass BadName\nend\n")
+    config = test_config { |c| c.set_validator_config('Warnings/SyntaxError', 'Exclude', ['**/bad*']) }
+    result = Yard::Lint.run(path: test_dir, config: config, progress: false)
+
+    assert_empty(syntax_offenses(result))
+  end
+
   describe 'CLI output formats' do
-    def run_yard_lint(*args)
+    def run_yard_lint(*args, env: {})
       bin_path = File.expand_path('../../bin/yard-lint', __dir__)
-      stdout, stderr, status = Open3.capture3(bin_path, *args, chdir: @test_dir)
+      stdout, stderr, status = Open3.capture3(env, bin_path, *args, chdir: @test_dir)
       { stdout: stdout, stderr: stderr, exit_code: status.exitstatus }
     end
 
@@ -247,6 +280,34 @@ describe 'Warnings/SyntaxError' do
       assert_equal(1, results.count)
       region = results.first.fetch('locations').first.fetch('physicalLocation').fetch('region')
       assert_equal(1, region.fetch('startLine'))
+    end
+
+    it 'json format stays valid when a file name is not valid UTF-8' do
+      write_file("bad\xE9.rb", "# A doc.\nclass BadName\nend\n")
+      result = run_yard_lint('--format', 'json', '.')
+
+      assert_equal(1, result[:exit_code])
+      offenses = JSON.parse(result[:stdout]).fetch('offenses')
+      assert_equal(1, offenses.count)
+      assert_equal('Warnings/SyntaxError', offenses.first['validator'])
+    end
+
+    it 'sarif format stays valid when a file name is not valid UTF-8' do
+      write_file("bad\xE9.rb", "# A doc.\nclass BadName\nend\n")
+      result = run_yard_lint('--format', 'sarif', '.')
+
+      assert_equal(1, result[:exit_code])
+      results = JSON.parse(result[:stdout]).fetch('runs').first.fetch('results')
+      assert_equal(1, results.count)
+    end
+
+    it 'reports a file whose name is not valid in the locale encoding under the C locale' do
+      # a UTF-8 file name is not valid in the C locale's US-ASCII encoding
+      write_file('żółw.rb', "# A doc.\nclass Zolw\nend\n")
+      result = run_yard_lint('.', env: { 'LC_ALL' => 'C' })
+
+      assert_equal(1, result[:exit_code])
+      assert_includes(result[:stdout], 'żółw.rb:1')
     end
   end
 end

@@ -58,8 +58,11 @@ module Yard
                 # Second pass: full parse with all directives available
                 @warnings = capture_warnings { parse_source_string(source, virtual_path) }
               else
+                unrecordable = unrecordable_names(files)
+                parseable = files - unrecordable.keys
+
                 # First pass: parse all files to process directive definitions
-                @warnings = capture_warnings { YARD.parse(files) }
+                @warnings = capture_warnings { YARD.parse(parseable) } + unrecordable_warnings(unrecordable)
 
                 if second_pass_needed?
                   # The first pass parses a constant defined in a later file before
@@ -75,7 +78,7 @@ module Yard
                   YARD::Registry.checksums.clear
 
                   # Second pass: reparse files now that all definitions are available
-                  @warnings = capture_warnings { YARD.parse(files) }
+                  @warnings = capture_warnings { YARD.parse(parseable) } + unrecordable_warnings(unrecordable)
 
                   private_constants.each { |constant| constant.visibility = :private }
                 end
@@ -177,6 +180,43 @@ module Yard
           end
         rescue StandardError => e
           warn "[YARD::Lint] Failed to load .yardopts tags: #{e.message}" if ENV['DEBUG']
+        end
+
+        # Files whose names YARD cannot record, mapped to the error its
+        # File.cleanpath raises for them. YARD forces each path to the locale
+        # encoding and cleans it before recording the name; a name that is not
+        # valid in that encoding raises there, and YARD then reports the file
+        # as `(stdin)`, losing which file failed.
+        # @param files [Array<String>] the file list given to {#parse}
+        # @return [Hash{String => ArgumentError}] the unrecordable files, in parse order
+        def unrecordable_names(files)
+          files.each_with_object({}) do |file, unrecordable|
+            File.cleanpath(file.dup.force_encoding(Encoding.default_external))
+          rescue ArgumentError => e
+            unrecordable[file] = e
+          end
+        end
+
+        # Warnings for the unrecordable files, in the shape of YARD's own
+        # `Cannot parse` warning, so the SyntaxError validator reports each
+        # file at its real path.
+        # @param unrecordable [Hash{String => ArgumentError}] from {#unrecordable_names}
+        # @return [Array<String>] warning messages without the `[warn]:` prefix
+        def unrecordable_warnings(unrecordable)
+          unrecordable.map do |file, error|
+            "Cannot parse `#{locale_path(file)}': #{error.message}"
+          end
+        end
+
+        # A path as valid UTF-8: re-tagged when its bytes allow it (the usual
+        # file-name encoding even under a C locale), with invalid bytes
+        # replaced when they do not. The warning pipeline matches warnings with
+        # regexps, which raise on strings with invalid bytes, so the path must
+        # be valid UTF-8 before it enters a warning.
+        # @param file [String] the path from the file list
+        # @return [String] the path as valid UTF-8
+        def locale_path(file)
+          file.dup.force_encoding(Encoding::UTF_8).scrub
         end
 
         # Tells whether the first pass left objects that depend on parse order.

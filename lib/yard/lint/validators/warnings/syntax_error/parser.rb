@@ -16,12 +16,22 @@ module Yard
           # failure yields exactly one offense).
           class Parser < ::Yard::Lint::Parsers::OneLineBase
             # Set of regexps for detecting warnings reported by YARD stats.
-            # OneLineBase reads ``.last`` of the captures, so each regexp keeps a
-            # single capture group and the two-form alternation stays outside it.
+            # Each form quotes the path with its own terminator - a backtick
+            # before the line and column of the syntax form, an apostrophe in
+            # the cannot-parse form - so `message` and `location` hold one
+            # pattern per form, each paired with that form's terminator. One
+            # pattern over both forms would cut a path at the first delimiter
+            # of either kind.
             self.regexps = {
               general: /^\[warn\]: (?:Syntax error in |Cannot parse )/,
-              message: /(?:`:\(\d+,\d+\)|'):\s*(.+)$/,
-              location: /(?:Syntax error in |Cannot parse )`(.+?)(?:`|'):/,
+              message: [
+                /Syntax error in `.+?`:\(\d+,\d+\):\s*(.+)$/,
+                /Cannot parse `.+?':\s*(.+)$/
+              ].freeze,
+              location: [
+                /Syntax error in `(.+?)`:\(\d+,\d+\):/,
+                /Cannot parse `(.+?)':/
+              ].freeze,
               line: /:\((\d+),\d+\):/
             }.freeze
 
@@ -31,6 +41,23 @@ module Yard
             # @return [Array<Hash>] array with all warnings informations from yard stats analysis
             def call(yard_stats)
               super.each { |offense| offense[:line] = 1 if offense[:line].zero? }
+            end
+
+            # Extracts one detail from a warning line. `message` and `location`
+            # hold one pattern per message form: the first pattern that matches
+            # the line supplies the captures, so OneLineBase still reads `.last`
+            # of them.
+            # @param string [String] the warning line to read one detail from
+            # @param regexp_name [Symbol] the detail to extract: :general, :line,
+            #   or one of the two details held per message form
+            # @return [Array<String>] the captures of the pattern that matched the
+            #   line, or an empty array when none of that detail's patterns did
+            def match(string, regexp_name)
+              patterns = self.class.regexps[regexp_name]
+              return super unless patterns.is_a?(Array)
+
+              pattern = patterns.find { |candidate| candidate.match?(string) }
+              pattern ? string.match(pattern).captures : []
             end
           end
         end

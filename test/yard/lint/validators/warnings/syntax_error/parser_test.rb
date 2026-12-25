@@ -60,6 +60,26 @@ describe 'Yard::Lint::Validators::Warnings::SyntaxError::Parser' do
     assert_equal("unexpected `x': value", result.first[:message])
   end
 
+  it 'keeps a syntax error path containing the other form delimiter' do
+    warning = "[warn]: Syntax error in `a': b.rb`:(3,4): unexpected token"
+    result = parser.call(warning)
+
+    assert_equal(1, result.count)
+    assert_equal("a': b.rb", result.first[:location])
+    assert_equal('unexpected token', result.first[:message])
+    assert_equal(3, result.first[:line])
+  end
+
+  it 'reports no location for a warning line in an unexpected format' do
+    # an offense without a location is dropped by the runner, so a line that
+    # matches the general pattern but neither message form cannot crash a run
+    result = parser.call('[warn]: Syntax error in an unexpected format')
+
+    assert_equal(1, result.count)
+    assert_nil(result.first[:location])
+    assert_nil(result.first[:message])
+  end
+
   it 'ignores the sibling exception and stack trace lines' do
     input = [
       "[warn]: Cannot parse `lat.rb': invalid byte sequence in UTF-8",
