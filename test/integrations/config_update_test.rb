@@ -35,8 +35,8 @@ describe 'Config Update' do
   it 'update when config does not exist displays helpful error message' do
     result = run_yard_lint('--update')
 
-    assert_includes(result[:stdout], 'Config file not found')
-    assert_includes(result[:stdout], 'Use --init to create one')
+    assert_includes(result[:stderr], 'Config file not found')
+    assert_includes(result[:stderr], 'Use --init to create one')
   end
 
   # -- update when config file exists and is up to date --
