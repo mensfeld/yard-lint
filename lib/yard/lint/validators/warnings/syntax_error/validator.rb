@@ -5,7 +5,7 @@ module Yard
     module Validators
       module Warnings
         module SyntaxError
-          # Validator for detecting files YARD could not parse (syntax errors)
+          # Validator for detecting files YARD could not parse
           class Validator < Base
           end
         end
