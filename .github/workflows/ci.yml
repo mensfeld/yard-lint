@@ -26,7 +26,7 @@ jobs:
           - '3.3'
           - '3.4'
           - '4.0'
-          - '4.1.0-preview1'
+          - '4.1'
         exclude:
           # Only test Ruby 3.4 on macOS to limit CI usage
           - os: macos-latest
@@ -34,7 +34,7 @@ jobs:
           - os: macos-latest
             ruby: '4.0'
           - os: macos-latest
-            ruby: '4.1.0-preview1'
+            ruby: '4.1'
 
     runs-on: ${{ matrix.os }}
 
@@ -44,13 +44,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # Gemfile.lock pins precompiled gems (e.g. prism) that require Ruby < 4.1.dev
-      - name: Remove Gemfile.lock for Ruby preview versions
-        if: contains(matrix.ruby, 'preview') || contains(matrix.ruby, 'rc')
+      # Bundler 2.7.2 from Gemfile.lock crashes on Ruby 4.1
+      - name: Remove Gemfile.lock for Ruby 4.1
+        if: startsWith(matrix.ruby, '4.1')
         run: rm -f Gemfile.lock
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
@@ -72,7 +72,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '4.0.10'
           bundler-cache: true
@@ -94,7 +94,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '4.0.10'
           bundler-cache: true
