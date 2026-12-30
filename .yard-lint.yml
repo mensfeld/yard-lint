@@ -128,7 +128,7 @@ Tags/Order:
     - todo
 
 Tags/InvalidTypes:
-  Description: 'Validates type definitions in @param, @return, @option, @raise, @yieldparam, and @yieldreturn tags.'
+  Description: 'Validates type definitions in @param, @return, @option tags.'
   Enabled: true
   Severity: error
   ValidatedTags:
