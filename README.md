@@ -625,7 +625,7 @@ Output:
   -f, --format FORMAT     Output format (text, json, quickfix, sarif)
   -q, --quiet             Quiet mode (only show summary)
       --stats             Show documentation coverage statistics
-      --[no-]progress     Show progress indicator (default: auto-detect TTY)
+      --[no-]progress     Show progress indicator (default: auto-detect TTY; never with json or sarif)
       --stdin             Read source from stdin; PATH still required for config/reporting
 
 Coverage:
