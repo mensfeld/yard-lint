@@ -173,9 +173,9 @@ describe 'Todo Generation' do
 
     result = run_yard_lint('--auto-gen-config')
 
-    assert_includes(result[:stdout], 'Error')
-    assert_includes(result[:stdout], '.yard-lint-todo.yml already exists')
-    assert_includes(result[:stdout], '--regenerate-todo')
+    assert_includes(result[:stderr], 'Error')
+    assert_includes(result[:stderr], '.yard-lint-todo.yml already exists')
+    assert_includes(result[:stderr], '--regenerate-todo')
   end
 
   it 'auto gen config when todo already exists does not overwrite existing file' do
@@ -426,7 +426,7 @@ describe 'Todo Generation' do
     result = run_yard_lint('--auto-gen-config', 'non_existent/')
 
     assert_equal(1, result[:exit_code])
-    assert_includes(result[:stdout], 'Error')
+    assert_includes(result[:stderr], 'Error')
   end
 
   # -- regression: nil location (issue #150) --
