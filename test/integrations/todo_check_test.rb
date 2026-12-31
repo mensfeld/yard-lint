@@ -189,7 +189,7 @@ describe 'Todo Check' do
     result = run_yard_lint('--check-todo', 'lib')
 
     assert_equal(1, result[:exit_code])
-    assert_includes(result[:stdout], '.yard-lint-todo.yml not found')
+    assert_includes(result[:stderr], '.yard-lint-todo.yml not found')
   end
 
   it 'returns unused entries from the API' do
@@ -298,6 +298,6 @@ describe 'Todo Check' do
     result = run_yard_lint('--check-todo', '--only', 'Tags/Nope', 'lib')
 
     assert_equal(1, result[:exit_code])
-    assert_includes(result[:stdout], 'Unknown validator(s)')
+    assert_includes(result[:stderr], 'Unknown validator(s)')
   end
 end
