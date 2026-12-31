@@ -180,7 +180,7 @@ Tags/Order:
     - todo
 
 Tags/InvalidTypes:
-  Description: 'Validates type definitions in @param, @return, @option tags.'
+  Description: 'Validates type definitions in @param, @return, @option, @raise, @yieldparam, and @yieldreturn tags.'
   Enabled: true
   Severity: warning
   ValidatedTags:
@@ -393,7 +393,7 @@ Tags/OverloadConsistency:
 
 # Warnings validators - catches YARD parser errors
 Warnings/SyntaxError:
-  Description: 'Detects Ruby files YARD cannot parse (syntax errors).'
+  Description: 'Detects Ruby files YARD cannot parse.'
   Enabled: true
   Severity: error
 
