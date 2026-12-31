@@ -49,9 +49,9 @@ describe 'Config Update' do
     assert_equal(1, result[:exit_code])
     assert_equal(
       "Error: Invalid config in #{test_dir}/.yard-lint.yml: expected a Hash, got Array\n",
-      result[:stdout]
+      result[:stderr]
     )
-    assert_empty(result[:stderr])
+    assert_empty(result[:stdout])
   end
 
   it 'update with malformed config YAML exits 1 with a one-line error' do
@@ -60,8 +60,8 @@ describe 'Config Update' do
     result = run_yard_lint('--update')
 
     assert_equal(1, result[:exit_code])
-    assert_includes(result[:stdout], "Error: Invalid YAML in #{test_dir}/.yard-lint.yml:")
-    assert_empty(result[:stderr])
+    assert_includes(result[:stderr], "Error: Invalid YAML in #{test_dir}/.yard-lint.yml:")
+    assert_empty(result[:stdout])
   end
 
   # -- update when config file exists and is up to date --
