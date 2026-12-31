@@ -423,6 +423,22 @@ describe 'Yard::Lint::ConfigLoader' do
     end
   end
 
+  it 'gem inheritance rejects a gem config file with an unquoted date' do
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, 'dated.yml'), "AllValidators:\n  MinCoverage: 2024-01-01\n")
+      stub_gem('fake_gem', dir)
+      path = File.join(config_dir, 'gem_dated.yml')
+      File.write(path, "inherit_gem:\n  fake_gem: dated.yml\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_includes(error.message, File.join(dir, 'dated.yml'))
+      assert_includes(error.message, 'unspecified class: Date')
+
+      FileUtils.rm_f(path)
+    end
+  end
+
   it 'gem inheritance treats an empty gem config file as an empty config' do
     Dir.mktmpdir do |dir|
       File.write(File.join(dir, 'blank.yml'), '')

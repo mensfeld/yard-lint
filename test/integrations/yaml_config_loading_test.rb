@@ -3,8 +3,10 @@
 # Proves that .yard-lint.yml files using YAML anchors/aliases (the common
 # RuboCop-style config idiom) load instead of crashing with an unrescued
 # Psych::AliasesNotEnabled (Psych 4+ rejects aliases by default), and that
-# malformed YAML raises the gem's own InvalidConfigError instead of leaking
-# a raw Psych::SyntaxError backtrace.
+# malformed YAML, an unquoted date or time (Psych 4+ refuses both) and a
+# config path that is a directory raise the gem's own InvalidConfigError
+# instead of leaking a raw Psych::SyntaxError, Psych::DisallowedClass or
+# Errno::EISDIR backtrace.
 describe 'YAML config loading' do
   it 'loads config files that use anchors and aliases' do
     Dir.mktmpdir do |dir|
