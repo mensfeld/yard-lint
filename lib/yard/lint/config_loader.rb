@@ -83,11 +83,14 @@ module Yard
         # Load a YAML config file with alias/anchor support and clean errors.
         # Psych 4+ rejects aliases by default, breaking the common RuboCop-style
         # shared-section idiom; malformed YAML would otherwise escape as a raw
-        # Psych::SyntaxError backtrace.
+        # Psych::SyntaxError backtrace. Psych 4+ also refuses Date and Time
+        # values, so an unquoted date in a config would escape as a raw
+        # Psych::DisallowedClass backtrace.
         # @param path [String] path to the YAML file
         # @return [Hash] parsed YAML, or an empty hash for empty files
-        # @raise [Errors::InvalidConfigError] when the file contains invalid YAML
-        #   or a value that is not a Hash
+        # @raise [Errors::InvalidConfigError] when the path is a directory, the
+        #   file contains invalid YAML or a disallowed value, or the parsed
+        #   value is not a Hash
         def load_yaml_file(path)
           config = YAML.load_file(path, aliases: true) || {}
           unless config.is_a?(Hash)
@@ -95,8 +98,10 @@ module Yard
           end
 
           config
-        rescue Psych::SyntaxError => e
+        rescue Psych::SyntaxError, Psych::DisallowedClass => e
           raise Errors::InvalidConfigError, "Invalid YAML in #{path}: #{e.message}"
+        rescue Errno::EISDIR
+          raise Errors::InvalidConfigError, "Invalid config in #{path}: expected a file, found a directory"
         end
       end
 
@@ -161,8 +166,7 @@ module Yard
 
         # Load inherit_from (local files)
         if yaml['inherit_from']
-          inherit_from = Array(yaml['inherit_from'])
-          inherit_from.each do |file|
+          inherit_from_files(yaml['inherit_from']).each do |file|
             inherited_path = File.expand_path(file, base_dir)
             if File.exist?(inherited_path)
               inherited = load_file(inherited_path)
@@ -192,6 +196,26 @@ module Yard
         config
       end
 
+      # Normalize an inherit_from value to a list of paths
+      # @param value [Object] configured value: a path or a list of paths
+      # @return [Array<String>] config paths relative to the config file directory
+      # @raise [Errors::InvalidConfigError] when the value is not a String or an
+      #   Array of Strings, or a path contains a null byte
+      def inherit_from_files(value)
+        files = value.is_a?(Array) ? value : [value]
+
+        files.each do |file|
+          unless file.is_a?(String)
+            raise Errors::InvalidConfigError,
+              "Invalid inherit_from: must be a String or an Array of Strings, got #{file.class}"
+          end
+
+          raise Errors::InvalidConfigError, 'Invalid inherit_from: path contains null byte' if file.include?("\0")
+        end
+
+        files
+      end
+
       # Load configuration from a gem
       # @param gem_name [String] name of the gem
       # @param gem_file [String, Array<String>] config file path, or list of paths,
@@ -201,6 +225,8 @@ module Yard
         unless gem_name.is_a?(String)
           raise Errors::InvalidConfigError, "Invalid inherit_gem: gem name must be a String, got #{gem_name.class}"
         end
+
+        raise Errors::InvalidConfigError, 'Invalid inherit_gem: gem name contains null byte' if gem_name.include?("\0")
 
         gem_spec = Gem::Specification.find_by_name(gem_name)
         config = nil
@@ -237,7 +263,8 @@ module Yard
       # @param gem_file [Object] configured value: a path or a list of paths
       # @return [Array<String>] config paths relative to the gem directory
       # @raise [Errors::InvalidConfigError] when the value is not a non-empty
-      #   String or a non-empty Array of non-empty Strings
+      #   String or a non-empty Array of non-empty Strings, or a path contains
+      #   a null byte
       def gem_files(gem_name, gem_file)
         files = gem_file.is_a?(Array) ? gem_file : [gem_file]
         empty = "Invalid inherit_gem value for '#{gem_name}': must not be empty"
@@ -250,6 +277,11 @@ module Yard
           unless file.is_a?(String)
             raise Errors::InvalidConfigError,
               "Invalid inherit_gem value for '#{gem_name}': must be a String or an Array of Strings, got #{file.class}"
+          end
+
+          if file.include?("\0")
+            raise Errors::InvalidConfigError,
+              "Invalid inherit_gem value for '#{gem_name}': path contains null byte"
           end
         end
 

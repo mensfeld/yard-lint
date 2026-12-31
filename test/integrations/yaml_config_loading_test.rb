@@ -37,4 +37,43 @@ describe 'YAML config loading' do
       assert_includes(error.message, config_path)
     end
   end
+
+  it 'raises InvalidConfigError for an unquoted date instead of a raw Psych error' do
+    Dir.mktmpdir do |dir|
+      config_path = File.join(dir, '.yard-lint.yml')
+      File.write(config_path, "AllValidators:\n  MinCoverage: 2024-01-01\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) do
+        Yard::Lint::Config.from_file(config_path)
+      end
+
+      assert_includes(error.message, config_path)
+      assert_includes(error.message, 'unspecified class: Date')
+    end
+  end
+
+  it 'raises InvalidConfigError for an unquoted time instead of a raw Psych error' do
+    Dir.mktmpdir do |dir|
+      config_path = File.join(dir, '.yard-lint.yml')
+      File.write(config_path, "AllValidators:\n  MinCoverage: 2024-01-01 10:00:00\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) do
+        Yard::Lint::Config.from_file(config_path)
+      end
+
+      assert_includes(error.message, config_path)
+      assert_includes(error.message, 'unspecified class: Time')
+    end
+  end
+
+  it 'raises InvalidConfigError when the config path is a directory' do
+    Dir.mktmpdir do |dir|
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) do
+        Yard::Lint::Config.from_file(dir)
+      end
+
+      assert_includes(error.message, dir)
+      assert_includes(error.message, 'expected a file, found a directory')
+    end
+  end
 end
