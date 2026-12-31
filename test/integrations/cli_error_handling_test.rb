@@ -8,7 +8,7 @@ require 'tmpdir'
 # inherit_from, for a bad inherit_gem value, for a bad inherit_from value, for
 # a config path that is a directory, for an unquoted date or time in a config
 # file, and for a null byte in an inherit_gem path, in the normal run,
-# --check-todo and --auto-gen-config.
+# --check-todo, --auto-gen-config and --update.
 # Previously these escaped as raw backtraces: OptionParser::InvalidOption from
 # the unrescued `.parse!`, ConfigFileNotFoundError and CircularDependencyError
 # from the config-load rescues, and Errno::EISDIR, TypeError,
@@ -200,6 +200,21 @@ describe 'CLI error handling' do
       assert_equal(1, $CHILD_STATUS.exitstatus)
       refute(backtrace?(output), "--update with a date dumped a backtrace:\n#{output}")
       assert_match(%r{Error: Invalid YAML in #{Regexp.escape(dir)}/c\.yml: .*unspecified class: Date}, output)
+    end
+  end
+
+  it 'reports a -c config path that is a directory with --update without a backtrace' do
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, 'cfg'))
+
+      output = `#{bin_path} --update -c #{dir}/cfg 2>&1`
+
+      assert_equal(1, $CHILD_STATUS.exitstatus)
+      refute(backtrace?(output), "--update with a directory config dumped a backtrace:\n#{output}")
+      assert_equal(
+        "Error: Invalid config in #{dir}/cfg: expected a file, found a directory",
+        output.strip
+      )
     end
   end
 
