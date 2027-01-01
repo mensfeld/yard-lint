@@ -24,8 +24,8 @@ require 'fileutils'
 require 'tempfile'
 require 'stringio'
 
-# Only track coverage on Ruby 4.0
-if RUBY_VERSION.start_with?('4.0')
+# Coverage runs only on Ruby 4.1. The Gemfile does not install SimpleCov on other versions
+if RUBY_ENGINE == 'ruby' && RUBY_VERSION.start_with?('4.1.')
   require 'simplecov'
 
   SimpleCov.start do
