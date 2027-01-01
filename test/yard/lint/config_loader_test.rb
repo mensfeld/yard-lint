@@ -540,7 +540,8 @@ describe 'Yard::Lint::ConfigLoader' do
   [
     ['nil', "inherit_from:\n"],
     ['false', "inherit_from: false\n"],
-    ['an empty Array', "inherit_from: []\n"]
+    ['an empty Array', "inherit_from: []\n"],
+    ['an empty Hash', "inherit_from: {}\n"]
   ].each do |label, yaml|
     it "inherit_from accepts #{label} and inherits nothing" do
       path = File.join(config_dir, 'inherit_from_empty.yml')
@@ -574,6 +575,17 @@ describe 'Yard::Lint::ConfigLoader' do
       error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
 
       assert_equal("Invalid config in #{File.join(dir, 'sub')}: expected a file, found a directory", error.message)
+    end
+  end
+
+  it 'inherit_from rejects an empty String, which names the config directory' do
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, 'c.yml')
+      File.write(path, "inherit_from: \"\"\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_equal("Invalid config in #{dir}: expected a file, found a directory", error.message)
     end
   end
 

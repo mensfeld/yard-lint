@@ -3,10 +3,10 @@
 # Proves that .yard-lint.yml files using YAML anchors/aliases (the common
 # RuboCop-style config idiom) load instead of crashing with an unrescued
 # Psych::AliasesNotEnabled (Psych 4+ rejects aliases by default), and that
-# malformed YAML, an unquoted date or time (Psych 4+ refuses Date and Time)
-# and a config path that is a directory raise the gem's own InvalidConfigError
-# instead of leaking a raw Psych::SyntaxError, Psych::DisallowedClass or
-# Errno::EISDIR backtrace.
+# malformed YAML, a value Psych 4+ refuses (an unquoted date or time, a
+# !ruby/object tag) and a config path that is a directory raise the gem's
+# own InvalidConfigError instead of leaking a raw Psych::SyntaxError,
+# Psych::DisallowedClass or Errno::EISDIR backtrace.
 describe 'YAML config loading' do
   it 'loads config files that use anchors and aliases' do
     Dir.mktmpdir do |dir|
@@ -65,6 +65,20 @@ describe 'YAML config loading' do
 
       assert_includes(error.message, config_path)
       assert_includes(error.message, 'unspecified class: Time')
+    end
+  end
+
+  it 'raises InvalidConfigError for a disallowed Ruby object tag instead of a raw Psych error' do
+    Dir.mktmpdir do |dir|
+      config_path = File.join(dir, '.yard-lint.yml')
+      File.write(config_path, "AllValidators: !ruby/object:Object {}\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) do
+        Yard::Lint::Config.from_file(config_path)
+      end
+
+      assert_includes(error.message, config_path)
+      assert_includes(error.message, 'unspecified class: Object')
     end
   end
 

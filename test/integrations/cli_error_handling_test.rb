@@ -6,9 +6,9 @@ require 'tmpdir'
 # Proves that the CLI reports a clean error (not a raw Ruby backtrace) for an
 # unknown command-line flag, for a missing -c config file, for a circular
 # inherit_from, for a bad inherit_gem value, for a bad inherit_from value, for
-# a config path that is a directory, for an unquoted date or time in a config
-# file, and for a null byte in an inherit_gem path, in the normal run,
-# --check-todo, --auto-gen-config and --update.
+# a config or todo file that is a directory, for an unquoted date or time in a
+# config or todo file, and for a null byte in an inherit_gem path, in the
+# normal run, --check-todo, --auto-gen-config and --update.
 # Previously these escaped as raw backtraces: OptionParser::InvalidOption from
 # the unrescued `.parse!`, ConfigFileNotFoundError and CircularDependencyError
 # from the config-load rescues, and Errno::EISDIR, TypeError,
@@ -133,6 +133,54 @@ describe 'CLI error handling' do
       assert_equal(
         "Configuration Error:\nInvalid config in #{dir}/cfg: expected a file, found a directory",
         output.strip
+      )
+    end
+  end
+
+  it 'reports a discovered .yard-lint.yml that is a directory without a backtrace' do
+    Dir.mktmpdir do |tmp|
+      dir = File.realpath(tmp)
+      FileUtils.mkdir_p(File.join(dir, '.yard-lint.yml'))
+
+      output = Dir.chdir(dir) { `#{bin_path} . 2>&1` }
+
+      assert_equal(1, $CHILD_STATUS.exitstatus)
+      refute(backtrace?(output), "directory .yard-lint.yml dumped a backtrace:\n#{output}")
+      assert_equal(
+        "Configuration Error:\nInvalid config in #{dir}/.yard-lint.yml: expected a file, found a directory",
+        output.strip
+      )
+    end
+  end
+
+  it 'reports a .yard-lint-todo.yml that is a directory with --check-todo without a backtrace' do
+    Dir.mktmpdir do |tmp|
+      dir = File.realpath(tmp)
+      FileUtils.mkdir_p(File.join(dir, '.yard-lint-todo.yml'))
+
+      output = Dir.chdir(dir) { `#{bin_path} --check-todo . 2>&1` }
+
+      assert_equal(1, $CHILD_STATUS.exitstatus)
+      refute(backtrace?(output), "directory todo file dumped a backtrace:\n#{output}")
+      assert_equal(
+        "Configuration Error:\nInvalid config in #{dir}/.yard-lint-todo.yml: expected a file, found a directory",
+        output.strip
+      )
+    end
+  end
+
+  it 'reports an unquoted date in the todo file with --check-todo without a backtrace' do
+    Dir.mktmpdir do |tmp|
+      dir = File.realpath(tmp)
+      File.write(File.join(dir, '.yard-lint-todo.yml'), "Tags/Order:\n  Since: 2024-01-01\n")
+
+      output = Dir.chdir(dir) { `#{bin_path} --check-todo . 2>&1` }
+
+      assert_equal(1, $CHILD_STATUS.exitstatus)
+      refute(backtrace?(output), "date in the todo file dumped a backtrace:\n#{output}")
+      assert_match(
+        %r{Invalid YAML in #{Regexp.escape(dir)}/\.yard-lint-todo\.yml: .*unspecified class: Date},
+        output
       )
     end
   end

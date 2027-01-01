@@ -198,10 +198,13 @@ module Yard
 
       # Normalize an inherit_from value to a list of paths
       # @param value [Object] configured value: a path or a list of paths
-      # @return [Array<String>] config paths relative to the config file directory
-      # @raise [Errors::InvalidConfigError] when the value is not a String or an
-      #   Array of Strings, or a path contains a null byte
+      # @return [Array<String>] config paths relative to the config file
+      #   directory; an empty Hash gives an empty list, like an empty Array
+      # @raise [Errors::InvalidConfigError] when the value is not a String, an
+      #   Array of Strings or an empty Hash, or a path contains a null byte
       def inherit_from_files(value)
+        return [] if value.is_a?(Hash) && value.empty?
+
         files = value.is_a?(Array) ? value : [value]
 
         files.each do |file|
