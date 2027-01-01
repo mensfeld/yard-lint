@@ -378,6 +378,31 @@ describe 'Yard::Lint::ConfigLoader' do
     end
   end
 
+  it 'gem inheritance rejects a file path with a null byte' do
+    Dir.mktmpdir do |dir|
+      stub_gem('fake_gem', dir)
+      path = File.join(config_dir, 'gem_file_null.yml')
+      File.write(path, "inherit_gem:\n  fake_gem: \"a\\0b\"\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_equal("Invalid inherit_gem value for 'fake_gem': path contains null byte", error.message)
+
+      FileUtils.rm_f(path)
+    end
+  end
+
+  it 'gem inheritance rejects a gem name with a null byte' do
+    path = File.join(config_dir, 'gem_name_null.yml')
+    File.write(path, "inherit_gem:\n  \"a\\0b\": config.yml\n")
+
+    error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+    assert_equal('Invalid inherit_gem: gem name contains null byte', error.message)
+
+    FileUtils.rm_f(path)
+  end
+
   [
     ['an Array', "- a\n- b\n", 'Array'],
     ['a scalar', "42\n", 'Integer']
@@ -395,6 +420,22 @@ describe 'Yard::Lint::ConfigLoader' do
 
         FileUtils.rm_f(path)
       end
+    end
+  end
+
+  it 'gem inheritance rejects a gem config file with an unquoted date' do
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, 'dated.yml'), "AllValidators:\n  MinCoverage: 2024-01-01\n")
+      stub_gem('fake_gem', dir)
+      path = File.join(config_dir, 'gem_dated.yml')
+      File.write(path, "inherit_gem:\n  fake_gem: dated.yml\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_includes(error.message, File.join(dir, 'dated.yml'))
+      assert_includes(error.message, 'unspecified class: Date')
+
+      FileUtils.rm_f(path)
     end
   end
 
@@ -473,6 +514,78 @@ describe 'Yard::Lint::ConfigLoader' do
       assert_equal('warning', config['AllValidators']['FailOnSeverity'])
 
       FileUtils.rm_f(path)
+    end
+  end
+
+  # inherit_from value validation
+
+  [
+    ['a Hash', "inherit_from:\n  a: b\n", 'Hash'],
+    ['an Integer', "inherit_from: 42\n", 'Integer'],
+    ['an Array with an Integer', "inherit_from:\n  - ok.yml\n  - 42\n", 'Integer'],
+    ['a nested Array', "inherit_from:\n  - - nested.yml\n", 'Array']
+  ].each do |label, yaml, klass|
+    it "inherit_from rejects a value that is #{label}" do
+      path = File.join(config_dir, 'inherit_from_type.yml')
+      File.write(path, yaml)
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_equal("Invalid inherit_from: must be a String or an Array of Strings, got #{klass}", error.message)
+
+      FileUtils.rm_f(path)
+    end
+  end
+
+  [
+    ['nil', "inherit_from:\n"],
+    ['false', "inherit_from: false\n"],
+    ['an empty Array', "inherit_from: []\n"],
+    ['an empty Hash', "inherit_from: {}\n"]
+  ].each do |label, yaml|
+    it "inherit_from accepts #{label} and inherits nothing" do
+      path = File.join(config_dir, 'inherit_from_empty.yml')
+      File.write(path, yaml)
+
+      config = Yard::Lint::ConfigLoader.load(path)
+
+      assert_equal({}, config)
+
+      FileUtils.rm_f(path)
+    end
+  end
+
+  it 'inherit_from rejects a path with a null byte' do
+    path = File.join(config_dir, 'inherit_from_null.yml')
+    File.write(path, "inherit_from: \"a\\0b\"\n")
+
+    error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+    assert_equal('Invalid inherit_from: path contains null byte', error.message)
+
+    FileUtils.rm_f(path)
+  end
+
+  it 'inherit_from rejects a file that is a directory' do
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, 'sub'))
+      path = File.join(dir, 'c.yml')
+      File.write(path, "inherit_from: sub\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_equal("Invalid config in #{File.join(dir, 'sub')}: expected a file, found a directory", error.message)
+    end
+  end
+
+  it 'inherit_from rejects an empty String, which names the config directory' do
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, 'c.yml')
+      File.write(path, "inherit_from: \"\"\n")
+
+      error = assert_raises(Yard::Lint::Errors::InvalidConfigError) { Yard::Lint::ConfigLoader.load(path) }
+
+      assert_equal("Invalid config in #{dir}: expected a file, found a directory", error.message)
     end
   end
 
