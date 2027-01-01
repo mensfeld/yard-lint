@@ -172,7 +172,7 @@ describe 'CLI error handling' do
   it 'reports an unquoted date in the todo file with --check-todo without a backtrace' do
     Dir.mktmpdir do |tmp|
       dir = File.realpath(tmp)
-      File.write(File.join(dir, '.yard-lint-todo.yml'), "Tags/Order:\n  Since: 2024-01-01\n")
+      File.write(File.join(dir, '.yard-lint-todo.yml'), "Tags/Order:\n  Exclude:\n    - 2024-01-01\n")
 
       output = Dir.chdir(dir) { `#{bin_path} --check-todo . 2>&1` }
 
